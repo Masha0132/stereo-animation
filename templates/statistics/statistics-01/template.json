@@ -1,0 +1,70 @@
+{
+  "id": "statistics-01",
+  "name": "Statistics — крупный показатель",
+  "category": "statistics",
+  "version": "0.1.0",
+  "status": "renderer-ready-v1",
+  "purpose": "Выделение одной подтверждённой цифры или метрики.",
+  "source": "template.svg",
+  "preview": "preview.png",
+  "canvas": {
+    "width": 1920,
+    "height": 1080,
+    "transparent": true
+  },
+  "fields": [
+    {
+      "name": "title",
+      "type": "string",
+      "required": true,
+      "max_length": 34
+    },
+    {
+      "name": "value",
+      "type": "string",
+      "required": true,
+      "max_length": 8
+    },
+    {
+      "name": "metric_label",
+      "type": "string",
+      "required": true,
+      "max_length": 26
+    },
+    {
+      "name": "bar_width",
+      "type": "number",
+      "required": true,
+      "minimum": 0,
+      "maximum": 700,
+      "description": "Ширина заполнения шкалы в пикселях, рассчитанная рендерером из значения показателя."
+    },
+    {
+      "name": "note_line_1",
+      "type": "string",
+      "required": false,
+      "max_length": 34
+    },
+    {
+      "name": "note_line_2",
+      "type": "string",
+      "required": false,
+      "max_length": 34
+    }
+  ],
+  "supported_animations": [
+    "fade-in",
+    "scale-in",
+    "slide-up"
+  ],
+  "tags": [
+    "statistic",
+    "metric",
+    "number"
+  ],
+  "notes": [
+    "Replace {{field_name}} tokens using the fields defined in this file.",
+    "Keep all text and shapes inside the safe frame and respect the current video composition.",
+    "Rendered by scripts/render.py. Replace {{field_name}} tokens using the fields defined in this file. Optional template placement can be provided in animation-plan.json."
+  ]
+}

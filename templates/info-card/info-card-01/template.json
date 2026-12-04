@@ -1,0 +1,62 @@
+{
+  "id": "info-card-01",
+  "name": "Info card — поясняющая карточка",
+  "category": "info-card",
+  "version": "0.1.0",
+  "status": "renderer-ready-v1",
+  "purpose": "Краткое определение или дополнительное пояснение.",
+  "source": "template.svg",
+  "preview": "preview.png",
+  "canvas": {
+    "width": 1920,
+    "height": 1080,
+    "transparent": true
+  },
+  "fields": [
+    {
+      "name": "eyebrow",
+      "type": "string",
+      "required": false,
+      "max_length": 24
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "required": true,
+      "max_length": 28
+    },
+    {
+      "name": "body_line_1",
+      "type": "string",
+      "required": true,
+      "max_length": 38
+    },
+    {
+      "name": "body_line_2",
+      "type": "string",
+      "required": false,
+      "max_length": 38
+    },
+    {
+      "name": "body_line_3",
+      "type": "string",
+      "required": false,
+      "max_length": 38
+    }
+  ],
+  "supported_animations": [
+    "fade-in",
+    "slide-up",
+    "scale-in"
+  ],
+  "tags": [
+    "definition",
+    "explanation",
+    "card"
+  ],
+  "notes": [
+    "Replace {{field_name}} tokens using the fields defined in this file.",
+    "Keep all text and shapes inside the safe frame and respect the current video composition.",
+    "Rendered by scripts/render.py. Replace {{field_name}} tokens using the fields defined in this file. Optional template placement can be provided in animation-plan.json."
+  ]
+}

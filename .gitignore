@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Local processing jobs and media
+jobs/
+stereo-animation-jobs/
+*.mp4
+*.mov
+*.mkv
+*.wav
+*.mp3
+*.srt
+*.vtt
+
+# Temporary render files
+*.tmp
+*.log

@@ -1,0 +1,14 @@
+{
+  "id": "fade-out",
+  "type": "opacity",
+  "description": "Плавное исчезновение элемента.",
+  "duration_seconds": 0.28,
+  "easing": "ease-in",
+  "from": {
+    "opacity": 1
+  },
+  "to": {
+    "opacity": 0
+  },
+  "renderer_v1": "Alpha fade-out at the end of the visual element."
+}

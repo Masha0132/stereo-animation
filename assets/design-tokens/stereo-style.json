@@ -1,0 +1,42 @@
+{
+  "name": "STEREO AI",
+  "version": 1,
+  "canvas": {
+    "width": 1920,
+    "height": 1080,
+    "aspect_ratio": "16:9"
+  },
+  "colors": {
+    "background": "#0B0716",
+    "surface": "#1C1730",
+    "surface_alt": "#241B38",
+    "text": "#F7F5F8",
+    "muted_text": "#B8B1C0",
+    "purple": "#C15BEA",
+    "magenta": "#ED56E4",
+    "orange": "#DC7858",
+    "gold": "#D6A94F",
+    "coral": "#E56F70",
+    "line": "#746780",
+    "soft_line": "#493B59"
+  },
+  "typography": {
+    "family": "Manrope",
+    "fallback": [
+      "Arial",
+      "sans-serif"
+    ],
+    "weights": {
+      "body": 500,
+      "subtitle": 700,
+      "heading": 800
+    },
+    "max_supported_variable_weight": 800,
+    "note": "The Manrope variable font in Google Fonts lists a wght axis from 200 to 800."
+  },
+  "style": {
+    "overall": "dark modern educational motion design",
+    "graphics": "restrained hand-drawn infographic accents mixed with clean geometric cards",
+    "source_of_truth": "references/visual-style.md"
+  }
+}

@@ -1,0 +1,443 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://stereo-ai.local/schemas/animation-plan.schema.json",
+  "title": "STEREO AI Animation Plan",
+  "description": "Единый формат плана визуального оформления уже очищенного видео. Описывает только дополнительные графические элементы и их тайминги; исходный видеоряд и звук не перемонтируются.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "project",
+    "scenes"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0",
+      "description": "Версия формата animation-plan."
+    },
+    "project": {
+      "$ref": "#/$defs/project"
+    },
+    "scenes": {
+      "type": "array",
+      "description": "Смысловые эпизоды, для которых Kimi решил добавить визуальные элементы. Спокойные участки видео можно не включать.",
+      "items": {
+        "$ref": "#/$defs/scene"
+      }
+    },
+    "notes": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "maxLength": 500
+      },
+      "description": "Краткие замечания для рендеринга или проверки."
+    }
+  },
+  "$defs": {
+    "project": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "source_video",
+        "duration_seconds",
+        "width",
+        "height",
+        "fps",
+        "preserve_source_audio",
+        "transcript"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+        },
+        "source_video": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Имя или относительный путь к уже очищенному видео, которое нужно оформить."
+        },
+        "duration_seconds": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "Фактическая длительность текущего очищенного видео в секундах."
+        },
+        "width": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "height": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "fps": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "preserve_source_audio": {
+          "type": "boolean",
+          "const": true,
+          "description": "Рендерер обязан сохранить исходную аудиодорожку без изменения."
+        },
+        "transcript": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "file",
+            "origin",
+            "timing_reference"
+          ],
+          "properties": {
+            "file": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Путь к транскрипции, использованной для анализа."
+            },
+            "origin": {
+              "type": "string",
+              "enum": [
+                "existing",
+                "generated"
+              ],
+              "description": "existing — использована уже имеющаяся транскрипция; generated — создана, потому что готовой транскрипции не было."
+            },
+            "timing_reference": {
+              "type": "string",
+              "const": "cleaned_video",
+              "description": "Таймкоды транскрипции должны соответствовать именно текущему очищенному видео."
+            }
+          }
+        }
+      }
+    },
+    "scene": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "start_seconds",
+        "end_seconds",
+        "purpose",
+        "elements"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+        },
+        "start_seconds": {
+          "type": "number",
+          "minimum": 0
+        },
+        "end_seconds": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "purpose": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300,
+          "description": "Какую мысль или часть объяснения помогает раскрыть эта визуальная сцена."
+        },
+        "speech_reference": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Короткая фраза или смысловой ориентир из транскрипции, к которому привязана сцена."
+        },
+        "elements": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "oneOf": [
+              {
+                "$ref": "#/$defs/templateElement"
+              },
+              {
+                "$ref": "#/$defs/customSvgElement"
+              },
+              {
+                "$ref": "#/$defs/imageElement"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "baseElement": {
+      "type": "object",
+      "required": [
+        "id",
+        "start_seconds",
+        "end_seconds",
+        "purpose"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+        },
+        "start_seconds": {
+          "type": "number",
+          "minimum": 0
+        },
+        "end_seconds": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "purpose": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300
+        },
+        "z_index": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100,
+          "default": 10,
+          "description": "Порядок наложения: меньшие значения рисуются раньше, большие — поверх."
+        },
+        "opacity": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "default": 1
+        },
+        "animation": {
+          "$ref": "#/$defs/animation"
+        }
+      }
+    },
+    "templateElement": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/baseElement"
+        },
+        {
+          "type": "object",
+          "required": [
+            "kind",
+            "template_id",
+            "data"
+          ],
+          "properties": {
+            "kind": {
+              "const": "template"
+            },
+            "template_id": {
+              "type": "string",
+              "minLength": 1,
+              "description": "ID существующего шаблона из templates/catalog.json. Рендерер дополнительно проверяет, что ID есть в актуальном каталоге."
+            },
+            "data": {
+              "type": "object",
+              "description": "Значения полей выбранного шаблона. Имена, обязательность и ограничения полей проверяются по его template.json.",
+              "additionalProperties": {
+                "type": [
+                  "string",
+                  "number",
+                  "boolean"
+                ]
+              }
+            },
+            "placement": {
+              "$ref": "#/$defs/placement",
+              "description": "Необязательная область размещения в долях кадра. Если не задана, используется исходная композиция шаблона."
+            }
+          }
+        }
+      ],
+      "unevaluatedProperties": false
+    },
+    "placement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "x",
+        "y",
+        "width",
+        "height"
+      ],
+      "properties": {
+        "x": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Левая координата в долях ширины кадра."
+        },
+        "y": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Верхняя координата в долях высоты кадра."
+        },
+        "width": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 1
+        },
+        "height": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 1
+        }
+      }
+    },
+    "customSvgElement": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/baseElement"
+        },
+        {
+          "type": "object",
+          "required": [
+            "kind",
+            "asset_path",
+            "description",
+            "placement"
+          ],
+          "properties": {
+            "kind": {
+              "const": "custom_svg"
+            },
+            "asset_path": {
+              "type": "string",
+              "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$))generated_assets/[A-Za-z0-9._/-]+\\.svg$",
+              "description": "Относительный путь к созданному SVG внутри папки текущего проекта. Внешние URL и абсолютные пути не допускаются."
+            },
+            "description": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 300,
+              "description": "Что изображено и какую мысль объясняет эта графика."
+            },
+            "placement": {
+              "$ref": "#/$defs/placement"
+            }
+          }
+        }
+      ],
+      "unevaluatedProperties": false
+    },
+    "imageElement": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/baseElement"
+        },
+        {
+          "type": "object",
+          "required": [
+            "kind",
+            "asset_path",
+            "description",
+            "placement",
+            "fit"
+          ],
+          "properties": {
+            "kind": {
+              "const": "image"
+            },
+            "asset_path": {
+              "type": "string",
+              "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$))generated_assets/[A-Za-z0-9._/-]+\\.(png|jpg|jpeg|webp)$",
+              "description": "Относительный путь к изображению внутри папки текущего проекта."
+            },
+            "description": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 300
+            },
+            "placement": {
+              "$ref": "#/$defs/placement"
+            },
+            "fit": {
+              "type": "string",
+              "enum": [
+                "contain",
+                "cover"
+              ]
+            }
+          }
+        }
+      ],
+      "unevaluatedProperties": false
+    },
+    "animation": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "enter": {
+          "$ref": "#/$defs/enterAnimation"
+        },
+        "exit": {
+          "$ref": "#/$defs/exitAnimation"
+        }
+      }
+    },
+    "enterAnimation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "preset"
+      ],
+      "properties": {
+        "preset": {
+          "type": "string",
+          "enum": [
+            "fade-in",
+            "slide-up",
+            "scale-in",
+            "draw-on",
+            "stagger"
+          ]
+        },
+        "duration_seconds": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 5
+        },
+        "delay_seconds": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10,
+          "default": 0
+        },
+        "stagger_seconds": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 2,
+          "description": "Интервал между элементами при preset=stagger."
+        }
+      }
+    },
+    "exitAnimation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "preset"
+      ],
+      "properties": {
+        "preset": {
+          "type": "string",
+          "const": "fade-out"
+        },
+        "duration_seconds": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 5
+        },
+        "delay_seconds": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10,
+          "default": 0
+        }
+      }
+    }
+  }
+}

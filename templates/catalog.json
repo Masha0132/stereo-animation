@@ -1,0 +1,183 @@
+{
+  "library": "stereo-animation-templates",
+  "version": 3,
+  "status": "renderer-connected-v1",
+  "description": "Reusable SVG composition templates connected to the STEREO AI v1 rendering engine.",
+  "creation_policy": {
+    "creative_freedom": "high",
+    "auto_save_best_universal_elements": true,
+    "require_successful_render_check": true,
+    "require_brand_style_compliance": true,
+    "require_parameterizable_content": true,
+    "keep_project_specific_assets_out_of_library": true,
+    "overwrite_existing_templates": false
+  },
+  "categories": [
+    {
+      "id": "section-title",
+      "path": "section-title/",
+      "purpose": "Section headings and topic title compositions",
+      "status": "renderer-ready-v1",
+      "template_count": 1
+    },
+    {
+      "id": "key-phrase",
+      "path": "key-phrase/",
+      "purpose": "Highlighted key statements and phrases",
+      "status": "renderer-ready-v1",
+      "template_count": 1
+    },
+    {
+      "id": "process-flow",
+      "path": "process-flow/",
+      "purpose": "Steps, sequences and process flows",
+      "status": "renderer-ready-v1",
+      "template_count": 1
+    },
+    {
+      "id": "concept-diagram",
+      "path": "concept-diagram/",
+      "purpose": "Conceptual diagrams, architectures and relationships",
+      "status": "renderer-ready-v1",
+      "template_count": 1
+    },
+    {
+      "id": "comparison",
+      "path": "comparison/",
+      "purpose": "Side-by-side and multi-option comparisons",
+      "status": "renderer-ready-v1",
+      "template_count": 1
+    },
+    {
+      "id": "info-card",
+      "path": "info-card/",
+      "purpose": "Explanatory information cards",
+      "status": "renderer-ready-v1",
+      "template_count": 1
+    },
+    {
+      "id": "statistics",
+      "path": "statistics/",
+      "purpose": "Statistics, metrics and charts",
+      "status": "renderer-ready-v1",
+      "template_count": 1
+    },
+    {
+      "id": "warning-highlight",
+      "path": "warning-highlight/",
+      "purpose": "Warnings, errors and important highlights",
+      "status": "renderer-ready-v1",
+      "template_count": 1
+    }
+  ],
+  "shared": {
+    "components": "_shared/components/",
+    "motion_presets": "_shared/motion-presets/"
+  },
+  "templates": [
+    {
+      "id": "section-title-01",
+      "category": "section-title",
+      "name": "Section title — крупный заголовок",
+      "purpose": "Открытие новой смысловой части или темы.",
+      "path": "section-title/section-title-01/",
+      "status": "renderer-ready-v1",
+      "tags": [
+        "title",
+        "section",
+        "large-type"
+      ]
+    },
+    {
+      "id": "key-phrase-01",
+      "category": "key-phrase",
+      "name": "Key phrase — акцентная мысль",
+      "purpose": "Короткий важный тезис из речи спикера.",
+      "path": "key-phrase/key-phrase-01/",
+      "status": "renderer-ready-v1",
+      "tags": [
+        "quote",
+        "statement",
+        "highlight"
+      ]
+    },
+    {
+      "id": "process-flow-01",
+      "category": "process-flow",
+      "name": "Process flow — три шага",
+      "purpose": "Визуализация трёх последовательных этапов.",
+      "path": "process-flow/process-flow-01/",
+      "status": "renderer-ready-v1",
+      "tags": [
+        "steps",
+        "process",
+        "sequence"
+      ]
+    },
+    {
+      "id": "concept-diagram-01",
+      "category": "concept-diagram",
+      "name": "Concept diagram — схема взаимосвязей",
+      "purpose": "Объяснение архитектуры или взаимосвязей между компонентами.",
+      "path": "concept-diagram/concept-diagram-01/",
+      "status": "renderer-ready-v1",
+      "tags": [
+        "diagram",
+        "architecture",
+        "connections"
+      ]
+    },
+    {
+      "id": "comparison-01",
+      "category": "comparison",
+      "name": "Comparison — два подхода",
+      "purpose": "Сравнение двух вариантов по трём характеристикам.",
+      "path": "comparison/comparison-01/",
+      "status": "renderer-ready-v1",
+      "tags": [
+        "compare",
+        "versus",
+        "two-column"
+      ]
+    },
+    {
+      "id": "info-card-01",
+      "category": "info-card",
+      "name": "Info card — поясняющая карточка",
+      "purpose": "Краткое определение или дополнительное пояснение.",
+      "path": "info-card/info-card-01/",
+      "status": "renderer-ready-v1",
+      "tags": [
+        "definition",
+        "explanation",
+        "card"
+      ]
+    },
+    {
+      "id": "statistics-01",
+      "category": "statistics",
+      "name": "Statistics — крупный показатель",
+      "purpose": "Выделение одной подтверждённой цифры или метрики.",
+      "path": "statistics/statistics-01/",
+      "status": "renderer-ready-v1",
+      "tags": [
+        "statistic",
+        "metric",
+        "number"
+      ]
+    },
+    {
+      "id": "warning-01",
+      "category": "warning-highlight",
+      "name": "Warning — важное предупреждение",
+      "purpose": "Предупреждение об ошибке, риске или ограничении.",
+      "path": "warning-highlight/warning-01/",
+      "status": "renderer-ready-v1",
+      "tags": [
+        "warning",
+        "risk",
+        "alert"
+      ]
+    }
+  ]
+}

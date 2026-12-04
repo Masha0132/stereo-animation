@@ -1,0 +1,14 @@
+{
+  "id": "draw-on",
+  "type": "stroke-reveal",
+  "description": "Постепенная прорисовка линий и стрелок.",
+  "duration_seconds": 0.6,
+  "easing": "linear",
+  "from": {
+    "path_progress": 0
+  },
+  "to": {
+    "path_progress": 1
+  },
+  "renderer_v1": "A left-to-right reveal wipe. This is not individual SVG path tracing."
+}

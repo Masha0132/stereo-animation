@@ -1,0 +1,85 @@
+{
+  "id": "comparison-01",
+  "name": "Comparison — два подхода",
+  "category": "comparison",
+  "version": "0.1.0",
+  "status": "renderer-ready-v1",
+  "purpose": "Сравнение двух вариантов по трём характеристикам.",
+  "source": "template.svg",
+  "preview": "preview.png",
+  "canvas": {
+    "width": 1920,
+    "height": 1080,
+    "transparent": true
+  },
+  "fields": [
+    {
+      "name": "title",
+      "type": "string",
+      "required": true,
+      "max_length": 44
+    },
+    {
+      "name": "left_title",
+      "type": "string",
+      "required": true,
+      "max_length": 20
+    },
+    {
+      "name": "right_title",
+      "type": "string",
+      "required": true,
+      "max_length": 20
+    },
+    {
+      "name": "left_1",
+      "type": "string",
+      "required": true,
+      "max_length": 34
+    },
+    {
+      "name": "left_2",
+      "type": "string",
+      "required": true,
+      "max_length": 34
+    },
+    {
+      "name": "left_3",
+      "type": "string",
+      "required": true,
+      "max_length": 34
+    },
+    {
+      "name": "right_1",
+      "type": "string",
+      "required": true,
+      "max_length": 34
+    },
+    {
+      "name": "right_2",
+      "type": "string",
+      "required": true,
+      "max_length": 34
+    },
+    {
+      "name": "right_3",
+      "type": "string",
+      "required": true,
+      "max_length": 34
+    }
+  ],
+  "supported_animations": [
+    "fade-in",
+    "slide-up"
+  ],
+  "tags": [
+    "compare",
+    "versus",
+    "two-column"
+  ],
+  "notes": [
+    "Replace {{field_name}} tokens using the fields defined in this file.",
+    "Keep all text and shapes inside the safe frame and respect the current video composition.",
+    "Rendered by scripts/render.py. Replace {{field_name}} tokens using the fields defined in this file. Optional template placement can be provided in animation-plan.json."
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "id": "key-phrase-01",
+  "name": "Key phrase — акцентная мысль",
+  "category": "key-phrase",
+  "version": "0.1.0",
+  "status": "renderer-ready-v1",
+  "purpose": "Короткий важный тезис из речи спикера.",
+  "source": "template.svg",
+  "preview": "preview.png",
+  "canvas": {
+    "width": 1920,
+    "height": 1080,
+    "transparent": true
+  },
+  "fields": [
+    {
+      "name": "line_1",
+      "type": "string",
+      "required": true,
+      "max_length": 34
+    },
+    {
+      "name": "line_2",
+      "type": "string",
+      "required": true,
+      "max_length": 34
+    },
+    {
+      "name": "supporting_text",
+      "type": "string",
+      "required": false,
+      "max_length": 64
+    }
+  ],
+  "supported_animations": [
+    "fade-in",
+    "slide-up",
+    "scale-in"
+  ],
+  "tags": [
+    "quote",
+    "statement",
+    "highlight"
+  ],
+  "notes": [
+    "Replace {{field_name}} tokens using the fields defined in this file.",
+    "Keep all text and shapes inside the safe frame and respect the current video composition.",
+    "Rendered by scripts/render.py. Replace {{field_name}} tokens using the fields defined in this file. Optional template placement can be provided in animation-plan.json."
+  ]
+}

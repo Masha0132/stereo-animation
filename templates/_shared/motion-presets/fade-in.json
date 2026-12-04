@@ -1,0 +1,14 @@
+{
+  "id": "fade-in",
+  "type": "opacity",
+  "description": "Плавное появление без перемещения.",
+  "duration_seconds": 0.35,
+  "easing": "ease-out",
+  "from": {
+    "opacity": 0
+  },
+  "to": {
+    "opacity": 1
+  },
+  "renderer_v1": "Alpha fade-in at the beginning of the visual element."
+}

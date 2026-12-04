@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+<defs>
+  <linearGradient id="accentGradient" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#C15BEA"/><stop offset="1" stop-color="#ED56E4"/></linearGradient>
+  <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="18"/></filter>
+</defs>
+
+<g id="info-card" data-template="info-card">
+  <rect x="145" y="260" width="850" height="560" rx="34" fill="#1C1730" stroke="#493B59" stroke-width="3" />
+  <rect x="145" y="260" width="16" height="560" rx="8" fill="url(#accentGradient)"/>
+  <circle cx="245" cy="365" r="46" fill="#C15BEA" opacity="0.16" stroke="#C15BEA" stroke-width="3"/>
+  <text x="230" y="382" font-family="Manrope, Arial, sans-serif" font-size="54" font-weight="800" fill="#C15BEA" >i</text>
+  <text x="330" y="385" font-family="Manrope, Arial, sans-serif" font-size="27" font-weight="700" fill="#DC7858" >{{eyebrow}}</text>
+  <text x="210" y="520" font-family="Manrope, Arial, sans-serif" font-size="60" font-weight="800" fill="#F7F5F8" >{{title}}</text>
+  <text x="210" y="620" font-family="Manrope, Arial, sans-serif" font-size="34" font-weight="500" fill="#B8B1C0" >{{body_line_1}}</text>
+  <text x="210" y="675" font-family="Manrope, Arial, sans-serif" font-size="34" font-weight="500" fill="#B8B1C0" >{{body_line_2}}</text>
+  <text x="210" y="730" font-family="Manrope, Arial, sans-serif" font-size="34" font-weight="500" fill="#B8B1C0" >{{body_line_3}}</text>
+</g>
+</svg>

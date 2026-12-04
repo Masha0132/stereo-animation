@@ -1,0 +1,1098 @@
+{
+  "name": "STEREO AI curated Tabler icon set",
+  "source_project": "Tabler Icons",
+  "source_url": "https://github.com/tabler/tabler-icons",
+  "browse_url": "https://tabler.io/icons",
+  "license": "MIT",
+  "license_file": "LICENSE.txt",
+  "variant": "outline",
+  "icon_count": 115,
+  "usage_note": "Source SVGs use stroke=\"currentColor\". The renderer must replace currentColor with an explicit STEREO AI color or apply an equivalent SVG/CSS color before rasterization.",
+  "categories": [
+    {
+      "id": "ai",
+      "path": "ai/",
+      "purpose": "AI, machine learning, agents and automation concepts",
+      "count": 10
+    },
+    {
+      "id": "development",
+      "path": "development/",
+      "purpose": "APIs, software development, infrastructure and technical systems",
+      "count": 21
+    },
+    {
+      "id": "data",
+      "path": "data/",
+      "purpose": "Charts, metrics, tables, reports and information structures",
+      "count": 11
+    },
+    {
+      "id": "process",
+      "path": "process/",
+      "purpose": "Steps, sequences, navigation, connections and status changes",
+      "count": 21
+    },
+    {
+      "id": "alerts",
+      "path": "alerts/",
+      "purpose": "Warnings, risks, security, errors and notices",
+      "count": 13
+    },
+    {
+      "id": "media",
+      "path": "media/",
+      "purpose": "Video, recording, playback, audio and screen demonstrations",
+      "count": 13
+    },
+    {
+      "id": "interface",
+      "path": "interface/",
+      "purpose": "App layouts, interface elements, panels and visual controls",
+      "count": 13
+    },
+    {
+      "id": "communication",
+      "path": "communication/",
+      "purpose": "Messages, people, sharing and file transfer",
+      "count": 13
+    }
+  ],
+  "icons": [
+    {
+      "name": "ai",
+      "category": "ai",
+      "file": "ai/ai.svg",
+      "source": "Tabler Icons outline set",
+      "source_path": "tabler-icons-main/icons/outline/ai.svg",
+      "purpose": "AI, machine learning, agents and automation concepts",
+      "license": "MIT"
+    },
+    {
+      "name": "ai-agent",
+      "category": "ai",
+      "file": "ai/ai-agent.svg",
+      "source": "Tabler Icons outline set",
+      "source_path": "tabler-icons-main/icons/outline/ai-agent.svg",
+      "purpose": "AI, machine learning, agents and automation concepts",
+      "license": "MIT"
+    },
+    {
+      "name": "ai-agents",
+      "category": "ai",
+      "file": "ai/ai-agents.svg",
+      "source": "Tabler Icons outline set",
+      "source_path": "tabler-icons-main/icons/outline/ai-agents.svg",
+      "purpose": "AI, machine learning, agents and automation concepts",
+      "license": "MIT"
+    },
+    {
+      "name": "brain",
+      "category": "ai",
+      "file": "ai/brain.svg",
+      "source": "Tabler Icons outline set",
+      "source_path": "tabler-icons-main/icons/outline/brain.svg",
+      "purpose": "AI, machine learning, agents and automation concepts",
+      "license": "MIT"
+    },
+    {
+      "name": "brain-circuit",
+      "category": "ai",
+      "file": "ai/brain-circuit.svg",
+      "source": "Tabler Icons outline set",
+      "source_path": "tabler-icons-main/icons/outline/brain-circuit.svg",
+      "purpose": "AI, machine learning, agents and automation concepts",
+      "license": "MIT"
+    },
+    {
+      "name": "robot",
+      "category": "ai",
+      "file": "ai/robot.svg",
+      "source": "Tabler Icons outline set",
+      "source_path": "tabler-icons-main/icons/outline/robot.svg",
+      "purpose": "AI, machine learning, agents and automation concepts",
+      "license": "MIT"
+    },
+    {
+      "name": "automation",
+      "category": "ai",
+      "file": "ai/automation.svg",
+      "source": "Tabler Icons outline set",
+      "source_path": "tabler-icons-main/icons/outline/automation.svg",
+      "purpose": "AI, machine learning, agents and automation concepts",
+      "license": "MIT"
+    },
+    {
+      "name": "sparkles",
+      "category": "ai",
+      "file": "ai/sparkles.svg",
+      "source": "Tabler Icons outline set",
+      "source_path": "tabler-icons-main/icons/outline/sparkles.svg",
+      "purpose": "AI, machine learning, agents and automation concepts",
+      "license": "MIT"
+    },
+    {
+      "name": "affiliate",
+      "category": "ai",
+      "file": "ai/affiliate.svg",
+      "source": "Tabler Icons outline set",
+      "source_path": "tabler-icons-main/icons/outline/affiliate.svg",
+      "purpose": "AI, machine learning, agents and automation concepts",
+      "license": "MIT"
+    },
+    {
+      "name": "cpu",
+      "category": "ai",
+      "file": "ai/cpu.svg",
+      "source": "Tabler Icons outline set",
+      "source_path": "tabler-icons-main/icons/outline/cpu.svg",
+      "purpose": "AI, machine learning, agents and automation concepts",
+      "license": "MIT"
+    },
+    {
+      "name": "api",
+      "category": "development",
+      "file": "development/api.svg",
+      "source": "Tabler Icons outline set",
+      "source_path": "tabler-icons-main/icons/outline/api.svg",
+      "purpose": "APIs, software development, infrastructure and technical systems",
+      "license": "MIT"
+    },
+    {
+      "name": "server",
+      "category": "development",
+      "file": "development/server.svg",
+      "source": "Tabler Icons outline set",
+      "source_path": "tabler-icons-main/icons/outline/server.svg",
+      "purpose": "APIs, software development, infrastructure and technical systems",
+      "license": "MIT"
+    },
+    {
+      "name": "database",
+      "category": "development",
+      "file": "development/database.svg",
+      "source": "Tabler Icons outline set",
+      "source_path": "tabler-icons-main/icons/outline/database.svg",
+      "purpose": "APIs, software development, infrastructure and technical systems",
+      "license": "MIT"
+    },
+    {
+      "name": "cloud",
+      "category": "development",
+      "file": "development/cloud.svg",
+      "source": "Tabler Icons outline set",
+      "source_path": "tabler-icons-main/icons/outline/cloud.svg",
+      "purpose": "APIs, software development, infrastructure and technical systems",
+      "license": "MIT"
+    },
+    {
+      "name": "cloud-computing",
+      "category": "development",
+      "file": "development/cloud-computing.svg",
+      "source": "Tabler Icons outline set",
+      "source_path": "tabler-icons-main/icons/outline/cloud-computing.svg",
+      "purpose": "APIs, software development, infrastructure and technical systems",
+      "license": "MIT"
+    },
+    {
+      "name": "terminal",
+      "category": "development",
+      "file": "development/terminal.svg",
+      "source": "Tabler Icons outline set",
+      "source_path": "tabler-icons-main/icons/outline/terminal.svg",
+      "purpose": "APIs, software development, infrastructure and technical systems",
+      "license": "MIT"
+    },
+    {
+      "name": "code",
+      "category": "development",
+      "file": "development/code.svg",
+      "source": "Tabler Icons outline set",
+      "source_path": "tabler-icons-main/icons/outline/code.svg",
+      "purpose": "APIs, software development, infrastructure and technical systems",
+      "license": "MIT"
+    },
+    {
+      "name": "code-circle",
+      "category": "development",
+      "file": "development/code-circle.svg",
+      "source": "Tabler Icons outline set",
+      "source_path": "tabler-icons-main/icons/outline/code-circle.svg",
+      "purpose": "APIs, software development, infrastructure and technical systems",
+      "license": "MIT"
+    },
+    {
+      "name": "webhook",
+      "category": "development",
+      "file": "development/webhook.svg",
+      "source": "Tabler Icons outline set",
+      "source_path": "tabler-icons-main/icons/outline/webhook.svg",
+      "purpose": "APIs, software development, infrastructure and technical systems",
+      "license": "MIT"
+    },
+    {
+      "name": "device-laptop",
+      "category": "development",
+      "file": "development/device-laptop.svg",
+      "source": "Tabler Icons outline set",
+      "source_path": "tabler-icons-main/icons/outline/device-laptop.svg",
+      "purpose": "APIs, software development, infrastructure and technical systems",
+      "license": "MIT"
+    },
+    {
+      "name": "browser",
+      "category": "development",
+      "file": "development/browser.svg",
+      "source": "Tabler Icons outline set",
+      "source_path": "tabler-icons-main/icons/outline/browser.svg",
+      "purpose": "APIs, software development, infrastructure and technical systems",
+      "license": "MIT"
+    },
+    {
+      "name": "app-window",
+      "category": "development",
+      "file": "development/app-window.svg",
+      "source": "Tabler Icons outline set",
+      "source_path": "tabler-icons-main/icons/outline/app-window.svg",
+      "purpose": "APIs, software development, infrastructure and technical systems",
+      "license": "MIT"
+    },
+    {
+      "name": "plug-connected",
+      "category": "development",
+      "file": "development/plug-connected.svg",
+      "source": "Tabler Icons outline set",
+      "source_path": "tabler-icons-main/icons/outline/plug-connected.svg",
+      "purpose": "APIs, software development, infrastructure and technical systems",
+      "license": "MIT"
+    },
+    {
+      "name": "settings",
+      "category": "development",
+      "file": "development/settings.svg",
+      "source": "Tabler Icons outline set",
+      "source_path": "tabler-icons-main/icons/outline/settings.svg",
+      "purpose": "APIs, software development, infrastructure and technical systems",
+      "license": "MIT"
+    },
+    {
+      "name": "binary",
+      "category": "development",
+      "file": "development/binary.svg",
+      "source": "Tabler Icons outline set",
+      "source_path": "tabler-icons-main/icons/outline/binary.svg",
+      "purpose": "APIs, software development, infrastructure and technical systems",
+      "license": "MIT"
+    },
+    {
+      "name": "file-code",
+      "category": "development",
+      "file": "development/file-code.svg",
+      "source": "Tabler Icons outline set",
+      "source_path": "tabler-icons-main/icons/outline/file-code.svg",
+      "purpose": "APIs, software development, infrastructure and technical systems",
+      "license": "MIT"
+    },
+    {
+      "name": "command",
+      "category": "development",
+      "file": "development/command.svg",
+      "source": "Tabler Icons outline set",
+      "source_path": "tabler-icons-main/icons/outline/command.svg",
+      "purpose": "APIs, software development, infrastructure and technical systems",
+      "license": "MIT"
+    },
+    {
+      "name": "network",
+      "category": "development",
+      "file": "development/network.svg",
+      "source": "Tabler Icons outline set",
+      "source_path": "tabler-icons-main/icons/outline/network.svg",
+      "purpose": "APIs, software development, infrastructure and technical systems",
+      "license": "MIT"
+    },
+    {
+      "name": "package",
+      "category": "development",
+      "file": "development/package.svg",
+      "source": "Tabler Icons outline set",
+      "source_path": "tabler-icons-main/icons/outline/package.svg",
+      "purpose": "APIs, software development, infrastructure and technical systems",
+      "license": "MIT"
+    },
+    {
+      "name": "topology-ring",
+      "category": "development",
+      "file": "development/topology-ring.svg",
+      "source": "Tabler Icons outline set",
+      "source_path": "tabler-icons-main/icons/outline/topology-ring.svg",
+      "purpose": "APIs, software development, infrastructure and technical systems",
+      "license": "MIT"
+    },
+    {
+      "name": "git-branch",
+      "category": "development",
+      "file": "development/git-branch.svg",
+      "source": "Tabler Icons outline set",
+      "source_path": "tabler-icons-main/icons/outline/git-branch.svg",
+      "purpose": "APIs, software development, infrastructure and technical systems",
+      "license": "MIT"
+    },
+    {
+      "name": "chart-bar",
+      "category": "data",
+      "file": "data/chart-bar.svg",
+      "source": "Tabler Icons outline set",
+      "source_path": "tabler-icons-main/icons/outline/chart-bar.svg",
+      "purpose": "Charts, metrics, tables, reports and information structures",
+      "license": "MIT"
+    },
+    {
+      "name": "chart-line",
+      "category": "data",
+      "file": "data/chart-line.svg",
+      "source": "Tabler Icons outline set",
+      "source_path": "tabler-icons-main/icons/outline/chart-line.svg",
+      "purpose": "Charts, metrics, tables, reports and information structures",
+      "license": "MIT"
+    },
+    {
+      "name": "chart-pie",
+      "category": "data",
+      "file": "data/chart-pie.svg",
+      "source": "Tabler Icons outline set",
+      "source_path": "tabler-icons-main/icons/outline/chart-pie.svg",
+      "purpose": "Charts, metrics, tables, reports and information structures",
+      "license": "MIT"
+    },
+    {
+      "name": "chart-donut",
+      "category": "data",
+      "file": "data/chart-donut.svg",
+      "source": "Tabler Icons outline set",
+      "source_path": "tabler-icons-main/icons/outline/chart-donut.svg",
+      "purpose": "Charts, metrics, tables, reports and information structures",
+      "license": "MIT"
+    },
+    {
+      "name": "chart-area",
+      "category": "data",
+      "file": "data/chart-area.svg",
+      "source": "Tabler Icons outline set",
+      "source_path": "tabler-icons-main/icons/outline/chart-area.svg",
+      "purpose": "Charts, metrics, tables, reports and information structures",
+      "license": "MIT"
+    },
+    {
+      "name": "chart-infographic",
+      "category": "data",
+      "file": "data/chart-infographic.svg",
+      "source": "Tabler Icons outline set",
+      "source_path": "tabler-icons-main/icons/outline/chart-infographic.svg",
+      "purpose": "Charts, metrics, tables, reports and information structures",
+      "license": "MIT"
+    },
+    {
+      "name": "table",
+      "category": "data",
+      "file": "data/table.svg",
+      "source": "Tabler Icons outline set",
+      "source_path": "tabler-icons-main/icons/outline/table.svg",
+      "purpose": "Charts, metrics, tables, reports and information structures",
+      "license": "MIT"
+    },
+    {
+      "name": "list-details",
+      "category": "data",
+      "file": "data/list-details.svg",
+      "source": "Tabler Icons outline set",
+      "source_path": "tabler-icons-main/icons/outline/list-details.svg",
+      "purpose": "Charts, metrics, tables, reports and information structures",
+      "license": "MIT"
+    },
+    {
+      "name": "report-analytics",
+      "category": "data",
+      "file": "data/report-analytics.svg",
+      "source": "Tabler Icons outline set",
+      "source_path": "tabler-icons-main/icons/outline/report-analytics.svg",
+      "purpose": "Charts, metrics, tables, reports and information structures",
+      "license": "MIT"
+    },
+    {
+      "name": "presentation-analytics",
+      "category": "data",
+      "file": "data/presentation-analytics.svg",
+      "source": "Tabler Icons outline set",
+      "source_path": "tabler-icons-main/icons/outline/presentation-analytics.svg",
+      "purpose": "Charts, metrics, tables, reports and information structures",
+      "license": "MIT"
+    },
+    {
+      "name": "file-text",
+      "category": "data",
+      "file": "data/file-text.svg",
+      "source": "Tabler Icons outline set",
+      "source_path": "tabler-icons-main/icons/outline/file-text.svg",
+      "purpose": "Charts, metrics, tables, reports and information structures",
+      "license": "MIT"
+    },
+    {
+      "name": "arrow-right",
+      "category": "process",
+      "file": "process/arrow-right.svg",
+      "source": "Tabler Icons outline set",
+      "source_path": "tabler-icons-main/icons/outline/arrow-right.svg",
+      "purpose": "Steps, sequences, navigation, connections and status changes",
+      "license": "MIT"
+    },
+    {
+      "name": "arrow-left",
+      "category": "process",
+      "file": "process/arrow-left.svg",
+      "source": "Tabler Icons outline set",
+      "source_path": "tabler-icons-main/icons/outline/arrow-left.svg",
+      "purpose": "Steps, sequences, navigation, connections and status changes",
+      "license": "MIT"
+    },
+    {
+      "name": "arrow-up-right",
+      "category": "process",
+      "file": "process/arrow-up-right.svg",
+      "source": "Tabler Icons outline set",
+      "source_path": "tabler-icons-main/icons/outline/arrow-up-right.svg",
+      "purpose": "Steps, sequences, navigation, connections and status changes",
+      "license": "MIT"
+    },
+    {
+      "name": "arrow-down",
+      "category": "process",
+      "file": "process/arrow-down.svg",
+      "source": "Tabler Icons outline set",
+      "source_path": "tabler-icons-main/icons/outline/arrow-down.svg",
+      "purpose": "Steps, sequences, navigation, connections and status changes",
+      "license": "MIT"
+    },
+    {
+      "name": "arrows-left-right",
+      "category": "process",
+      "file": "process/arrows-left-right.svg",
+      "source": "Tabler Icons outline set",
+      "source_path": "tabler-icons-main/icons/outline/arrows-left-right.svg",
+      "purpose": "Steps, sequences, navigation, connections and status changes",
+      "license": "MIT"
+    },
+    {
+      "name": "route",
+      "category": "process",
+      "file": "process/route.svg",
+      "source": "Tabler Icons outline set",
+      "source_path": "tabler-icons-main/icons/outline/route.svg",
+      "purpose": "Steps, sequences, navigation, connections and status changes",
+      "license": "MIT"
+    },
+    {
+      "name": "git-merge",
+      "category": "process",
+      "file": "process/git-merge.svg",
+      "source": "Tabler Icons outline set",
+      "source_path": "tabler-icons-main/icons/outline/git-merge.svg",
+      "purpose": "Steps, sequences, navigation, connections and status changes",
+      "license": "MIT"
+    },
+    {
+      "name": "list-check",
+      "category": "process",
+      "file": "process/list-check.svg",
+      "source": "Tabler Icons outline set",
+      "source_path": "tabler-icons-main/icons/outline/list-check.svg",
+      "purpose": "Steps, sequences, navigation, connections and status changes",
+      "license": "MIT"
+    },
+    {
+      "name": "check",
+      "category": "process",
+      "file": "process/check.svg",
+      "source": "Tabler Icons outline set",
+      "source_path": "tabler-icons-main/icons/outline/check.svg",
+      "purpose": "Steps, sequences, navigation, connections and status changes",
+      "license": "MIT"
+    },
+    {
+      "name": "circle-check",
+      "category": "process",
+      "file": "process/circle-check.svg",
+      "source": "Tabler Icons outline set",
+      "source_path": "tabler-icons-main/icons/outline/circle-check.svg",
+      "purpose": "Steps, sequences, navigation, connections and status changes",
+      "license": "MIT"
+    },
+    {
+      "name": "progress-check",
+      "category": "process",
+      "file": "process/progress-check.svg",
+      "source": "Tabler Icons outline set",
+      "source_path": "tabler-icons-main/icons/outline/progress-check.svg",
+      "purpose": "Steps, sequences, navigation, connections and status changes",
+      "license": "MIT"
+    },
+    {
+      "name": "refresh",
+      "category": "process",
+      "file": "process/refresh.svg",
+      "source": "Tabler Icons outline set",
+      "source_path": "tabler-icons-main/icons/outline/refresh.svg",
+      "purpose": "Steps, sequences, navigation, connections and status changes",
+      "license": "MIT"
+    },
+    {
+      "name": "repeat",
+      "category": "process",
+      "file": "process/repeat.svg",
+      "source": "Tabler Icons outline set",
+      "source_path": "tabler-icons-main/icons/outline/repeat.svg",
+      "purpose": "Steps, sequences, navigation, connections and status changes",
+      "license": "MIT"
+    },
+    {
+      "name": "timeline",
+      "category": "process",
+      "file": "process/timeline.svg",
+      "source": "Tabler Icons outline set",
+      "source_path": "tabler-icons-main/icons/outline/timeline.svg",
+      "purpose": "Steps, sequences, navigation, connections and status changes",
+      "license": "MIT"
+    },
+    {
+      "name": "hierarchy",
+      "category": "process",
+      "file": "process/hierarchy.svg",
+      "source": "Tabler Icons outline set",
+      "source_path": "tabler-icons-main/icons/outline/hierarchy.svg",
+      "purpose": "Steps, sequences, navigation, connections and status changes",
+      "license": "MIT"
+    },
+    {
+      "name": "hierarchy-2",
+      "category": "process",
+      "file": "process/hierarchy-2.svg",
+      "source": "Tabler Icons outline set",
+      "source_path": "tabler-icons-main/icons/outline/hierarchy-2.svg",
+      "purpose": "Steps, sequences, navigation, connections and status changes",
+      "license": "MIT"
+    },
+    {
+      "name": "plus",
+      "category": "process",
+      "file": "process/plus.svg",
+      "source": "Tabler Icons outline set",
+      "source_path": "tabler-icons-main/icons/outline/plus.svg",
+      "purpose": "Steps, sequences, navigation, connections and status changes",
+      "license": "MIT"
+    },
+    {
+      "name": "minus",
+      "category": "process",
+      "file": "process/minus.svg",
+      "source": "Tabler Icons outline set",
+      "source_path": "tabler-icons-main/icons/outline/minus.svg",
+      "purpose": "Steps, sequences, navigation, connections and status changes",
+      "license": "MIT"
+    },
+    {
+      "name": "x",
+      "category": "process",
+      "file": "process/x.svg",
+      "source": "Tabler Icons outline set",
+      "source_path": "tabler-icons-main/icons/outline/x.svg",
+      "purpose": "Steps, sequences, navigation, connections and status changes",
+      "license": "MIT"
+    },
+    {
+      "name": "dots",
+      "category": "process",
+      "file": "process/dots.svg",
+      "source": "Tabler Icons outline set",
+      "source_path": "tabler-icons-main/icons/outline/dots.svg",
+      "purpose": "Steps, sequences, navigation, connections and status changes",
+      "license": "MIT"
+    },
+    {
+      "name": "hand-click",
+      "category": "process",
+      "file": "process/hand-click.svg",
+      "source": "Tabler Icons outline set",
+      "source_path": "tabler-icons-main/icons/outline/hand-click.svg",
+      "purpose": "Steps, sequences, navigation, connections and status changes",
+      "license": "MIT"
+    },
+    {
+      "name": "alert-triangle",
+      "category": "alerts",
+      "file": "alerts/alert-triangle.svg",
+      "source": "Tabler Icons outline set",
+      "source_path": "tabler-icons-main/icons/outline/alert-triangle.svg",
+      "purpose": "Warnings, risks, security, errors and notices",
+      "license": "MIT"
+    },
+    {
+      "name": "alert-circle",
+      "category": "alerts",
+      "file": "alerts/alert-circle.svg",
+      "source": "Tabler Icons outline set",
+      "source_path": "tabler-icons-main/icons/outline/alert-circle.svg",
+      "purpose": "Warnings, risks, security, errors and notices",
+      "license": "MIT"
+    },
+    {
+      "name": "alert-octagon",
+      "category": "alerts",
+      "file": "alerts/alert-octagon.svg",
+      "source": "Tabler Icons outline set",
+      "source_path": "tabler-icons-main/icons/outline/alert-octagon.svg",
+      "purpose": "Warnings, risks, security, errors and notices",
+      "license": "MIT"
+    },
+    {
+      "name": "alert-hexagon",
+      "category": "alerts",
+      "file": "alerts/alert-hexagon.svg",
+      "source": "Tabler Icons outline set",
+      "source_path": "tabler-icons-main/icons/outline/alert-hexagon.svg",
+      "purpose": "Warnings, risks, security, errors and notices",
+      "license": "MIT"
+    },
+    {
+      "name": "info-circle",
+      "category": "alerts",
+      "file": "alerts/info-circle.svg",
+      "source": "Tabler Icons outline set",
+      "source_path": "tabler-icons-main/icons/outline/info-circle.svg",
+      "purpose": "Warnings, risks, security, errors and notices",
+      "license": "MIT"
+    },
+    {
+      "name": "exclamation-circle",
+      "category": "alerts",
+      "file": "alerts/exclamation-circle.svg",
+      "source": "Tabler Icons outline set",
+      "source_path": "tabler-icons-main/icons/outline/exclamation-circle.svg",
+      "purpose": "Warnings, risks, security, errors and notices",
+      "license": "MIT"
+    },
+    {
+      "name": "shield-check",
+      "category": "alerts",
+      "file": "alerts/shield-check.svg",
+      "source": "Tabler Icons outline set",
+      "source_path": "tabler-icons-main/icons/outline/shield-check.svg",
+      "purpose": "Warnings, risks, security, errors and notices",
+      "license": "MIT"
+    },
+    {
+      "name": "shield-lock",
+      "category": "alerts",
+      "file": "alerts/shield-lock.svg",
+      "source": "Tabler Icons outline set",
+      "source_path": "tabler-icons-main/icons/outline/shield-lock.svg",
+      "purpose": "Warnings, risks, security, errors and notices",
+      "license": "MIT"
+    },
+    {
+      "name": "lock",
+      "category": "alerts",
+      "file": "alerts/lock.svg",
+      "source": "Tabler Icons outline set",
+      "source_path": "tabler-icons-main/icons/outline/lock.svg",
+      "purpose": "Warnings, risks, security, errors and notices",
+      "license": "MIT"
+    },
+    {
+      "name": "bug",
+      "category": "alerts",
+      "file": "alerts/bug.svg",
+      "source": "Tabler Icons outline set",
+      "source_path": "tabler-icons-main/icons/outline/bug.svg",
+      "purpose": "Warnings, risks, security, errors and notices",
+      "license": "MIT"
+    },
+    {
+      "name": "alert-square",
+      "category": "alerts",
+      "file": "alerts/alert-square.svg",
+      "source": "Tabler Icons outline set",
+      "source_path": "tabler-icons-main/icons/outline/alert-square.svg",
+      "purpose": "Warnings, risks, security, errors and notices",
+      "license": "MIT"
+    },
+    {
+      "name": "bell-ringing",
+      "category": "alerts",
+      "file": "alerts/bell-ringing.svg",
+      "source": "Tabler Icons outline set",
+      "source_path": "tabler-icons-main/icons/outline/bell-ringing.svg",
+      "purpose": "Warnings, risks, security, errors and notices",
+      "license": "MIT"
+    },
+    {
+      "name": "ban",
+      "category": "alerts",
+      "file": "alerts/ban.svg",
+      "source": "Tabler Icons outline set",
+      "source_path": "tabler-icons-main/icons/outline/ban.svg",
+      "purpose": "Warnings, risks, security, errors and notices",
+      "license": "MIT"
+    },
+    {
+      "name": "video",
+      "category": "media",
+      "file": "media/video.svg",
+      "source": "Tabler Icons outline set",
+      "source_path": "tabler-icons-main/icons/outline/video.svg",
+      "purpose": "Video, recording, playback, audio and screen demonstrations",
+      "license": "MIT"
+    },
+    {
+      "name": "camera",
+      "category": "media",
+      "file": "media/camera.svg",
+      "source": "Tabler Icons outline set",
+      "source_path": "tabler-icons-main/icons/outline/camera.svg",
+      "purpose": "Video, recording, playback, audio and screen demonstrations",
+      "license": "MIT"
+    },
+    {
+      "name": "player-play",
+      "category": "media",
+      "file": "media/player-play.svg",
+      "source": "Tabler Icons outline set",
+      "source_path": "tabler-icons-main/icons/outline/player-play.svg",
+      "purpose": "Video, recording, playback, audio and screen demonstrations",
+      "license": "MIT"
+    },
+    {
+      "name": "player-pause",
+      "category": "media",
+      "file": "media/player-pause.svg",
+      "source": "Tabler Icons outline set",
+      "source_path": "tabler-icons-main/icons/outline/player-pause.svg",
+      "purpose": "Video, recording, playback, audio and screen demonstrations",
+      "license": "MIT"
+    },
+    {
+      "name": "player-stop",
+      "category": "media",
+      "file": "media/player-stop.svg",
+      "source": "Tabler Icons outline set",
+      "source_path": "tabler-icons-main/icons/outline/player-stop.svg",
+      "purpose": "Video, recording, playback, audio and screen demonstrations",
+      "license": "MIT"
+    },
+    {
+      "name": "microphone",
+      "category": "media",
+      "file": "media/microphone.svg",
+      "source": "Tabler Icons outline set",
+      "source_path": "tabler-icons-main/icons/outline/microphone.svg",
+      "purpose": "Video, recording, playback, audio and screen demonstrations",
+      "license": "MIT"
+    },
+    {
+      "name": "volume",
+      "category": "media",
+      "file": "media/volume.svg",
+      "source": "Tabler Icons outline set",
+      "source_path": "tabler-icons-main/icons/outline/volume.svg",
+      "purpose": "Video, recording, playback, audio and screen demonstrations",
+      "license": "MIT"
+    },
+    {
+      "name": "volume-2",
+      "category": "media",
+      "file": "media/volume-2.svg",
+      "source": "Tabler Icons outline set",
+      "source_path": "tabler-icons-main/icons/outline/volume-2.svg",
+      "purpose": "Video, recording, playback, audio and screen demonstrations",
+      "license": "MIT"
+    },
+    {
+      "name": "subtitles",
+      "category": "media",
+      "file": "media/subtitles.svg",
+      "source": "Tabler Icons outline set",
+      "source_path": "tabler-icons-main/icons/outline/subtitles.svg",
+      "purpose": "Video, recording, playback, audio and screen demonstrations",
+      "license": "MIT"
+    },
+    {
+      "name": "movie",
+      "category": "media",
+      "file": "media/movie.svg",
+      "source": "Tabler Icons outline set",
+      "source_path": "tabler-icons-main/icons/outline/movie.svg",
+      "purpose": "Video, recording, playback, audio and screen demonstrations",
+      "license": "MIT"
+    },
+    {
+      "name": "screen-share",
+      "category": "media",
+      "file": "media/screen-share.svg",
+      "source": "Tabler Icons outline set",
+      "source_path": "tabler-icons-main/icons/outline/screen-share.svg",
+      "purpose": "Video, recording, playback, audio and screen demonstrations",
+      "license": "MIT"
+    },
+    {
+      "name": "device-tv",
+      "category": "media",
+      "file": "media/device-tv.svg",
+      "source": "Tabler Icons outline set",
+      "source_path": "tabler-icons-main/icons/outline/device-tv.svg",
+      "purpose": "Video, recording, playback, audio and screen demonstrations",
+      "license": "MIT"
+    },
+    {
+      "name": "photo",
+      "category": "media",
+      "file": "media/photo.svg",
+      "source": "Tabler Icons outline set",
+      "source_path": "tabler-icons-main/icons/outline/photo.svg",
+      "purpose": "Video, recording, playback, audio and screen demonstrations",
+      "license": "MIT"
+    },
+    {
+      "name": "layout-dashboard",
+      "category": "interface",
+      "file": "interface/layout-dashboard.svg",
+      "source": "Tabler Icons outline set",
+      "source_path": "tabler-icons-main/icons/outline/layout-dashboard.svg",
+      "purpose": "App layouts, interface elements, panels and visual controls",
+      "license": "MIT"
+    },
+    {
+      "name": "cards",
+      "category": "interface",
+      "file": "interface/cards.svg",
+      "source": "Tabler Icons outline set",
+      "source_path": "tabler-icons-main/icons/outline/cards.svg",
+      "purpose": "App layouts, interface elements, panels and visual controls",
+      "license": "MIT"
+    },
+    {
+      "name": "layout-grid",
+      "category": "interface",
+      "file": "interface/layout-grid.svg",
+      "source": "Tabler Icons outline set",
+      "source_path": "tabler-icons-main/icons/outline/layout-grid.svg",
+      "purpose": "App layouts, interface elements, panels and visual controls",
+      "license": "MIT"
+    },
+    {
+      "name": "columns",
+      "category": "interface",
+      "file": "interface/columns.svg",
+      "source": "Tabler Icons outline set",
+      "source_path": "tabler-icons-main/icons/outline/columns.svg",
+      "purpose": "App layouts, interface elements, panels and visual controls",
+      "license": "MIT"
+    },
+    {
+      "name": "window",
+      "category": "interface",
+      "file": "interface/window.svg",
+      "source": "Tabler Icons outline set",
+      "source_path": "tabler-icons-main/icons/outline/window.svg",
+      "purpose": "App layouts, interface elements, panels and visual controls",
+      "license": "MIT"
+    },
+    {
+      "name": "maximize",
+      "category": "interface",
+      "file": "interface/maximize.svg",
+      "source": "Tabler Icons outline set",
+      "source_path": "tabler-icons-main/icons/outline/maximize.svg",
+      "purpose": "App layouts, interface elements, panels and visual controls",
+      "license": "MIT"
+    },
+    {
+      "name": "minimize",
+      "category": "interface",
+      "file": "interface/minimize.svg",
+      "source": "Tabler Icons outline set",
+      "source_path": "tabler-icons-main/icons/outline/minimize.svg",
+      "purpose": "App layouts, interface elements, panels and visual controls",
+      "license": "MIT"
+    },
+    {
+      "name": "zoom-in",
+      "category": "interface",
+      "file": "interface/zoom-in.svg",
+      "source": "Tabler Icons outline set",
+      "source_path": "tabler-icons-main/icons/outline/zoom-in.svg",
+      "purpose": "App layouts, interface elements, panels and visual controls",
+      "license": "MIT"
+    },
+    {
+      "name": "zoom-out",
+      "category": "interface",
+      "file": "interface/zoom-out.svg",
+      "source": "Tabler Icons outline set",
+      "source_path": "tabler-icons-main/icons/outline/zoom-out.svg",
+      "purpose": "App layouts, interface elements, panels and visual controls",
+      "license": "MIT"
+    },
+    {
+      "name": "eye",
+      "category": "interface",
+      "file": "interface/eye.svg",
+      "source": "Tabler Icons outline set",
+      "source_path": "tabler-icons-main/icons/outline/eye.svg",
+      "purpose": "App layouts, interface elements, panels and visual controls",
+      "license": "MIT"
+    },
+    {
+      "name": "eye-off",
+      "category": "interface",
+      "file": "interface/eye-off.svg",
+      "source": "Tabler Icons outline set",
+      "source_path": "tabler-icons-main/icons/outline/eye-off.svg",
+      "purpose": "App layouts, interface elements, panels and visual controls",
+      "license": "MIT"
+    },
+    {
+      "name": "pointer",
+      "category": "interface",
+      "file": "interface/pointer.svg",
+      "source": "Tabler Icons outline set",
+      "source_path": "tabler-icons-main/icons/outline/pointer.svg",
+      "purpose": "App layouts, interface elements, panels and visual controls",
+      "license": "MIT"
+    },
+    {
+      "name": "devices",
+      "category": "interface",
+      "file": "interface/devices.svg",
+      "source": "Tabler Icons outline set",
+      "source_path": "tabler-icons-main/icons/outline/devices.svg",
+      "purpose": "App layouts, interface elements, panels and visual controls",
+      "license": "MIT"
+    },
+    {
+      "name": "message",
+      "category": "communication",
+      "file": "communication/message.svg",
+      "source": "Tabler Icons outline set",
+      "source_path": "tabler-icons-main/icons/outline/message.svg",
+      "purpose": "Messages, people, sharing and file transfer",
+      "license": "MIT"
+    },
+    {
+      "name": "messages",
+      "category": "communication",
+      "file": "communication/messages.svg",
+      "source": "Tabler Icons outline set",
+      "source_path": "tabler-icons-main/icons/outline/messages.svg",
+      "purpose": "Messages, people, sharing and file transfer",
+      "license": "MIT"
+    },
+    {
+      "name": "mail",
+      "category": "communication",
+      "file": "communication/mail.svg",
+      "source": "Tabler Icons outline set",
+      "source_path": "tabler-icons-main/icons/outline/mail.svg",
+      "purpose": "Messages, people, sharing and file transfer",
+      "license": "MIT"
+    },
+    {
+      "name": "send",
+      "category": "communication",
+      "file": "communication/send.svg",
+      "source": "Tabler Icons outline set",
+      "source_path": "tabler-icons-main/icons/outline/send.svg",
+      "purpose": "Messages, people, sharing and file transfer",
+      "license": "MIT"
+    },
+    {
+      "name": "users",
+      "category": "communication",
+      "file": "communication/users.svg",
+      "source": "Tabler Icons outline set",
+      "source_path": "tabler-icons-main/icons/outline/users.svg",
+      "purpose": "Messages, people, sharing and file transfer",
+      "license": "MIT"
+    },
+    {
+      "name": "user",
+      "category": "communication",
+      "file": "communication/user.svg",
+      "source": "Tabler Icons outline set",
+      "source_path": "tabler-icons-main/icons/outline/user.svg",
+      "purpose": "Messages, people, sharing and file transfer",
+      "license": "MIT"
+    },
+    {
+      "name": "share",
+      "category": "communication",
+      "file": "communication/share.svg",
+      "source": "Tabler Icons outline set",
+      "source_path": "tabler-icons-main/icons/outline/share.svg",
+      "purpose": "Messages, people, sharing and file transfer",
+      "license": "MIT"
+    },
+    {
+      "name": "download",
+      "category": "communication",
+      "file": "communication/download.svg",
+      "source": "Tabler Icons outline set",
+      "source_path": "tabler-icons-main/icons/outline/download.svg",
+      "purpose": "Messages, people, sharing and file transfer",
+      "license": "MIT"
+    },
+    {
+      "name": "upload",
+      "category": "communication",
+      "file": "communication/upload.svg",
+      "source": "Tabler Icons outline set",
+      "source_path": "tabler-icons-main/icons/outline/upload.svg",
+      "purpose": "Messages, people, sharing and file transfer",
+      "license": "MIT"
+    },
+    {
+      "name": "link",
+      "category": "communication",
+      "file": "communication/link.svg",
+      "source": "Tabler Icons outline set",
+      "source_path": "tabler-icons-main/icons/outline/link.svg",
+      "purpose": "Messages, people, sharing and file transfer",
+      "license": "MIT"
+    },
+    {
+      "name": "external-link",
+      "category": "communication",
+      "file": "communication/external-link.svg",
+      "source": "Tabler Icons outline set",
+      "source_path": "tabler-icons-main/icons/outline/external-link.svg",
+      "purpose": "Messages, people, sharing and file transfer",
+      "license": "MIT"
+    },
+    {
+      "name": "clipboard",
+      "category": "communication",
+      "file": "communication/clipboard.svg",
+      "source": "Tabler Icons outline set",
+      "source_path": "tabler-icons-main/icons/outline/clipboard.svg",
+      "purpose": "Messages, people, sharing and file transfer",
+      "license": "MIT"
+    },
+    {
+      "name": "note",
+      "category": "communication",
+      "file": "communication/note.svg",
+      "source": "Tabler Icons outline set",
+      "source_path": "tabler-icons-main/icons/outline/note.svg",
+      "purpose": "Messages, people, sharing and file transfer",
+      "license": "MIT"
+    }
+  ]
+}

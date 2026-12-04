@@ -1,0 +1,74 @@
+# STEREO AI renderer
+
+`render.py` creates visual overlays from `animation-plan.json` and composites them over an already-cleaned video.
+
+## It does
+
+- validates the plan against `schemas/animation-plan.schema.json`;
+- validates template IDs and fields using `templates/catalog.json` and each template's `template.json`;
+- renders template SVG, project SVG, and image assets into transparent PNG overlays;
+- applies fade-in, slide-up, scale-in, left-to-right draw-on reveal, staggered element delays, and fade-out;
+- overlays elements by `z_index`;
+- re-encodes the video stream and stream-copies the original audio stream;
+- checks output dimensions, duration, and audio-stream count.
+
+## It does not
+
+- cut or reorder the source video;
+- change speed or resolution;
+- process blur or privacy information;
+- modify or re-encode audio;
+- generate the animation plan. Kimi prepares the plan; this script executes it.
+
+## Requirements
+
+- Python 3.10 or later
+- FFmpeg and FFprobe available on PATH
+- Python packages in `requirements.txt`
+- Manrope installed on the render machine for the intended typography.
+
+Install packages:
+
+```powershell
+py -m pip install -r scripts/requirements.txt
+```
+
+On Windows, CairoSVG may need a separate Cairo runtime (for example, through a GTK bundle) and build tools. Its official installation guide explicitly notes this Windows prerequisite. If `pip install CairoSVG` fails with a missing Cairo DLL, install a compatible Cairo/GTK runtime, add its `bin` directory to PATH, then retry. Documentation: https://cairosvg.org/documentation/ .
+
+Check FFmpeg:
+
+```powershell
+ffmpeg -version
+ffprobe -version
+```
+
+## Run
+
+Run from the root of the `stereo-animation` skill folder:
+
+```powershell
+py scripts/render.py --plan "PATH_TO_JOB/animation-plan.json" --library . --output "PATH_TO_JOB/stereo-animation.mp4"
+```
+
+The `source_video` in the plan is resolved relative to the plan file unless an absolute path is supplied. `generated_assets/...` paths are also resolved relative to the folder containing `animation-plan.json`.
+
+Test validation without starting a render:
+
+```powershell
+py scripts/render.py --plan "PATH_TO_JOB/animation-plan.json" --library . --dry-run
+```
+
+## Animation behavior
+
+- `fade-in`: alpha fade at the start of the element.
+- `slide-up`: fades in while moving upward into its final position.
+- `scale-in`: fades in while scaling from 90% to 100%.
+- `draw-on`: generic left-to-right reveal of the graphic (not path-by-path stroke tracing).
+- `stagger`: applies a per-element start delay based on its order in the scene and `stagger_seconds`. Use separate plan elements in one scene for sequential reveal; a single composite template is not split into internal layers by v1.
+- `fade-out`: alpha fade at the end of the element.
+
+Template elements are designed on the full-frame canvas. They may optionally use normalized `placement` coordinates (0–1) from the plan; this proportionally fits the visible artwork into that region. Custom SVG and image elements require `placement`.
+
+## Important audio note
+
+The audio stream is mapped from the source and copied with `-c:a copy`; it is not processed or re-encoded. If the source audio codec cannot be muxed into MP4, FFmpeg will report an error rather than silently re-encode the audio.

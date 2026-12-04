@@ -1,0 +1,56 @@
+{
+  "id": "section-title-01",
+  "name": "Section title — крупный заголовок",
+  "category": "section-title",
+  "version": "0.1.0",
+  "status": "renderer-ready-v1",
+  "purpose": "Открытие новой смысловой части или темы.",
+  "source": "template.svg",
+  "preview": "preview.png",
+  "canvas": {
+    "width": 1920,
+    "height": 1080,
+    "transparent": true
+  },
+  "fields": [
+    {
+      "name": "eyebrow",
+      "type": "string",
+      "required": false,
+      "max_length": 28
+    },
+    {
+      "name": "title_line_1",
+      "type": "string",
+      "required": true,
+      "max_length": 30
+    },
+    {
+      "name": "title_line_2",
+      "type": "string",
+      "required": false,
+      "max_length": 30
+    },
+    {
+      "name": "subtitle",
+      "type": "string",
+      "required": false,
+      "max_length": 54
+    }
+  ],
+  "supported_animations": [
+    "fade-in",
+    "slide-up",
+    "scale-in"
+  ],
+  "tags": [
+    "title",
+    "section",
+    "large-type"
+  ],
+  "notes": [
+    "Replace {{field_name}} tokens using the fields defined in this file.",
+    "Keep all text and shapes inside the safe frame and respect the current video composition.",
+    "Rendered by scripts/render.py. Replace {{field_name}} tokens using the fields defined in this file. Optional template placement can be provided in animation-plan.json."
+  ]
+}
