@@ -22,28 +22,6 @@ The package includes the main `SKILL.md`, visual and directing references, edita
 - Process, replace or re-encode the audio.
 - Generate unsupported animation effects or claim that a feature exists when the renderer does not implement it.
 
-## Repository structure
-
-```text
-stereo-animation/
-├── SKILL.md
-├── README.md
-├── references/
-├── assets/
-├── templates/
-├── schemas/
-└── scripts/
-```
-
-## Publish to GitHub
-
-1. Create a repository named `stereo-animation`.
-2. Upload the **contents** of this folder to the repository root, so `SKILL.md` is at the top level (not buried in another nested `stereo-animation/` folder).
-3. Keep the repository free of source videos, transcripts, job folders, generated project assets and other confidential material.
-4. The repository intentionally excludes user-provided reference images. The approved visual rules are documented in `references/visual-style.md` and `assets/design-tokens/stereo-style.json`.
-5. After publishing, give Kimi the repository URL and ask it to download the repository, inspect `SKILL.md`, install the dependencies in its available workspace, and verify that it can access the video files and execute the renderer.
-
-If the repository is private, Kimi's environment must have authorized GitHub access. A URL alone does not grant access to a private repository.
 
 ## Runtime requirements
 
