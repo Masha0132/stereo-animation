@@ -327,7 +327,7 @@ def render_template(element: dict[str, Any], library: Path, catalog: dict[str, d
     placement = element.get("placement")
     if placement:
         # Render the full template canvas first, crop its visible artwork, then
-        # fit that artwork into a per-video placement box. This lets Kimi move
+        # fit that artwork into a per-video placement box. This lets the agent move
         # a template away from a speaker or screen content without distorting it.
         canvas = metadata.get("canvas", {})
         render_w = int(canvas.get("width", 1920))

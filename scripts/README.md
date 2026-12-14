@@ -18,14 +18,14 @@
 - change speed or resolution;
 - process blur or privacy information;
 - modify or re-encode audio;
-- generate the animation plan. Kimi prepares the plan; this script executes it.
+- generate the animation plan. the AI agent running the skill prepares the plan; this script executes it.
 
 ## Requirements
 
 - Python 3.10 or later
 - FFmpeg and FFprobe available on PATH
 - Python packages in `requirements.txt`
-- Manrope installed on the render machine for the intended typography.
+- Manrope from `assets/fonts/README.md` installed on the render machine; it is required for all added graphics.
 
 Install packages:
 
@@ -47,7 +47,7 @@ ffprobe -version
 Run from the root of the `stereo-animation` skill folder:
 
 ```powershell
-py scripts/render.py --plan "PATH_TO_JOB/animation-plan.json" --library . --output "PATH_TO_JOB/stereo-animation.mp4"
+python3 scripts/render.py  # Windows: py scripts/render.py --plan "PATH_TO_JOB/animation-plan.json" --library . --output "PATH_TO_JOB/stereo-animation.mp4"
 ```
 
 The `source_video` in the plan is resolved relative to the plan file unless an absolute path is supplied. `generated_assets/...` paths are also resolved relative to the folder containing `animation-plan.json`.
@@ -55,7 +55,7 @@ The `source_video` in the plan is resolved relative to the plan file unless an a
 Test validation without starting a render:
 
 ```powershell
-py scripts/render.py --plan "PATH_TO_JOB/animation-plan.json" --library . --dry-run
+python3 scripts/render.py  # Windows: py scripts/render.py --plan "PATH_TO_JOB/animation-plan.json" --library . --dry-run
 ```
 
 ## Animation behavior
