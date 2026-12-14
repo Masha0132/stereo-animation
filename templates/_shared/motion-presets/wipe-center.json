@@ -1,0 +1,14 @@
+{
+  "id": "wipe-center",
+  "type": "mask-reveal",
+  "description": "Раскрытие от центральной вертикали к краям.",
+  "duration_seconds": 0.55,
+  "easing": "linear",
+  "from": {
+    "mask_progress": 0
+  },
+  "to": {
+    "mask_progress": 1
+  },
+  "renderer_v1": "Columns open outward from the vertical centre line. Uses per-pixel geq."
+}

@@ -46,7 +46,17 @@
   ],
   "supported_animations": [
     "fade-in",
-    "draw-on"
+    "draw-on",
+    "slide-up",
+    "slide-left",
+    "slide-right",
+    "drop-in",
+    "scale-in",
+    "zoom-in",
+    "pop-in",
+    "wipe-up",
+    "wipe-down",
+    "wipe-center"
   ],
   "tags": [
     "diagram",

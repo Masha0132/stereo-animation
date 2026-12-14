@@ -1,0 +1,16 @@
+{
+  "id": "zoom-in",
+  "type": "opacity+scale",
+  "description": "Крупный план оседает до реального размера.",
+  "duration_seconds": 0.45,
+  "easing": "ease-out",
+  "from": {
+    "opacity": 0,
+    "scale": 1.15
+  },
+  "to": {
+    "opacity": 1,
+    "scale": 1.0
+  },
+  "renderer_v1": "The element settles from 115% down to 100% while fading in."
+}

@@ -70,7 +70,17 @@
   ],
   "supported_animations": [
     "fade-in",
-    "slide-up"
+    "slide-up",
+    "slide-left",
+    "slide-right",
+    "drop-in",
+    "scale-in",
+    "zoom-in",
+    "pop-in",
+    "draw-on",
+    "wipe-up",
+    "wipe-down",
+    "wipe-center"
   ],
   "tags": [
     "compare",

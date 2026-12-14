@@ -53,8 +53,24 @@ DEFAULT_LIBRARY = SCRIPT_DIR.parent
 DEFAULT_SCHEMA = DEFAULT_LIBRARY / "schemas" / "animation-plan.schema.json"
 DEFAULT_CATALOG = DEFAULT_LIBRARY / "templates" / "catalog.json"
 
-ALLOWED_ENTER = {"fade-in", "slide-up", "scale-in", "draw-on", "stagger"}
-ALLOWED_EXIT = {"fade-out"}
+ALLOWED_ENTER = {
+    "fade-in", "slide-up", "slide-left", "slide-right", "drop-in",
+    "scale-in", "zoom-in", "pop-in",
+    "draw-on", "wipe-up", "wipe-down", "wipe-center", "stagger",
+}
+ALLOWED_EXIT = {"fade-out", "slide-out-down", "slide-out-up", "slide-out-left",
+                "zoom-out", "wipe-out-left"}
+# exits that still need the alpha ramp so the element never pops out of existence.
+# A 72-120 px travel is far smaller than a card, so motion alone would leave the
+# element half in frame when `enable` cuts it: these fade while they move.
+ALPHA_ENTER = {"fade-in", "slide-up", "slide-left", "slide-right", "drop-in",
+               "scale-in", "zoom-in", "pop-in"}
+ALPHA_EXIT = {"fade-out", "zoom-out", "slide-out-down", "slide-out-up", "slide-out-left"}
+# per-preset travel distance in pixels, scaled down for short clips
+TRAVEL = {"slide-up": (0, 72), "drop-in": (0, -72), "slide-left": (96, 0),
+          "slide-right": (-96, 0)}
+EXIT_TRAVEL = {"slide-out-down": (0, 72), "slide-out-up": (0, -72),
+               "slide-out-left": (-120, 0)}
 ID_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]*$")
 PLACEHOLDER_RE = re.compile(r"\{\{([A-Za-z0-9_]+)\}\}|(?<!\{)\{([A-Za-z0-9_]+)\}(?!\})")
 
@@ -76,6 +92,7 @@ class RenderItem:
     opacity: float
     enter: str | None
     enter_duration: float
+    exit: str | None
     exit_duration: float
     delay: float
     stagger_seconds: float
@@ -387,6 +404,27 @@ def render_image(asset: Path, placement: dict[str, float], fit: str, width: int,
     return x, y, cropped.width, cropped.height
 
 
+MASK_KINDS = {"draw-on", "wipe-up", "wipe-down", "wipe-center", "wipe-out-left"}
+
+
+def mask_geq(kind: str, prog: str) -> str:
+    """A per-pixel alpha mask for the wipe presets.
+
+    Must run BEFORE scale: chaining geq after a scale with eval=frame aborts
+    ffmpeg with "malloc(): corrupted top size". geq also keeps the frame size
+    constant, which crop/pad with per-frame expressions cannot - they force the
+    filtergraph to reinitialize and the whole render fails.
+    """
+    mask = {
+        "draw-on": f"lt(X,W*{prog})",
+        "wipe-up": f"gt(Y,H*(1-{prog}))",
+        "wipe-down": f"lt(Y,H*{prog})",
+        "wipe-center": f"lt(abs(X-W/2),(W/2)*{prog})",
+        "wipe-out-left": f"gt(X,W*{prog})",
+    }[kind]
+    return f"geq=r='r(X,Y)':g='g(X,Y)':b='b(X,Y)':a='alpha(X,Y)*{mask}'"
+
+
 def fmt(value: float) -> str:
     return f"{value:.6f}".rstrip("0").rstrip(".") or "0"
 
@@ -471,6 +509,7 @@ def prepare_items(plan: dict[str, Any], project_dir: Path, library: Path, catalo
                 opacity=float(element.get("opacity", 1.0)),
                 enter=enter,
                 enter_duration=enter_duration,
+                exit=exit_preset or "fade-out",
                 exit_duration=exit_duration,
                 delay=delay,
                 stagger_seconds=stagger_seconds,
@@ -489,30 +528,52 @@ def build_filter_graph(items: list[RenderItem], fps: float, width: int, height: 
     for idx, item in enumerate(items):
         input_idx = idx + 1
         clip_duration = item.end - item.start
+        ed = max(item.enter_duration, 0.001)
+        xd = max(item.exit_duration, 0.001)
+        fade_start = max(0.0, clip_duration - item.exit_duration)
+        # Progress runs in the clip's own time inside filters and in the main
+        # timeline inside the overlay expressions (t is also the local clock of
+        # crop/pad/fade after setpts=PTS-STARTPTS, so those use it directly).
+        # Each filter family gets its own spelling of the same progress: geq only
+        # knows T, scale only knows n (and has no T), overlay expressions use t.
+        enter_local = f"min(max(T/{fmt(ed)},0),1)"
+        exit_local = f"min(max((T-{fmt(fade_start)})/{fmt(xd)},0),1)"
+        enter_glob = f"min(max((t-{fmt(item.start)})/{fmt(ed)},0),1)"
+        exit_glob = f"min(max((t-{fmt(item.end - item.exit_duration)})/{fmt(xd)},0),1)"
+        enter_frames = f"min(1,n/{fmt(max(1.0, fps * ed))})"
+        exit_frames = f"min(max((n-{fmt(fps * fade_start)})/{fmt(max(1.0, fps * xd))},0),1)"
+
         filters = ["format=rgba", f"trim=duration={fmt(clip_duration)}", "setpts=PTS-STARTPTS"]
 
-        if item.enter in {"fade-in", "slide-up", "scale-in"}:
+        if item.enter in ALPHA_ENTER:
             if item.enter_duration > 0:
                 filters.append(f"fade=t=in:st=0:d={fmt(item.enter_duration)}:alpha=1")
-        elif item.enter == "draw-on":
-            # A reliable generic SVG reveal: reveal the overlay from left to right.
-            # This is a wipe/reveal effect, not path-by-path stroke tracing.
-            d = max(item.enter_duration, 0.001)
-            progress = f"min(max(T/{fmt(d)},0),1)"
-            filters.append(
-                "geq="
-                f"r='r(X,Y)':g='g(X,Y)':b='b(X,Y)':"
-                f"a='alpha(X,Y)*lt(X,W*{progress})'"
-            )
+
+        # Mask reveals are built from crop+pad, not geq. geq is per-pixel and,
+        # worse, chaining it after a scale with eval=frame corrupts the heap and
+        # aborts ffmpeg ("malloc(): corrupted top size"). crop/pad evaluate per
+        # frame, cost nothing, and give the same hard-edged wipe.
+        enter_t = f"min(max(t/{fmt(ed)},0),1)"
+        exit_t = f"min(max((t-{fmt(fade_start)})/{fmt(xd)},0),1)"
+        for prog, kind in ((enter_local, item.enter), (exit_local, item.exit)):
+            if kind in MASK_KINDS:
+                filters.append(mask_geq(kind, prog))
         # `stagger` was converted to a per-element delay in prepare_items.
 
-        if item.enter == "scale-in":
-            d = max(item.enter_duration, 0.001)
-            factor = f"(0.90+0.10*min(1,n/({fmt(fps)}*{fmt(d)})))"
-            filters.append(f"scale=w='max(1,iw*{factor})':h='max(1,ih*{factor})':eval=frame")
+        enter_factor = {
+            "scale-in": f"(0.90+0.10*{enter_frames})",
+            "zoom-in": f"(1.15-0.15*{enter_frames})",
+            # back-out easing: overshoots past 1.0 and settles, so the card lands
+            "pop-in": (f"(0.80+0.20*(1+2.70158*pow({enter_frames}-1,3)"
+                       f"+1.70158*pow({enter_frames}-1,2)))"),
+        }.get(item.enter)
+        exit_factor = f"(1+0.10*{exit_frames})" if item.exit == "zoom-out" else None
+        factors = [f for f in (enter_factor, exit_factor) if f]
+        if factors:
+            product = "*".join(factors)
+            filters.append(f"scale=w='max(1,iw*({product}))':h='max(1,ih*({product}))':eval=frame")
 
-        if item.exit_duration > 0:
-            fade_start = max(0.0, clip_duration - item.exit_duration)
+        if item.exit_duration > 0 and item.exit in ALPHA_EXIT:
             filters.append(f"fade=t=out:st={fmt(fade_start)}:d={fmt(item.exit_duration)}:alpha=1")
 
         if item.opacity < 0.999999:
@@ -521,17 +582,24 @@ def build_filter_graph(items: list[RenderItem], fps: float, width: int, height: 
         filters.append(f"setpts=PTS+{fmt(item.start)}/TB")
         chains.append(f"[{input_idx}:v]{','.join(filters)}[ov{idx}]")
 
-        if item.enter == "slide-up":
-            travel = 72
-            y_expr = f"{item.y}+{travel}*(1-min(max((t-{fmt(item.start)})/{fmt(max(item.enter_duration, 0.001))},0),1))"
-            x_expr = str(item.x)
-        elif item.enter == "scale-in":
+        if factors:
             # Center the animated scale inside the original placement rectangle.
             x_expr = f"{item.x}+({item.width}-overlay_w)/2"
             y_expr = f"{item.y}+({item.height}-overlay_h)/2"
         else:
             x_expr = str(item.x)
             y_expr = str(item.y)
+
+        dx, dy = TRAVEL.get(item.enter or "", (0, 0))
+        if dx:
+            x_expr = f"({x_expr})+{dx}*(1-{enter_glob})"
+        if dy:
+            y_expr = f"({y_expr})+{dy}*(1-{enter_glob})"
+        ex, ey = EXIT_TRAVEL.get(item.exit or "", (0, 0))
+        if ex:
+            x_expr = f"({x_expr})+{ex}*({exit_glob})"
+        if ey:
+            y_expr = f"({y_expr})+{ey}*({exit_glob})"
 
         next_label = f"v{idx}"
         chains.append(

@@ -66,4 +66,4 @@ See `scripts/README.md` for the supported plan structure, animation behavior and
 
 ## Current renderer limitations
 
-Renderer v1 is a focused compositor, not a full nonlinear video editor. It supports template, SVG and image overlays with the animation presets documented in `scripts/README.md`. `draw-on` is a left-to-right reveal rather than path-by-path stroke tracing. `stagger` delays separate plan elements; it does not animate internal layers of a single template independently. Visual review remains necessary after technical checks.
+Renderer v1 is a focused compositor, not a full nonlinear video editor. It supports template, SVG and image overlays with the animation presets documented in `scripts/README.md` — twelve entrances and six exits. `draw-on` is a left-to-right reveal rather than path-by-path stroke tracing. `stagger` delays separate plan elements; it does not animate internal layers of a single template independently. The mask presets (`draw-on`, `wipe-*`) are computed per pixel and are the slowest path. There is no blur-in, no rotation and no per-word or per-line motion inside one element. Visual review remains necessary after technical checks.

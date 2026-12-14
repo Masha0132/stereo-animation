@@ -55,7 +55,16 @@
   "supported_animations": [
     "fade-in",
     "scale-in",
-    "slide-up"
+    "slide-up",
+    "slide-left",
+    "slide-right",
+    "drop-in",
+    "zoom-in",
+    "pop-in",
+    "draw-on",
+    "wipe-up",
+    "wipe-down",
+    "wipe-center"
   ],
   "tags": [
     "statistic",

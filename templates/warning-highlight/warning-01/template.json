@@ -41,7 +41,16 @@
   "supported_animations": [
     "fade-in",
     "slide-up",
-    "scale-in"
+    "scale-in",
+    "slide-left",
+    "slide-right",
+    "drop-in",
+    "zoom-in",
+    "pop-in",
+    "draw-on",
+    "wipe-up",
+    "wipe-down",
+    "wipe-center"
   ],
   "tags": [
     "warning",

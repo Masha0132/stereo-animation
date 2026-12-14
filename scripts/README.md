@@ -7,7 +7,7 @@
 - validates the plan against `schemas/animation-plan.schema.json`;
 - validates template IDs and fields using `templates/catalog.json` and each template's `template.json`;
 - renders template SVG, project SVG, and image assets into transparent PNG overlays;
-- applies fade-in, slide-up, scale-in, left-to-right draw-on reveal, staggered element delays, and fade-out;
+- applies the entrance presets `fade-in`, `slide-up`, `slide-left`, `slide-right`, `drop-in`, `scale-in`, `zoom-in`, `pop-in`, `draw-on`, `wipe-up`, `wipe-down`, `wipe-center`, `stagger`, and the exit presets `fade-out`, `slide-out-down`, `slide-out-up`, `slide-out-left`, `zoom-out`, `wipe-out-left`;
 - overlays elements by `z_index`;
 - re-encodes the video stream and stream-copies the original audio stream;
 - checks output dimensions, duration, and audio-stream count.
@@ -60,12 +60,28 @@ py scripts/render.py --plan "PATH_TO_JOB/animation-plan.json" --library . --dry-
 
 ## Animation behavior
 
+Entrance:
+
 - `fade-in`: alpha fade at the start of the element.
-- `slide-up`: fades in while moving upward into its final position.
+- `slide-up`: fades in while moving up 72 px into its final position.
+- `slide-left`: fades in while moving 96 px left into position (enters from the right).
+- `slide-right`: fades in while moving 96 px right into position (enters from the left).
+- `drop-in`: fades in while falling 72 px from above.
 - `scale-in`: fades in while scaling from 90% to 100%.
+- `zoom-in`: fades in while settling from 115% to 100%.
+- `pop-in`: fades in with a back-out overshoot past 100%, then settles.
 - `draw-on`: generic left-to-right reveal of the graphic (not path-by-path stroke tracing).
+- `wipe-up`: reveals bottom-to-top. `wipe-down`: reveals top-to-bottom. `wipe-center`: reveals outward from the vertical centre line.
 - `stagger`: applies a per-element start delay based on its order in the scene and `stagger_seconds`. Use separate plan elements in one scene for sequential reveal; a single composite template is not split into internal layers by v1.
-- `fade-out`: alpha fade at the end of the element.
+
+Exit:
+
+- `fade-out`: alpha fade at the end of the element (the default when no exit preset is given).
+- `slide-out-down`, `slide-out-up`, `slide-out-left`: leaves under its own motion, no alpha ramp.
+- `zoom-out`: grows to 110% while fading.
+- `wipe-out-left`: erases left-to-right.
+
+Travel presets move the overlay with `overlay` x/y expressions; mask presets (`draw-on`, `wipe-*`) run per-pixel `geq`, which is the slowest path in the compositor — the cost scales with the element's area and duration. Not implemented: blur-in, rotation, per-word or per-line animation inside one element, stroke tracing.
 
 Template elements are designed on the full-frame canvas. They may optionally use normalized `placement` coordinates (0–1) from the plan; this proportionally fits the visible artwork into that region. Custom SVG and image elements require `placement`.
 

@@ -1,0 +1,16 @@
+{
+  "id": "pop-in",
+  "type": "opacity+scale",
+  "description": "Пружинное появление с перелётом и возвратом.",
+  "duration_seconds": 0.5,
+  "easing": "back-out",
+  "from": {
+    "opacity": 0,
+    "scale": 0.8
+  },
+  "to": {
+    "opacity": 1,
+    "scale": 1.0
+  },
+  "renderer_v1": "Back-out easing: the element overshoots past 100% and settles."
+}

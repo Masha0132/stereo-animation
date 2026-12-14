@@ -119,14 +119,32 @@ Custom SVG files must be self-contained. Do not use remote URLs, external file r
 
 Use only animation presets supported by the schema and by the selected template's metadata. Renderer v1 supports:
 
-- `fade-in`;
-- `slide-up`;
-- `scale-in`;
-- `draw-on` — a left-to-right reveal, not true path-by-path stroke tracing;
-- `stagger` — staggered delays between separate plan elements, not automatic animation of internal parts of one composite template;
-- `fade-out`.
+Entrance:
 
-Do not describe or request unsupported effects as though they are implemented. If a desired effect is unavailable, choose the closest supported treatment or keep the element static.
+- `fade-in` — alpha ramp only;
+- `slide-up` — rises into place while fading;
+- `slide-left` — enters from the right and moves left into place;
+- `slide-right` — enters from the left and moves right into place;
+- `drop-in` — falls into place from above;
+- `scale-in` — grows from 90% to 100%;
+- `zoom-in` — settles down from 115% to 100% (push feel);
+- `pop-in` — overshoots past 100% and settles (back-out easing);
+- `draw-on` — a left-to-right reveal, not true path-by-path stroke tracing;
+- `wipe-up` — reveals bottom-to-top;
+- `wipe-down` — reveals top-to-bottom;
+- `wipe-center` — reveals outward from the vertical centre line;
+- `stagger` — staggered delays between separate plan elements, not automatic animation of internal parts of one composite template.
+
+Exit:
+
+- `fade-out`;
+- `slide-out-down`, `slide-out-up`, `slide-out-left` — leaves under its own motion;
+- `zoom-out` — grows slightly while fading;
+- `wipe-out-left` — erases left-to-right.
+
+Vary the motion. Do not dress a whole video in one or two presets: pick the movement per element from what the element does (a warning may drop in, a running list may slide from the side, a section title may wipe open, a quote may pop), and keep consecutive elements on different entrances unless the repetition is itself the point. `wipe-*` and `draw-on` run per-pixel `geq` and are the slowest presets — reach for them where a reveal earns its cost, not everywhere.
+
+Do not describe or request unsupported effects as though they are implemented. If a desired effect is unavailable, choose the closest supported treatment or keep the element static. There is no blur-in, no rotation, no per-word or per-line animation inside one element, and no path-by-path stroke tracing.
 
 Renderer v1 does not provide a full automatic word-by-word subtitle generator. Do not claim that full dynamic captions have been generated unless a dedicated caption workflow is actually available. Existing subtitles should be preserved and not duplicated; key phrases can be added as designed visual elements when useful.
 

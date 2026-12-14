@@ -1,0 +1,62 @@
+{
+  "id": "lower-third-01",
+  "name": "Lower third — карточка в пустой полосе кадра",
+  "category": "lower-third",
+  "version": "0.1.0",
+  "status": "renderer-ready-v1",
+  "purpose": "Поясняющая карточка для плотных кадров (запись экрана, эфир, мозаика участников), где во всём кадре свободна только узкая горизонтальная полоса.",
+  "source": "template.svg",
+  "preview": "preview.png",
+  "canvas": {
+    "width": 1920,
+    "height": 1080,
+    "transparent": true
+  },
+  "fields": [
+    {
+      "name": "eyebrow",
+      "type": "string",
+      "required": false,
+      "max_length": 24
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "required": true,
+      "max_length": 30
+    },
+    {
+      "name": "body",
+      "type": "string",
+      "required": false,
+      "max_length": 52
+    }
+  ],
+  "supported_animations": [
+    "fade-in",
+    "slide-up",
+    "scale-in",
+    "draw-on",
+    "slide-left",
+    "slide-right",
+    "drop-in",
+    "zoom-in",
+    "pop-in",
+    "wipe-up",
+    "wipe-down",
+    "wipe-center"
+  ],
+  "tags": [
+    "lower-third",
+    "band",
+    "dense-frame",
+    "screencast"
+  ],
+  "notes": [
+    "Композиция — одна горизонтальная карточка 1280x144 внутри холста 1920x1080; рендерер обрезает прозрачность и вписывает её в placement, поэтому реальную полосу задаёт план через placement.x/y/width/height.",
+    "Поля max_length рассчитаны по метрикам Manrope по самой широкой кириллице (щ ш м ф б): при предельной длине текст гарантированно остаётся внутри карточки и не обрезается на крае холста.",
+    "Акцентная полоса слева всегда Muted Gold. Для предупреждений и акцентных цитат используйте warning-01 и key-phrase-01.",
+    "Replace {{field_name}} tokens using the fields defined in this file. Optional template placement can be provided in animation-plan.json.",
+    "Before using it, measure the free band of the current video: never place this card over slides, interface content or participant cameras."
+  ]
+}

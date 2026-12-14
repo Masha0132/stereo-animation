@@ -1,0 +1,14 @@
+{
+  "id": "wipe-up",
+  "type": "mask-reveal",
+  "description": "Раскрытие снизу вверх.",
+  "duration_seconds": 0.55,
+  "easing": "linear",
+  "from": {
+    "mask_progress": 0
+  },
+  "to": {
+    "mask_progress": 1
+  },
+  "renderer_v1": "Rows appear from the bottom edge upward. Uses per-pixel geq, so it costs more than a fade."
+}

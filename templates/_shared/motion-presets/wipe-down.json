@@ -1,0 +1,14 @@
+{
+  "id": "wipe-down",
+  "type": "mask-reveal",
+  "description": "Раскрытие сверху вниз.",
+  "duration_seconds": 0.55,
+  "easing": "linear",
+  "from": {
+    "mask_progress": 0
+  },
+  "to": {
+    "mask_progress": 1
+  },
+  "renderer_v1": "Rows appear from the top edge downward. Uses per-pixel geq."
+}

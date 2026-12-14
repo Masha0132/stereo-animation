@@ -1,0 +1,14 @@
+{
+  "id": "slide-out-down",
+  "type": "translate",
+  "description": "Уход вниз без затухания.",
+  "duration_seconds": 0.35,
+  "easing": "ease-in",
+  "from": {
+    "translate_y": 0
+  },
+  "to": {
+    "translate_y": 72
+  },
+  "renderer_v1": "The element leaves downward during the exit window."
+}

@@ -1,0 +1,14 @@
+{
+  "id": "slide-out-left",
+  "type": "translate",
+  "description": "Уезд влево без затухания.",
+  "duration_seconds": 0.35,
+  "easing": "ease-in",
+  "from": {
+    "translate_x": 0
+  },
+  "to": {
+    "translate_x": -120
+  },
+  "renderer_v1": "The element slides off to the left during the exit window."
+}

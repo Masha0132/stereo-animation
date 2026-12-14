@@ -1,0 +1,14 @@
+{
+  "id": "wipe-out-left",
+  "type": "mask-reveal",
+  "description": "Стирание слева направо.",
+  "duration_seconds": 0.4,
+  "easing": "linear",
+  "from": {
+    "mask_progress": 0
+  },
+  "to": {
+    "mask_progress": 1
+  },
+  "renderer_v1": "Columns are erased from the left edge rightward. Uses per-pixel geq."
+}

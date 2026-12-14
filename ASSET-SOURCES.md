@@ -47,4 +47,4 @@ For real product interfaces, use screenshots supplied by the user or publicly av
 
 ## Motion
 
-The pack includes reusable motion presets in `templates/_shared/motion-presets/`. Renderer v1 implements fade-in, fade-out, slide-up, scale-in, left-to-right draw-on reveal, and staggered delays between separate elements. FFmpeg is the compositor, not an asset library.
+The pack includes reusable motion presets in `templates/_shared/motion-presets/`. Renderer v1 implements the entrances fade-in, slide-up, slide-left, slide-right, drop-in, scale-in, zoom-in, pop-in, draw-on, wipe-up, wipe-down, wipe-center and staggered delays between separate elements, and the exits fade-out, slide-out-down, slide-out-up, slide-out-left, zoom-out and wipe-out-left. FFmpeg is the compositor, not an asset library.

@@ -391,8 +391,16 @@
           "enum": [
             "fade-in",
             "slide-up",
+            "slide-left",
+            "slide-right",
+            "drop-in",
             "scale-in",
+            "zoom-in",
+            "pop-in",
             "draw-on",
+            "wipe-up",
+            "wipe-down",
+            "wipe-center",
             "stagger"
           ]
         },
@@ -424,7 +432,14 @@
       "properties": {
         "preset": {
           "type": "string",
-          "const": "fade-out"
+          "enum": [
+            "fade-out",
+            "slide-out-down",
+            "slide-out-up",
+            "slide-out-left",
+            "zoom-out",
+            "wipe-out-left"
+          ]
         },
         "duration_seconds": {
           "type": "number",

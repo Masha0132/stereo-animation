@@ -1,8 +1,8 @@
 {
   "library": "stereo-animation-templates",
-  "version": 3,
+  "version": 4,
   "status": "renderer-connected-v1",
-  "description": "Reusable SVG composition templates connected to the STEREO AI v1 rendering engine.",
+  "description": "Reusable SVG composition templates connected to the STEREO AI v1 rendering engine, including a lower-third band card for dense screencast frames.",
   "creation_policy": {
     "creative_freedom": "high",
     "auto_save_best_universal_elements": true,
@@ -66,6 +66,13 @@
       "id": "warning-highlight",
       "path": "warning-highlight/",
       "purpose": "Warnings, errors and important highlights",
+      "status": "renderer-ready-v1",
+      "template_count": 1
+    },
+    {
+      "id": "lower-third",
+      "path": "lower-third/",
+      "purpose": "Compact band cards for frames with no large free area (screen recordings, webinar mosaics)",
       "status": "renderer-ready-v1",
       "template_count": 1
     }
@@ -177,6 +184,20 @@
         "warning",
         "risk",
         "alert"
+      ]
+    },
+    {
+      "id": "lower-third-01",
+      "category": "lower-third",
+      "name": "Lower third — карточка в пустой полосе кадра",
+      "purpose": "Поясняющая карточка в узкой свободной полосе плотного кадра.",
+      "path": "lower-third/lower-third-01/",
+      "status": "renderer-ready-v1",
+      "tags": [
+        "lower-third",
+        "band",
+        "dense-frame",
+        "screencast"
       ]
     }
   ]
