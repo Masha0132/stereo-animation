@@ -1,16 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
-<defs>
-  <linearGradient id="accentGradient" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#C15BEA"/><stop offset="1" stop-color="#ED56E4"/></linearGradient>
-  <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="18"/></filter>
-</defs>
 
 <g id="statistics" data-template="statistics">
-  <text x="145" y="190" font-family="Manrope, Arial, sans-serif" font-size="60" font-weight="800" fill="#F7F5F8" >{{title}}</text>
-  <text x="165" y="570" font-family="Manrope, Arial, sans-serif" font-size="210" font-weight="800" fill="url(#accentGradient)" letter-spacing="-8">{{value}}</text>
-  <text x="175" y="650" font-family="Manrope, Arial, sans-serif" font-size="48" font-weight="700" fill="#F7F5F8" >{{metric_label}}</text>
-  <rect x="900" y="370" width="700" height="70" rx="35" fill="#241B38" stroke="#493B59" stroke-width="2" />
-  <rect x="900" y="370" width="{{bar_width}}" height="70" rx="35" fill="url(#accentGradient)"/>
-  <text x="900" y="535" font-family="Manrope, Arial, sans-serif" font-size="34" font-weight="500" fill="#B8B1C0" >{{note_line_1}}</text>
-  <text x="900" y="590" font-family="Manrope, Arial, sans-serif" font-size="34" font-weight="500" fill="#B8B1C0" >{{note_line_2}}</text>
+  <text x="145" y="190" font-family="Manrope, Arial, sans-serif" font-size="60" font-weight="800" fill="#EAEAE5">{{title}}</text>
+  <text x="165" y="570" font-family="Manrope, Arial, sans-serif" font-size="210" font-weight="800" fill="#EEB255" letter-spacing="-8">{{value}}</text>
+  <text x="175" y="650" font-family="Manrope, Arial, sans-serif" font-size="48" font-weight="700" fill="#EAEAE5">{{metric_label}}</text>
+  <path d="M930 368.5 C967.4 363.5, 1079.8 367.8, 1145 367.6 C1210.2 367.5, 1289.8 367.8, 1355 367.6 C1420.2 367.5, 1532.7 361.6, 1570 366.6 C1607.3 371.5, 1594.3 395.2, 1598.3 400 C1602.4 404.8, 1596.7 395.6, 1596.6 398 C1596.5 400.4, 1597.7 413.7, 1597.7 415.5 C1597.8 417.3, 1601.1 406.7, 1596.9 410 C1592.6 413.3, 1607.1 432.9, 1570 437.3 C1532.9 441.7, 1420.2 438.8, 1355 438.7 C1289.8 438.5, 1210.2 436.3, 1145 436.2 C1079.8 436.2, 967.2 442.2, 930 438.2 C892.8 434.2, 906.9 413.5, 902.3 410 C897.8 406.5, 900.1 417.3, 900.3 415.5 C900.5 413.7, 903.3 400.4, 903.4 398 C903.6 395.6, 897.2 404.5, 901.3 400 C905.4 395.5, 892.6 373.4, 930 368.5 Z" fill="none" stroke="#EAEAE5" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="900" y="370" width="{{bar_width}}" height="70" rx="35" fill="#EEB255"/>
+  <text x="900" y="535" font-family="Manrope, Arial, sans-serif" font-size="34" font-weight="500" fill="#EAEAE5" fill-opacity="0.66">{{note_line_1}}</text>
+  <text x="900" y="590" font-family="Manrope, Arial, sans-serif" font-size="34" font-weight="500" fill="#EAEAE5" fill-opacity="0.66">{{note_line_2}}</text>
 </g>
 </svg>

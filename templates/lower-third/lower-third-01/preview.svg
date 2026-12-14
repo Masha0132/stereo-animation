@@ -1,9 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+
+<rect width="1920" height="1080" fill="#1D1D1A"/>
 <g id="lower-third" data-template="lower-third">
-  <rect x="100" y="468" width="1280" height="144" rx="20" fill="#1C1730" fill-opacity="0.94" stroke="#493B59" stroke-width="2"/>
-  <rect x="100" y="492" width="8" height="96" rx="4" fill="#D6A94F"/>
-  <text x="140" y="512" font-family="Manrope ExtraBold" font-size="20" letter-spacing="3.6" fill="#D6A94F">DEEPSEEK</text>
-  <text x="140" y="562" font-family="Manrope ExtraBold" font-size="48" fill="#F7F5F8">Первая модель</text>
-  <text x="140" y="600" font-family="Manrope Medium" font-size="28" fill="#B8B1C0">Превью нет — выдал код, вставлял руками</text>
+  <path d="M120 465.2 C188.8 461.6, 423.5 464.6, 548 464.8 C672.5 465, 807.5 466.6, 932 466.5 C1056.5 466.3, 1290.6 460.7, 1360 464 C1429.4 467.3, 1380.9 478.6, 1384.4 488 C1388 497.4, 1383.2 514.3, 1383.1 525.6 C1383 536.9, 1383.8 551.4, 1384 561.6 C1384.3 571.8, 1388.5 584, 1384.8 592 C1381.1 600, 1429.4 610.7, 1360 613.9 C1290.6 617.1, 1056.5 613, 932 613 C807.5 613, 672.5 614.2, 548 613.9 C423.5 613.6, 188.9 614.5, 120 611.1 C51.1 607.8, 102 599.6, 99 592 C95.9 584.4, 100 571.8, 100.2 561.6 C100.4 551.4, 100.4 536.9, 100.2 525.6 C100 514.3, 96 497.3, 99 488 C102.1 478.7, 51.2 468.7, 120 465.2 Z" fill="#1D1D1A" fill-opacity="0.72" stroke="#EAEAE5" stroke-opacity="0.35" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M122 492 C122 495, 122 506.5, 122 512 C122 517.5, 122 522.7, 122 528.8 C122 535, 122 546.8, 122 553 C122 559.3, 122 565.3, 122 570.6 C122 576, 122 586, 122 588.7" fill="none" stroke="#EEB255" stroke-width="5" stroke-linecap="round"/>
+  <text x="140" y="512" font-family="Manrope ExtraBold" font-size="20" letter-spacing="3.6" fill="#EEB255">DEEPSEEK</text>
+  <text x="140" y="562" font-family="Manrope ExtraBold" font-size="48" fill="#EAEAE5">Первая модель</text>
+  <text x="140" y="600" font-family="Manrope Medium" font-size="28" fill="#EAEAE5" fill-opacity="0.66">Превью нет — выдал код, вставлял руками</text>
 </g>
 </svg>

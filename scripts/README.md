@@ -18,7 +18,7 @@
 - change speed or resolution;
 - process blur or privacy information;
 - modify or re-encode audio;
-- generate the animation plan. the AI agent running the skill prepares the plan; this script executes it.
+- generate the animation plan. The AI agent running the skill prepares the plan; this script executes it.
 
 ## Requirements
 
@@ -29,15 +29,16 @@
 
 Install packages:
 
-```powershell
-py -m pip install -r scripts/requirements.txt
+```bash
+python3 -m pip install -r scripts/requirements.txt
+# Windows: py -m pip install -r scripts/requirements.txt
 ```
 
 On Windows, CairoSVG may need a separate Cairo runtime (for example, through a GTK bundle) and build tools. Its official installation guide explicitly notes this Windows prerequisite. If `pip install CairoSVG` fails with a missing Cairo DLL, install a compatible Cairo/GTK runtime, add its `bin` directory to PATH, then retry. Documentation: https://cairosvg.org/documentation/ .
 
 Check FFmpeg:
 
-```powershell
+```bash
 ffmpeg -version
 ffprobe -version
 ```
@@ -46,16 +47,18 @@ ffprobe -version
 
 Run from the root of the `stereo-animation` skill folder:
 
-```powershell
-python3 scripts/render.py  # Windows: py scripts/render.py --plan "PATH_TO_JOB/animation-plan.json" --library . --output "PATH_TO_JOB/stereo-animation.mp4"
+```bash
+python3 scripts/render.py --plan "PATH_TO_JOB/animation-plan.json" --library . --output "PATH_TO_JOB/stereo-animation.mp4"
+# Windows: py scripts/render.py --plan "PATH_TO_JOB/animation-plan.json" --library . --output "PATH_TO_JOB/stereo-animation.mp4"
 ```
 
 The `source_video` in the plan is resolved relative to the plan file unless an absolute path is supplied. `generated_assets/...` paths are also resolved relative to the folder containing `animation-plan.json`.
 
 Test validation without starting a render:
 
-```powershell
-python3 scripts/render.py  # Windows: py scripts/render.py --plan "PATH_TO_JOB/animation-plan.json" --library . --dry-run
+```bash
+python3 scripts/render.py --plan "PATH_TO_JOB/animation-plan.json" --library . --dry-run
+# Windows: py scripts/render.py --plan "PATH_TO_JOB/animation-plan.json" --library . --dry-run
 ```
 
 ## Animation behavior

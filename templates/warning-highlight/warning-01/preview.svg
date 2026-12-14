@@ -1,21 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
-<defs>
-  <linearGradient id="accentGradient" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#C15BEA"/><stop offset="1" stop-color="#ED56E4"/></linearGradient>
-  <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="18"/></filter>
-</defs>
 
-<rect width="1920" height="1080" fill="#0B0716"/>
+<rect width="1920" height="1080" fill="#1D1D1A"/>
 <g id="warning-highlight" data-template="warning-highlight">
-  <rect x="145" y="300" width="1200" height="470" rx="34" fill="none" stroke="#E56F70" stroke-width="4" />
-  <g id="warning-icon" aria-label="Warning" fill="none" stroke="#E56F70" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M280 310 L228 402 L332 402 Z" stroke-width="8"/>
-    <path d="M280 340 L280 372" stroke-width="8"/>
-    <circle cx="280" cy="388" r="5" fill="#E56F70" stroke="none"/>
+  <path d="M175 303.3 C238.7 299.4, 450 304.6, 565 304.4 C680 304.2, 810 302.2, 925 301.9 C1040 301.6, 1250.7 298.2, 1315 302.5 C1379.3 306.8, 1340.1 301.5, 1344.6 330 C1349 358.5, 1343.6 445.8, 1343.8 488 C1344 530.2, 1345.8 566.9, 1345.9 605.5 C1346.1 644.1, 1349.3 715.4, 1344.5 740 C1339.8 764.6, 1379.3 761.9, 1315 765.9 C1250.7 769.8, 1040 765.8, 925 765.6 C810 765.5, 680 764.6, 565 764.9 C450 765.2, 238.3 771.4, 175 767.6 C111.7 763.8, 156.1 764.9, 152.2 740 C148.4 715.1, 149.7 644.1, 149.7 605.5 C149.7 566.9, 152.2 530.2, 152.1 488 C152.1 445.8, 145.9 358.3, 149.4 330 C152.9 301.7, 111.3 307.2, 175 303.3 Z" fill="#1D1D1A" fill-opacity="0.45" stroke="#EEB255" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <g id="warning-icon" aria-label="Warning" fill="none" stroke="#EEB255" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M280 310 L228 402 L332 402 Z" stroke-width="6"/>
+    <path d="M280 342 L280 372" stroke-width="6"/>
+    <circle cx="280" cy="388" r="5" fill="#EEB255" stroke="none"/>
   </g>
-  <text x="390" y="371" font-family="Manrope, Arial, sans-serif" font-size="30" font-weight="800" fill="#E56F70" dominant-baseline="alphabetic">ВАЖНО</text>
-  <text x="225" y="520" font-family="Manrope, Arial, sans-serif" font-size="74" font-weight="800" fill="#F7F5F8" >Не передавай API-ключи</text>
-  <text x="225" y="615" font-family="Manrope, Arial, sans-serif" font-size="36" font-weight="500" fill="#B8B1C0" >Секретные ключи дают доступ к аккаунту.</text>
-  <text x="225" y="675" font-family="Manrope, Arial, sans-serif" font-size="36" font-weight="500" fill="#B8B1C0" >Храни их в защищённом окружении.</text>
-  <path d="M225 720 C348.2 711, 493.8 727, 628.2 718 S729.0 721, 785 715" fill="none" stroke="#E56F70" stroke-width="8" stroke-linecap="round"/>
+  <text x="390" y="371" font-family="Manrope, Arial, sans-serif" font-size="30" font-weight="800" fill="#EEB255" dominant-baseline="alphabetic">ВАЖНО</text>
+  <text x="225" y="520" font-family="Manrope, Arial, sans-serif" font-size="74" font-weight="800" fill="#EAEAE5">Не передавай API-ключи</text>
+  <text x="225" y="615" font-family="Manrope, Arial, sans-serif" font-size="36" font-weight="500" fill="#EAEAE5" fill-opacity="0.66">Секретные ключи дают доступ к аккаунту.</text>
+  <text x="225" y="675" font-family="Manrope, Arial, sans-serif" font-size="36" font-weight="500" fill="#EAEAE5" fill-opacity="0.66">Храни их в защищённом окружении.</text>
+  <path d="M224.9 720 C239.3 719.9, 292.4 719.4, 320.7 719.2 C348.9 718.9, 385.3 718.6, 413.3 718.3 C441.4 718.1, 479.2 717.8, 507.8 717.5 C536.4 717.2, 575.9 716.9, 604 716.7 C632.1 716.4, 668.3 716.1, 695.2 715.8 C722.1 715.6, 770.1 715.1, 783.3 715" fill="none" stroke="#EEB255" stroke-width="6" stroke-linecap="round"/>
 </g>
 </svg>

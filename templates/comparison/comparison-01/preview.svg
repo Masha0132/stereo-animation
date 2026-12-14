@@ -1,25 +1,21 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
-<defs>
-  <linearGradient id="accentGradient" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#C15BEA"/><stop offset="1" stop-color="#ED56E4"/></linearGradient>
-  <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="18"/></filter>
-</defs>
-<rect width="1920" height="1080" fill="#0B0716"/>
 
+<rect width="1920" height="1080" fill="#1D1D1A"/>
 <g id="comparison" data-template="comparison">
-  <text x="145" y="170" font-family="Manrope, Arial, sans-serif" font-size="62" font-weight="800" fill="#F7F5F8" >Два подхода к автоматизации</text>
-  <rect x="145" y="280" width="740" height="620" rx="34" fill="#1C1730" stroke="#493B59" stroke-width="3" />
-  <rect x="1035" y="280" width="740" height="620" rx="34" fill="#1C1730" stroke="#493B59" stroke-width="3" />
-  <rect x="145" y="280" width="740" height="115" rx="34" fill="#C15BEA" opacity="0.16"/>
-  <rect x="1035" y="280" width="740" height="115" rx="34" fill="#DC7858" opacity="0.16"/>
-  <text x="205" y="355" font-family="Manrope, Arial, sans-serif" font-size="52" font-weight="800" fill="#C15BEA" >Вручную</text>
-  <text x="1095" y="355" font-family="Manrope, Arial, sans-serif" font-size="52" font-weight="800" fill="#DC7858" >С AI-агентом</text>
-  <text x="205" y="500" font-family="Manrope, Arial, sans-serif" font-size="36" font-weight="600" fill="#F7F5F8" >•  Повторяющиеся действия</text>
-  <text x="205" y="610" font-family="Manrope, Arial, sans-serif" font-size="36" font-weight="600" fill="#F7F5F8" >•  Ручной контроль каждого шага</text>
-  <text x="205" y="720" font-family="Manrope, Arial, sans-serif" font-size="36" font-weight="600" fill="#F7F5F8" >•  Больше времени</text>
-  <text x="1095" y="500" font-family="Manrope, Arial, sans-serif" font-size="36" font-weight="600" fill="#F7F5F8" >•  Автоматический запуск</text>
-  <text x="1095" y="610" font-family="Manrope, Arial, sans-serif" font-size="36" font-weight="600" fill="#F7F5F8" >•  Связанные инструменты</text>
-  <text x="1095" y="720" font-family="Manrope, Arial, sans-serif" font-size="36" font-weight="600" fill="#F7F5F8" >•  Меньше рутины</text>
-  <circle cx="960" cy="580" r="62" fill="#0B0716" stroke="#D6A94F" stroke-width="4"/>
-  <text x="930" y="595" font-family="Manrope, Arial, sans-serif" font-size="38" font-weight="800" fill="#D6A94F" >VS</text>
+  <text x="145" y="170" font-family="Manrope, Arial, sans-serif" font-size="62" font-weight="800" fill="#EAEAE5">Два подхода к автоматизации</text>
+  <path d="M175 282.1 C214.2 277.3, 334.8 279, 404 278.6 C473.2 278.3, 556.8 279.4, 626 279.8 C695.2 280.2, 815.4 276.7, 855 281.3 C894.6 286, 879.5 272.2, 884.1 310 C888.8 347.8, 885.6 470.8, 885.3 528 C885 585.2, 882.7 630.6, 882.3 683 C882 735.4, 887.1 837, 882.9 870 C878.7 903, 894.4 894, 855 898.3 C815.6 902.5, 695.2 898.1, 626 897.9 C556.8 897.7, 473.2 896.6, 404 896.9 C334.8 897.1, 214.8 903.6, 175 899.5 C135.2 895.4, 149.2 903.2, 144.7 870 C140.3 836.8, 145.5 735.4, 146 683 C146.6 630.6, 148.1 585.2, 148.5 528 C148.8 470.8, 144 347.7, 148.1 310 C152.1 272.3, 135.8 286.9, 175 282.1 Z" fill="#1D1D1A" fill-opacity="0.3" stroke="#EAEAE5" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M1065 277.6 C1104.7 272.5, 1224.8 277.1, 1294 277 C1363.2 276.8, 1446.8 277.3, 1516 276.8 C1585.2 276.4, 1704.1 269, 1745 274.1 C1785.9 279.2, 1777.2 271.1, 1782.6 310 C1788 348.9, 1780.6 470.8, 1780.3 528 C1780.1 585.2, 1781.4 630.6, 1781.1 683 C1780.9 735.4, 1784.2 836.9, 1778.7 870 C1773.2 903.1, 1785.3 893.9, 1745 898.7 C1704.7 903.5, 1585.2 901.5, 1516 901.3 C1446.8 901.1, 1363.2 898.1, 1294 897.6 C1224.8 897.1, 1104.8 902.1, 1065 897.9 C1025.2 893.7, 1038.9 902.9, 1034.2 870 C1029.5 837.1, 1034.3 735.4, 1034.4 683 C1034.5 630.6, 1034.9 585.2, 1035 528 C1035.1 470.8, 1030.4 348.4, 1035 310 C1039.6 271.6, 1025.3 282.7, 1065 277.6 Z" fill="#1D1D1A" fill-opacity="0.3" stroke="#EAEAE5" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M205 388 C216.2 387.9, 258.9 387.4, 279.6 387.2 C300.3 387, 322.3 386.6, 342.9 386.4 C363.5 386.2, 395.5 385.8, 416.8 385.6 C438 385.4, 462.9 385, 484.5 384.8 C506.1 384.6, 549.1 384.1, 560.5 384" fill="none" stroke="#EEB255" stroke-width="5" stroke-linecap="round"/>
+  <path d="M1095.8 388 C1107 387.9, 1149.7 387.4, 1170.1 387.2 C1190.6 387, 1212.4 386.6, 1232.4 386.4 C1252.3 386.2, 1280.3 385.8, 1303 385.6 C1325.8 385.4, 1362 385, 1383.9 384.8 C1405.9 384.6, 1439.6 384.1, 1449.4 384" fill="none" stroke="#EAEAE5" stroke-width="5" stroke-linecap="round"/>
+  <text x="205" y="355" font-family="Manrope, Arial, sans-serif" font-size="52" font-weight="800" fill="#EEB255">Вручную</text>
+  <text x="1095" y="355" font-family="Manrope, Arial, sans-serif" font-size="52" font-weight="800" fill="#EAEAE5">С AI-агентом</text>
+  <text x="205" y="500" font-family="Manrope, Arial, sans-serif" font-size="36" font-weight="600" fill="#EAEAE5">•  Повторяющиеся действия</text>
+  <text x="1095" y="500" font-family="Manrope, Arial, sans-serif" font-size="36" font-weight="600" fill="#EAEAE5">•  Автоматический запуск</text>
+  <text x="205" y="610" font-family="Manrope, Arial, sans-serif" font-size="36" font-weight="600" fill="#EAEAE5">•  Ручной контроль каждого шага</text>
+  <text x="1095" y="610" font-family="Manrope, Arial, sans-serif" font-size="36" font-weight="600" fill="#EAEAE5">•  Связанные инструменты</text>
+  <text x="205" y="720" font-family="Manrope, Arial, sans-serif" font-size="36" font-weight="600" fill="#EAEAE5">•  Больше времени</text>
+  <text x="1095" y="720" font-family="Manrope, Arial, sans-serif" font-size="36" font-weight="600" fill="#EAEAE5">•  Меньше рутины</text>
+  <path d="M979.6 639.7 C971 641.9, 961.4 639.7, 952.2 638.8 C943 637.9, 931.7 638.8, 924.5 634.1 C917.2 629.5, 913 618.9, 908.7 610.9 C904.3 602.8, 899.9 594.5, 898.5 585.7 C897.1 576.8, 897.4 566.5, 900.2 557.7 C902.9 549, 908.4 539.5, 915.1 533.3 C921.8 527.1, 931.6 523.2, 940.5 520.6 C949.4 517.9, 959.4 516.1, 968.3 517.3 C977.3 518.6, 986.4 523, 994.2 528 C1002 532.9, 1010.9 539.1, 1015.2 546.8 C1019.4 554.6, 1019.2 565.3, 1019.9 574.5 C1020.6 583.7, 1022 593.6, 1019.3 602.1 C1016.5 610.5, 1010.1 618.9, 1003.4 625.2 C996.8 631.5, 988.1 637.4, 979.6 639.7 Z" fill="none" stroke="#EEB255" stroke-width="4" stroke-linecap="round"/>
+  <text x="930" y="595" font-family="Manrope, Arial, sans-serif" font-size="38" font-weight="800" fill="#EEB255">VS</text>
 </g>
 </svg>
