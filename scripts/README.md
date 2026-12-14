@@ -61,6 +61,27 @@ python3 scripts/render.py --plan "PATH_TO_JOB/animation-plan.json" --library . -
 # Windows: py scripts/render.py --plan "PATH_TO_JOB/animation-plan.json" --library . --dry-run
 ```
 
+## Quality gates
+
+Alongside schema validation the renderer prints a coverage line and warns on the
+things a valid plan can still get wrong (they mirror `SKILL.md` hard rules 9 and 10):
+
+- `Покрытие графикой: X с из Y с (Z%)` plus the list of uncovered intervals — a gap
+  longer than `MAX_EMPTY_GAP_SECONDS` (0.4 s) or total coverage below 90% warns that the
+  frame is sitting empty.
+- `элемент … стоит на полной непрозрачности N с` — an element whose window is shorter than
+  `enter_duration + exit_duration + 0.5 s` never reaches a readable dwell. The window used is
+  the effective one, after the resolved `stagger` delay.
+- `шаблон … сжат до N от проектного размера` — a `template` whose artwork is contain-fitted
+  into `placement` below 0.80 of its design size. Its text then renders smaller than typical
+  burned-in captions; enlarge the box or draw a `custom_svg` at real frame pixels.
+
+All three are warnings on stderr, not errors: a deliberately sparse video is a legitimate
+choice, but it has to be an intentional one. The constants live at the top of `render.py`.
+
+Because a failed render writes nothing, always capture the exit code and delete the previous
+output before re-rendering — otherwise the checks below run against a stale file.
+
 ## Animation behavior
 
 Entrance:

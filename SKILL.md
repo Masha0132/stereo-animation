@@ -16,6 +16,9 @@ description: Adds a branded chalkboard-style infographic layer (animated titles,
 7. **Never invent content**: no fake screenshots, UI, logos, quotes, numbers or timestamps.
 8. **The look is defined by `references/visual-style.md` (chalkboard hand-drawn infographic). Do not pick your own palette, fonts or layout.** No blue backgrounds, no purple cards unless a template says so.
 
+9. **The frame must not sit empty while the video runs.** Graphics or motion must be present almost continuously: compute the uncovered intervals of the plan and keep every gap ≤ 0.4 s and total coverage ≥ 90% of the duration. A "quiet beat" means one simple element instead of three competing ones — not a bare background. This is strictest when the shot has no speaker (flat background, subtitles-only drafts): there the graphic layer is the only visual content, so an empty second is a visible hole.
+10. **Readability is measured, not assumed.** Before rendering check three numbers: (a) every element stays at full opacity for ≥ 0.5 s, i.e. its window is ≥ `enter_duration + exit_duration + 0.5`; (b) a `template` scaled into `placement` must not shrink below 0.80 of its design size — below that its text is smaller than the burned-in captions, so draw a `custom_svg` at real frame pixels instead; (c) the smallest text in the frame keeps a cap height of ≥ 34 px at the video's own resolution. Verify (c) by measuring glyphs in the rendered pixels, not by trusting the authored font size.
+
 If any hard rule conflicts with a user request, say so and ask.
 
 ## 1. Required reading (before any work)
@@ -83,8 +86,10 @@ Follow `references/directing-rules.md`. Short version:
 
 - Group speech into meaningful episodes; one graphic per idea, not per sentence.
 - Typical scenes for this channel (catalogue in `visual-style.md` §6): numbered reason title + list, "myth" with struck-through phrase, A → B arrow chain, progress/limit bar, flagged list, short quote/dialogue box, single big icon + caption.
-- Alternate busy scenes with quiet ones where only the speaker is visible.
-- Use library templates first and adapt them; draw a `custom_svg` in the same chalk style when no template fits.
+- Alternate busy scenes with quiet ones where only the speaker is visible — but never leave the frame empty (hard rule 9): a quiet beat is one simple element, not a gap.
+- Cover the whole duration deliberately. Print the uncovered intervals from the plan builder and fix any gap above 0.4 s by splitting a beat into two timed elements, starting the next element earlier, or holding the previous one longer.
+- Give every element enough dwell: window ≥ `enter_duration + exit_duration + 0.5 s`. A card that flashes for 0.17 s at full opacity is unreadable even though the plan validates.
+- Use library templates first and adapt them; draw a `custom_svg` in the same chalk style when no template fits. In a narrow or portrait target a full-frame template often has to shrink below the readable limit — measure the contain scale and fall back to `custom_svg` instead of delivering tiny text.
 - Real products need real screenshots supplied by the user; otherwise use clearly schematic drawings.
 
 ## 7. Write `animation-plan.json`
@@ -94,8 +99,11 @@ The format is `schemas/animation-plan.schema.json`. Required: `schema_version`, 
 Element kinds: `template` (exact fields from its `template.json`, optional `placement`), `custom_svg` (self-contained SVG in `generated_assets/`, required normalized `placement`), `image` (PNG/JPG/WEBP in `generated_assets/`, `placement`, `fit`).
 
 - Times come from the current video; element times lie inside their scene and inside the video.
-- `placement` is normalized 0–1 (`x`, `y`, `width`, `height`). Keep every element out of the speaker window and the subtitle zone (`visual-style.md` §4).
+- `placement` is normalized 0–1 (`x`, `y`, `width`, `height`). Keep every element out of the speaker window and the subtitle zone (`visual-style.md` §4). The schema rejects a negative `x`/`y`, so when you solve placements from measured artwork geometry, clamp them into `0 ≤ x ≤ 1 - width` and re-check the intended centre afterwards — a block whose drawing is off-centre inside its own canvas can silently produce a negative offset.
+- Measure the subtitle band of the current file instead of assuming a safe zone: on vertical subtitles-only drafts the burned captions own roughly the lower 0.60–0.76 of the frame, and the renderer will happily draw straight over them.
 - Custom SVG: no remote URLs, external files, scripts, event handlers, `foreignObject`, `iframe`, `object`, `embed`. Inline all icons as paths. Fonts by family name only.
+- CairoSVG performs no wrapping and no auto-shrink and **silently cuts anything outside the canvas** — both a long `<text>` line and a rough stroke that crosses the edge. Break copy with real font metrics (`PIL.ImageFont` on the installed Manrope TTFs) and assert that the rasterized alpha bbox lies strictly inside the canvas for every generated asset; print the bbox from the asset builder.
+- When an overlay group must align with another (a highlight ring around a slot, a badge on a card corner), note that `render.py` maps the SVG canvas origin to `(placement.x * width, placement.y * height)` — the alpha-crop offset cancels out. Publish anchor points from the asset builder and solve placements from them instead of eyeballing coordinates.
 - Animations implemented: the chalk default set `fade-in`, `slide-up`, `scale-in`, `draw-on` (left-to-right reveal), `stagger` (delays between separate elements), `fade-out`, plus the accents `slide-left`, `slide-right`, `drop-in`, `zoom-in`, `pop-in`, `wipe-up`, `wipe-down`, `wipe-center` and the exits `slide-out-down`, `slide-out-up`, `slide-out-left`, `zoom-out`, `wipe-out-left`. Nothing else exists — no blur-in, no rotation, no per-word/per-line motion inside one element, no path-by-path stroke tracing. Do not promise anything outside this list.
 - Pick the movement per element from what the element does and keep neighbouring elements from repeating the same entrance, unless the repetition itself is the point (`visual-style.md` §7). `pop-in` and `wipe-*` are accents, not the default: the scene must still read as calm chalk. `draw-on` and `wipe-*` run per-pixel `geq` and are the slowest presets.
 - For lists and chains, make each item a separate element and use `stagger` so items appear one by one in time with the speech.
@@ -109,6 +117,12 @@ python3 scripts/render.py --plan "JOB/animation-plan.json" --library . --output 
 
 (Windows: `py` instead of `python3`.) Fix every validation error first. The output must not be the same path as the source.
 
+Run the checks as gates, not as decoration:
+
+- Capture the exit code of `--dry-run` (`echo $?`) and treat any non-zero as a failed render. A plan that fails schema validation writes nothing.
+- **Delete the previous output before re-rendering.** Otherwise a failed render leaves the older file in place and every later check silently measures the wrong video.
+- After a successful render, compare timestamps: the plan and every asset must be older than the output. If they are not, you verified a stale file.
+
 ## 9. Review the real result
 
 Command success is not enough. Extract frames from the **rendered** video at the start, middle and end of each scene and look at them. Check:
@@ -119,6 +133,12 @@ Command success is not enough. Extract frames from the **rendered** video at the
 - graphics match what is being said at that moment;
 - no two graphics fight for attention;
 - duration, resolution, FPS and audio stream equal the source.
+
+Add three measured checks, because "it looked fine in the plan" is not evidence:
+
+- **Sample inside every transition window**, not only at steady state. A single frame per element cannot tell an animated reveal from one that collapsed; take two or three frames within each entrance and exit and confirm the mask actually moves.
+- **Measure contrast in the output**: diff each element region against the same region of the untouched source, then compare the ink luminance with the local background. Aim for ≥ 4.5:1 on body text and ≥ 3:1 on large display text; on a coloured source background the brand palette can behave very differently from the design reference.
+- **Measure glyph height in rendered pixels** (row extents of the ink), and compare it with any burned-in captions in the same frame — graphics that render smaller than the subtitles read as a mistake. Do not report the authored font size as the result.
 
 Fix and re-render if anything is off. If you could not look at frames, say that only technical checks were done.
 
@@ -137,9 +157,15 @@ Save the final MP4 and `report.md` in the job folder. The report states: input/o
 - [ ] Read visual-style.md and directing-rules.md
 - [ ] Transcript found or generated, timing matches the cleaned video
 - [ ] Contact sheet of the source viewed, speaker/subtitle zones identified
-- [ ] Plan uses real video metadata, passes `--dry-run`
+- [ ] Plan uses real video metadata, passes `--dry-run` (exit code checked)
+- [ ] Subtitle/speaker zones measured on this file, not assumed
+- [ ] Coverage ≥ 90%, every gap ≤ 0.4 s, every element dwells ≥ 0.5 s at full opacity
+- [ ] Every template's contain scale ≥ 0.80 (otherwise replaced by `custom_svg`)
+- [ ] Alpha bbox of every generated SVG verified inside its canvas
+- [ ] Previous output deleted before re-rendering; output newer than plan and assets
 - [ ] Rendered with `scripts/render.py` (no substitute pipeline)
 - [ ] Output = original footage + graphics, same size/duration/audio
 - [ ] No new subtitles, no new background
-- [ ] Rendered frames inspected after render
+- [ ] Rendered frames inspected after render, including inside each transition
+- [ ] Contrast and glyph height measured on rendered pixels, not taken from the plan
 - [ ] report.md written

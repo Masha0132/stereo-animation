@@ -72,6 +72,13 @@ TRAVEL = {"slide-up": (0, 72), "drop-in": (0, -72), "slide-left": (96, 0),
 EXIT_TRAVEL = {"slide-out-down": (0, 72), "slide-out-up": (0, -72),
                "slide-out-left": (-120, 0)}
 ID_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]*$")
+# quality gates from SKILL.md hard rules 9 and 10: the frame must not sit empty,
+# and an element must stay at full opacity long enough to be read
+MAX_EMPTY_GAP_SECONDS = 0.4
+MIN_FULL_OPACITY_DWELL = 0.5
+MIN_COVERAGE_RATIO = 0.90
+# a template shrunk below this renders smaller than the burned-in captions
+MIN_TEMPLATE_SCALE = 0.80
 PLACEHOLDER_RE = re.compile(r"\{\{([A-Za-z0-9_]+)\}\}|(?<!\{)\{([A-Za-z0-9_]+)\}(?!\})")
 
 
@@ -346,6 +353,15 @@ def render_template(element: dict[str, Any], library: Path, catalog: dict[str, d
             box_w = max(1, round(float(placement["width"]) * width))
             box_h = max(1, round(float(placement["height"]) * height))
             fitted = ImageOps.contain(cropped, (box_w, box_h), method=Image.Resampling.LANCZOS)
+            scale = min(box_w / max(1, cropped.width), box_h / max(1, cropped.height))
+            if scale < MIN_TEMPLATE_SCALE:
+                print(
+                    f"WARNING: шаблон {template_id} сжат до {scale:.2f} от проектного размера "
+                    f"(арт {cropped.width}x{cropped.height} в box {box_w}x{box_h}). Его текст станет "
+                    f"мельче сожжённых субтитров: возьми box больше или нарисуй custom_svg "
+                    f"в реальных пикселях кадра (SKILL.md, hard rule 10).",
+                    file=sys.stderr,
+                )
             fitted_canvas = Image.new("RGBA", (box_w, box_h), (0, 0, 0, 0))
             dx = (box_w - fitted.width) // 2
             dy = (box_h - fitted.height) // 2
@@ -521,6 +537,64 @@ def prepare_items(plan: dict[str, Any], project_dir: Path, library: Path, catalo
     return sorted(items, key=lambda x: (x.z_index, x.start, x.order))
 
 
+def report_quality(items: list[RenderItem], duration: float) -> None:
+    """Gate the plan on SKILL.md hard rules 9 and 10.
+
+    Warnings, not errors: an intentionally sparse video is a legitimate creative
+    choice, but it has to be a choice the agent made on purpose rather than a hole
+    nobody noticed. Item windows already include the resolved stagger delay.
+    """
+    if not items:
+        return
+    spans = sorted((item.start, item.end) for item in items)
+    merged: list[list[float]] = []
+    for start, end in spans:
+        if merged and start <= merged[-1][1]:
+            merged[-1][1] = max(merged[-1][1], end)
+        else:
+            merged.append([start, end])
+
+    gaps: list[tuple[float, float]] = []
+    cursor = 0.0
+    for start, end in merged:
+        if start - cursor > 0.01:
+            gaps.append((cursor, start))
+        cursor = end
+    if duration - cursor > 0.01:
+        gaps.append((cursor, duration))
+
+    covered = sum(end - start for start, end in merged)
+    ratio = covered / duration if duration else 1.0
+    print(f"Покрытие графикой: {covered:.2f} с из {duration:.2f} с ({100 * ratio:.1f}%)")
+    if gaps:
+        print("Провалы без графики: " + ", ".join(
+            f"{start:.2f}-{end:.2f} ({end - start:.2f} с)" for start, end in gaps))
+    for start, end in gaps:
+        if end - start > MAX_EMPTY_GAP_SECONDS:
+            print(
+                f"WARNING: кадр пустует {end - start:.2f} с на {start:.2f}-{end:.2f} с "
+                f"(лимит {MAX_EMPTY_GAP_SECONDS} с) — добавь элемент или переставь соседние "
+                f"(SKILL.md, hard rule 9).",
+                file=sys.stderr,
+            )
+    if ratio < MIN_COVERAGE_RATIO:
+        print(
+            f"WARNING: графикой покрыто только {100 * ratio:.1f}% длительности "
+            f"(минимум {100 * MIN_COVERAGE_RATIO:.0f}%) — SKILL.md, hard rule 9.",
+            file=sys.stderr,
+        )
+
+    for item in items:
+        dwell = (item.end - item.start) - item.enter_duration - item.exit_duration
+        if dwell < MIN_FULL_OPACITY_DWELL:
+            print(
+                f"WARNING: элемент {item.element_id} стоит на полной непрозрачности "
+                f"{dwell:.2f} с (< {MIN_FULL_OPACITY_DWELL} с) — удлини окно или укороти "
+                f"анимации, иначе текст не читается (SKILL.md, hard rule 10).",
+                file=sys.stderr,
+            )
+
+
 def build_filter_graph(items: list[RenderItem], fps: float, width: int, height: int) -> str:
     chains: list[str] = []
     current = "0:v"
@@ -685,6 +759,8 @@ def render(args: argparse.Namespace) -> Path:
             print("В плане нет визуальных элементов — копирую исходный файл без изменений.")
             shutil.copy2(input_path, output)
             return output
+
+        report_quality(items, info["duration"])
 
         fps = info["fps"]
         graph = build_filter_graph(items, fps, info["width"], info["height"])
