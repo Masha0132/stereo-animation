@@ -1,69 +1,44 @@
 # stereo-animation — STEREO AI Visual Animation Skill
 
-A reusable Agent Skill for adding STEREO AI visual design and motion graphics to an already-cleaned and privacy-blurred video.
-
-The package includes the main `SKILL.md`, visual and directing references, editable SVG templates, a curated icon set, a JSON Schema for per-video animation plans, and a Python/FFmpeg renderer.
+An Agent Skill that draws a chalkboard-style animated infographic layer (titles, lists, arrows, myth/fact cards, icons) **on top of an already-cleaned video**. The speaker, subtitles, cuts, blur and audio of the source stay untouched.
 
 ## What it does
 
-- Analyses the content of an already-cleaned video.
-- Uses an existing timestamped transcript when available; creates one only when there is no usable transcript for the current cleaned video.
-- Plans visual scenes and dynamic timestamps for each new video.
-- Uses or adapts library templates and can create new SVG/image overlays.
-- Renders the overlays over the source video.
-- Preserves the source frame sequence, duration, dimensions, frame rate and original audio stream.
-- Performs technical checks and requires visual review of the rendered result.
-- Does not provide a full automatic word-by-word subtitle generator in renderer v1.
+- Analyses the content of an already-cleaned video and its transcript.
+- Plans scenes with timestamps for each new video.
+- Uses/adapts library templates or draws custom SVG in the same chalk style.
+- Renders the overlays over the source video with `scripts/render.py`.
+- Keeps duration, resolution, FPS and original audio.
 
 ## What it does not do
 
-- Cut, trim, reorder or speed-change the source video.
-- Add or change blur or privacy redactions.
-- Process, replace or re-encode the audio.
-- Generate unsupported animation effects or claim that a feature exists when the renderer does not implement it.
+- Create subtitles, new backgrounds or "graphics-only" videos.
+- Cut, trim, reorder or re-time the video; add blur; touch the audio.
+- Change the aspect ratio.
 
+## Requirements
 
-## Runtime requirements
+- Python 3.10+, FFmpeg and FFprobe on PATH
+- `pip install -r scripts/requirements.txt` (CairoSVG, Pillow, jsonschema)
+- The graphics font from `assets/fonts/README.md` installed
+- On Windows CairoSVG may need a Cairo/GTK runtime; see `scripts/README.md`
 
-- Python 3.10 or later.
-- FFmpeg and FFprobe available on `PATH`.
-- Python dependencies in `scripts/requirements.txt`.
-- Manrope installed on the render machine; see `assets/fonts/README.md`.
-- On Windows, CairoSVG may require a compatible Cairo/GTK runtime; see `scripts/README.md`.
-
-Install Python dependencies in an isolated virtual environment where possible:
-
-```powershell
-py -m venv .venv
-.venv\Scripts\activate
-py -m pip install -r scripts/requirements.txt
+```bash
+python3 -m pip install -r scripts/requirements.txt   # Windows: py -m pip ...
+ffmpeg -version && ffprobe -version
 ```
 
-Check FFmpeg:
+## Run
 
-```powershell
-ffmpeg -version
-ffprobe -version
+Create a job folder outside the repository with the cleaned video, transcript (if any), `animation-plan.json` and `generated_assets/`.
+
+```bash
+python3 scripts/render.py --plan "JOB/animation-plan.json" --library . --dry-run
+python3 scripts/render.py --plan "JOB/animation-plan.json" --library . --output "JOB/stereo-animation-final.mp4"
 ```
 
-## Run the renderer
+Agents must follow `SKILL.md` (hard rules and checklist). If the environment cannot run the renderer, the agent must stop and report, not improvise.
 
-Create an isolated job folder outside the Git repository. Put the cleaned source video, transcript (if available), `animation-plan.json` and `generated_assets/` there.
+## Limitations of renderer v1
 
-Validate the plan:
-
-```powershell
-py scripts/render.py --plan "PATH_TO_JOB/animation-plan.json" --library . --dry-run
-```
-
-Render:
-
-```powershell
-py scripts/render.py --plan "PATH_TO_JOB/animation-plan.json" --library . --output "PATH_TO_JOB/stereo-animation-final.mp4"
-```
-
-See `scripts/README.md` for the supported plan structure, animation behavior and limitations.
-
-## Current renderer limitations
-
-Renderer v1 is a focused compositor, not a full nonlinear video editor. It supports template, SVG and image overlays with the animation presets documented in `scripts/README.md`. `draw-on` is a left-to-right reveal rather than path-by-path stroke tracing. `stagger` delays separate plan elements; it does not animate internal layers of a single template independently. Visual review remains necessary after technical checks.
+Template, SVG and image overlays with `fade-in`, `slide-up`, `scale-in`, `draw-on` (left-to-right reveal), `stagger` (delays between separate elements) and `fade-out`. No subtitle generation by design. Always review rendered frames after the render.
