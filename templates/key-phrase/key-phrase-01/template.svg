@@ -2,8 +2,8 @@
 
 <g id="key-phrase" data-template="key-phrase">
   <path d="M170 258.8 C170 268.3, 170 303.5, 170 321.9 C170 340.3, 170 363.7, 170 381.3 C170 399, 170 422.4, 170 439.8 C170 457.2, 170 478.7, 170 497.2 C170 515.6, 170 544, 170 562.9 C170 581.8, 170 605.5, 170 623.1 C170 640.6, 170 671.5, 170 680" fill="none" stroke="#EAEAE5" stroke-width="5" stroke-linecap="round"/>
-  <text x="235" y="360" font-family="Manrope, Arial, sans-serif" font-size="82" font-weight="800" fill="#EAEAE5" letter-spacing="-2">{{line_1}}</text>
-  <text x="235" y="468" font-family="Manrope, Arial, sans-serif" font-size="82" font-weight="800" fill="#EEB255" letter-spacing="-2">{{line_2}}</text>
+  <text x="235" y="360" font-family="Manrope ExtraBold, Arial, sans-serif" font-size="82" font-weight="800" fill="#EAEAE5" letter-spacing="-2">{{line_1}}</text>
+  <text x="235" y="468" font-family="Manrope ExtraBold, Arial, sans-serif" font-size="82" font-weight="800" fill="#EEB255" letter-spacing="-2">{{line_2}}</text>
   <text x="240" y="570" font-family="Manrope, Arial, sans-serif" font-size="36" font-weight="500" fill="#EAEAE5" fill-opacity="0.66">{{supporting_text}}</text>
   <path d="M242.2 620 C255.2 619.9, 301.6 619.4, 328.3 619.2 C355 618.9, 390.2 618.6, 420 618.3 C449.8 618.1, 498.6 617.8, 527 617.5 C555.3 617.2, 582.8 616.9, 608.9 616.7 C635.1 616.4, 672.6 616.1, 701.4 615.8 C730.1 615.6, 785.8 615.1, 800.7 615" fill="none" stroke="#EEB255" stroke-width="6" stroke-linecap="round"/>
 </g>

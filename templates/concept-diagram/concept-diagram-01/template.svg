@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
 
 <g id="concept-diagram" data-template="concept-diagram">
-  <text x="145" y="170" font-family="Manrope, Arial, sans-serif" font-size="62" font-weight="800" fill="#EAEAE5">{{title}}</text>
+  <text x="145" y="170" font-family="Manrope ExtraBold, Arial, sans-serif" font-size="62" font-weight="800" fill="#EAEAE5">{{title}}</text>
   <path d="M510 485 C620 420 710 420 820 485" fill="none" stroke="#EAEAE5" stroke-width="4" stroke-opacity="0.85" stroke-dasharray="10 12" stroke-linecap="round"/>
   <path d="M1100 485 C1210 420 1300 420 1410 485" fill="none" stroke="#EAEAE5" stroke-width="4" stroke-opacity="0.85" stroke-dasharray="10 12" stroke-linecap="round"/>
   <path d="M960 600 C960 700 960 720 960 770" fill="none" stroke="#EAEAE5" stroke-width="4" stroke-opacity="0.85" stroke-dasharray="10 12" stroke-linecap="round"/>

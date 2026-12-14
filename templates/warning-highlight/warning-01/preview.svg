@@ -8,8 +8,8 @@
     <path d="M280 342 L280 372" stroke-width="6"/>
     <circle cx="280" cy="388" r="5" fill="#EEB255" stroke="none"/>
   </g>
-  <text x="390" y="371" font-family="Manrope, Arial, sans-serif" font-size="30" font-weight="800" fill="#EEB255" dominant-baseline="alphabetic">ВАЖНО</text>
-  <text x="225" y="520" font-family="Manrope, Arial, sans-serif" font-size="74" font-weight="800" fill="#EAEAE5">Не передавай API-ключи</text>
+  <text x="390" y="371" font-family="Manrope ExtraBold, Arial, sans-serif" font-size="30" font-weight="800" fill="#EEB255" dominant-baseline="alphabetic">ВАЖНО</text>
+  <text x="225" y="520" font-family="Manrope ExtraBold, Arial, sans-serif" font-size="74" font-weight="800" fill="#EAEAE5">Не передавай API-ключи</text>
   <text x="225" y="615" font-family="Manrope, Arial, sans-serif" font-size="36" font-weight="500" fill="#EAEAE5" fill-opacity="0.66">Секретные ключи дают доступ к аккаунту.</text>
   <text x="225" y="675" font-family="Manrope, Arial, sans-serif" font-size="36" font-weight="500" fill="#EAEAE5" fill-opacity="0.66">Храни их в защищённом окружении.</text>
   <path d="M224.9 720 C239.3 719.9, 292.4 719.4, 320.7 719.2 C348.9 718.9, 385.3 718.6, 413.3 718.3 C441.4 718.1, 479.2 717.8, 507.8 717.5 C536.4 717.2, 575.9 716.9, 604 716.7 C632.1 716.4, 668.3 716.1, 695.2 715.8 C722.1 715.6, 770.1 715.1, 783.3 715" fill="none" stroke="#EEB255" stroke-width="6" stroke-linecap="round"/>
