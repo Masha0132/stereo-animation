@@ -21,6 +21,18 @@ description: Adds a branded chalkboard-style infographic layer (animated titles,
 
 If any hard rule conflicts with a user request, say so and ask.
 
+### 0.1 The one authorized exception: the air-reel frame rebuild
+
+`references/air-reel-layout.md` documents the layout the author approved for her air recordings
+(full-bleed screencast, PiP speaker window, own caption line, CTA plates, service popup). It
+**re-composes the frame**, so it conflicts with rules 1, 2, 4 and 5 by design and `scripts/render.py`
+cannot produce it; the render goes through a job-local `build.py` instead.
+
+Use this mode **only when the author asks for it** («как в том ролике», «по макету», the same
+treatment on another recording) — never because it looked easier. Everything else still binds: same
+duration, fps, resolution and audio bytes, rule 7 (no invented facts or logos), rule 10 (measured
+readability), and the verification in §9. Worked scripts: `references/examples/air-reel-720/`.
+
 ## 1. Required reading (before any work)
 
 Read from the skill root (the folder containing this file):
@@ -30,6 +42,7 @@ Read from the skill root (the folder containing this file):
 3. `templates/README.md`, `templates/catalog.json`, and the `template.json` of every template you use.
 4. `scripts/README.md` — renderer usage and limits.
 5. `schemas/animation-plan.schema.json` — the plan contract.
+6. `references/air-reel-layout.md` — only when the job is the air-reel frame rebuild (§0.1).
 
 Resolve all paths relative to the skill root. Do not assume absolute paths.
 
@@ -163,7 +176,8 @@ Save the final MP4 and `report.md` in the job folder. The report states: input/o
 - [ ] Every template's contain scale ≥ 0.80 (otherwise replaced by `custom_svg`)
 - [ ] Alpha bbox of every generated SVG verified inside its canvas
 - [ ] Previous output deleted before re-rendering; output newer than plan and assets
-- [ ] Rendered with `scripts/render.py` (no substitute pipeline)
+- [ ] Rendered with `scripts/render.py` (no substitute pipeline) — or, if and only if the author asked
+      for the air-reel layout (§0.1), with the job-local `build.py` from `references/examples/air-reel-720/`
 - [ ] Output = original footage + graphics, same size/duration/audio
 - [ ] No new subtitles, no new background
 - [ ] Rendered frames inspected after render, including inside each transition
