@@ -142,10 +142,14 @@ to the thin plate 0.4 s before it finishes collapsing.
 **Celebration layer.** Two independent things, both drawn *under* the text layer:
 
 - confetti: 3 bursts, ~50 particles each, radial velocity 150–560 px/s, gravity 1150 px/s², life
-  0.9–1.9 s, 30 % drawn as motion streaks;
-- **drawn fireworks**: 7 bursts staggered 0.28…3.30 s, each `n` spokes (12–16) from radius
-  0.34·r to r with per-spoke angular jitter ±0.09 rad, a dot at every tip, a faint expanding ring at
-  0.82·r and a white core. Expansion `r = r_max·(1−(1−u)²)`, fade starts at u = 0.45.
+  0.9–1.9 s, 30 % drawn as motion streaks.
+
+**Drawn firework bursts were tried and rejected.** On 2026-12-16 the author asked for «нарисованные
+салютики» (7 staggered bursts: 12–16 spokes from 0.34·r to r with ±0.09 rad jitter, a dot at each tip,
+a ring at 0.82·r, a white core, expansion `r = r_max·(1−(1−u)²)`), it was built and rendered, and the
+same day she rolled it back: «откати последние изменения пусть будет без нарисованных салютиков».
+The confetti alone is the accepted celebration layer. The code is still in git history if she wants it
+again.
 
 Place bursts only where the card has no text: top strip, side columns, bottom corners.
 

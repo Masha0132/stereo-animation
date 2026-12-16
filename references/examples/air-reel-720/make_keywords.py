@@ -49,23 +49,9 @@ from make_plaque import state  # noqa: E402
 
 CONFETTI = [(255, 233, 74), (127, 191, 255), (190, 150, 255), (234, 234, 245)]
 BURSTS = [(0.34, (0.30, 0.16)), (1.02, (0.72, 0.13)), (1.85, (0.50, 0.06))]
-
-# Drawn fireworks («нарисованные салютики», asked for on 2026-12-16): spokes that shoot out, a dot at
-# each tip and a faint ring, staggered so several are open at once. Placed only where the card has no
-# text — top strip (headline starts at y 150), the two side columns and the bottom corners.
-# (t0, fx, fy, r_max, n_spokes, palette)
-FIREWORKS = [
-    (0.28, 0.100, 0.125, 82, 14, (255, 233, 74)),
-    (0.60, 0.900, 0.095, 90, 16, (127, 191, 255)),
-    (1.05, 0.055, 0.700, 64, 12, (190, 150, 255)),
-    (1.55, 0.945, 0.660, 72, 13, (255, 233, 74)),
-    (2.05, 0.500, 0.052, 58, 12, (234, 234, 245)),
-    (2.70, 0.150, 0.880, 70, 13, (127, 191, 255)),
-    (3.30, 0.855, 0.885, 66, 12, (190, 150, 255)),
-]
-FW_LIFE = 1.45
-fw_rng = random.Random(70712)
-FW_JITTER = [[fw_rng.uniform(-0.09, 0.09) for _ in range(f[4])] for f in FIREWORKS]
+# Drawn firework bursts were added on 2026-12-16 and rolled back the same day at the author's request
+# («откати последние изменения пусть будет без нарисованных салютиков»), so the celebration layer is
+# the confetti only.
 rnd = random.Random(20261216)
 
 
@@ -157,33 +143,6 @@ def draw_confetti(d, t):
             d.polygon(pts, fill=col)
 
 
-def draw_fireworks(d, t):
-    """Spokes shooting out from a point with a dot at each tip, plus an expanding faint ring. Drawn
-    under the text layer, so it can never sit on a glyph."""
-    for k, (t0, fx, fy, rmax, nsp, col) in enumerate(FIREWORKS):
-        j = t - t0
-        if j <= 0 or j >= FW_LIFE:
-            continue
-        u = j / FW_LIFE
-        r = rmax * (1 - (1 - u) ** 2)          # ease-out expansion
-        fade = 1.0 if u < 0.45 else max(0.0, 1 - (u - 0.45) / 0.55)
-        a = int(255 * fade)
-        cx, cy = fx * CW, fy * CH
-        for s in range(nsp):
-            ang = 2 * math.pi * s / nsp + FW_JITTER[k][s]
-            inner = r * (0.34 + 0.05 * (s % 3))
-            x0, y0 = cx + math.cos(ang) * inner, cy + math.sin(ang) * inner
-            x1, y1 = cx + math.cos(ang) * r, cy + math.sin(ang) * r
-            d.line([(x0, y0), (x1, y1)], fill=col + (a,), width=2)
-            rr = 2.4 * fade
-            d.ellipse([x1 - rr, y1 - rr, x1 + rr, y1 + rr], fill=col + (int(a * 0.9),))
-        ra = int(a * 0.30)
-        d.ellipse([cx - r * 0.82, cy - r * 0.82, cx + r * 0.82, cy + r * 0.82],
-                  outline=col + (ra,), width=1)
-        dc = 3.0 * fade
-        d.ellipse([cx - dc, cy - dc, cx + dc, cy + dc], fill=(255, 255, 255, int(a * 0.75)))
-
-
 def place(canvas, img, s, dy, alpha, ccx, ccy):
     w, h = max(1, round(img.width * s)), max(1, round(img.height * s))
     art = img.resize((w, h), Image.BOX) if (w, h) != img.size else img
@@ -235,9 +194,7 @@ def render_popup(base, text):
         s, dy, a, _ = pop_state(t, dur)
         canvas = Image.new("RGBA", (1280, 648), (0, 0, 0, 0))
         art = base.copy()
-        dd = ImageDraw.Draw(art)
-        draw_confetti(dd, t)
-        draw_fireworks(dd, t)
+        draw_confetti(ImageDraw.Draw(art), t)
         art.alpha_composite(text)
         place(canvas, art, s, dy, a, CX0 + CW // 2, CY0 + CH // 2)
         canvas.save(f"{d}/f_{i:04d}.png")
