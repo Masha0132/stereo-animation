@@ -37,12 +37,15 @@ readability), and the verification in §9. Worked scripts: `references/examples/
 
 Read from the skill root (the folder containing this file):
 
+0. `references/approved-video-references.md` — актуальные видео-образцы меловой анимации и сервисных плашек. Перед сборкой сверь оформление и движение с указанными роликами. Для плашек синий закреплён за «Нейрозором», фиолетовый — за «Вордстатом»; эти правила имеют приоритет над старыми примерами.
 1. `references/visual-style.md` — the exact look.
 2. `references/directing-rules.md` — what to visualise and when.
 3. `templates/README.md`, `templates/catalog.json`, and the `template.json` of every template you use.
 4. `scripts/README.md` — renderer usage and limits.
 5. `schemas/animation-plan.schema.json` — the plan contract.
 6. `references/air-reel-layout.md` — only when the job is the air-reel frame rebuild (§0.1).
+7. `references/examples/models-8bit-720/README.md` — when the user refers to the approved
+   «Сравнение моделей и где взять модели» video or asks for its 8-bit CTA treatment.
 
 Resolve all paths relative to the skill root. Do not assume absolute paths.
 
@@ -162,6 +165,11 @@ After a successful, reviewed render, promote only reusable, parameterisable elem
 ## 11. Deliver
 
 Save the final MP4 and `report.md` in the job folder. The report states: input/output names, transcript used (existing or generated), number and kinds of elements, checks done, whether frames were visually inspected, limitations. Keep the plan and generated assets with the job, not in the skill repo.
+
+For the approved models video, `stereo-animation-8bit-extended.mp4` is the selected result.
+Use the example in `references/examples/models-8bit-720/` for its exact wording,
+timings, two extra bounces, longer reading hold and reproducible render commands.
+Preserve the existing source transcript; do not transcribe the finished render to check it.
 
 ## 12. Final checklist (tick every item before saying "done")
 
