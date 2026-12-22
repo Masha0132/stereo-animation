@@ -48,9 +48,10 @@ in [`references/examples/models-8bit-720/README.md`](references/examples/models-
 It includes the exact copy, timings, extra bounces, longer reading hold, build scripts and
 verification values. The selected local result is `stereo-animation-8bit-extended.mp4`.
 
-After the author explicitly approves the final video with no further edits, §13 of
-`SKILL.md` requires a concise YouTube description in the chat. It uses the approved
-format, accurate chapters and all five fixed links. No description file is created.
+After the author explicitly approves a **horizontal** final video with no further edits,
+§13 of `SKILL.md` requires a concise YouTube description in the chat. It uses the
+approved format, accurate chapters and all five fixed links. No description file is
+created. Vertical videos will use a separate template when the author provides it.
 
 ## Limitations of renderer v1
 

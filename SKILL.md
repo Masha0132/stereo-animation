@@ -206,9 +206,16 @@ the animation is lively: inspect the number, variety and timing of actual entran
 - [ ] Contrast and glyph height measured on rendered pixels, not taken from the plan
 - [ ] report.md written
 
-## 13. Description after final approval
+## 13. Description for horizontal videos after final approval
 
-When the author explicitly says the video is final and there are no more edits
+This section applies **only to horizontal videos** (width greater than height).
+Check the approved video's dimensions with FFprobe before using this template.
+The author will provide a separate description template for vertical videos later.
+Until it is added, do not apply this horizontal template to a vertical video or
+invent a replacement. When a vertical video is approved, ask for its template
+if it has not yet been supplied.
+
+For a horizontal video, when the author explicitly says it is final and there are no more edits
 («правок больше нет», «это финальная версия, больше ничего менять не нужно», or equivalent), write a YouTube description
 for **that approved video** in the same chat. This is a standing instruction; do not
 wait for a separate request for a description. Do not write the description to a
