@@ -11,6 +11,8 @@ An Agent Skill that draws a chalkboard-style animated infographic layer (titles,
 - Keeps duration, resolution, FPS and original audio.
 - Checks whether a screencast explains the speech. A generic or idle screen can be
   covered by a graphite panel so the space serves a chalk diagram instead.
+- Checks the opening and each return to a shared screen, and crops unused fields
+  around a useful demonstration without distorting it or hiding relevant UI.
 
 ## What it does not do
 

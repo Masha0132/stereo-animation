@@ -7,11 +7,11 @@ description: Adds a branded chalkboard-style infographic layer (animated titles,
 
 ## 0. HARD RULES (read first, obey always)
 
-1. **The input is a finished video file. The output keeps its timing, dimensions, frame rate, audio, cuts, speaker and subtitles.** Add graphics over that footage. A screencast judged to have no explanatory value may be covered as described in §4.1.
+1. **The input is a finished video file. The output keeps its timing, dimensions, frame rate, audio, cuts, speaker and subtitles.** Add graphics over that footage. A screencast judged to have no explanatory value may be covered as described in §4.1; unused margins around a valuable screen may be cropped under §4.2.
 2. **Never replace the whole video with a new canvas or a "subtitles only" video.** A dark graphite panel may cover only a low-value screencast region under §4.1; keep the speaker and subtitles visible.
 3. **Never generate subtitles.** The video already has them (they are part of the cleaned video). Do not duplicate, restyle or move them. Only keep graphics out of the subtitle zone.
 4. **Never change the aspect ratio or size.** Use the real width/height from FFprobe. Do not make a vertical (9:16) version of a horizontal video or the reverse.
-5. **Use the renderer `scripts/render.py` and the plan format.** Do not write your own renderer, do not substitute MoviePy/OpenCV/other pipelines.
+5. **Use the renderer `scripts/render.py` and the plan format for the graphic layer.** A deterministic FFmpeg base-preparation step for a measured screencast crop under §4.2 is allowed before the renderer. Do not substitute MoviePy/OpenCV/other graphic pipelines.
 6. **If the environment cannot run the renderer (no Python, FFmpeg, CairoSVG, or the input video is missing) — STOP.** Tell the user exactly what is missing and how to install it. Do not produce a "similar" result by another method and do not claim success.
 7. **Never invent content**: no fake screenshots, UI, logos, quotes, numbers or timestamps.
 8. **The look is defined by `references/visual-style.md` (chalkboard hand-drawn infographic). Do not pick your own palette, fonts or layout.** No blue backgrounds, no purple cards unless a template says so.
@@ -21,7 +21,7 @@ description: Adds a branded chalkboard-style infographic layer (animated titles,
 
 If any hard rule conflicts with a user request, say so and ask.
 
-### 0.1 The one authorized exception: the air-reel frame rebuild
+### 0.1 The approved full-frame exception: the air-reel frame rebuild
 
 `references/air-reel-layout.md` documents the layout the author approved for her air recordings
 (full-bleed screencast, PiP speaker window, own caption line, CTA plates, service popup). It
@@ -91,6 +91,7 @@ If several candidate videos exist and it is unclear which one, ask. Do not guess
 
 - FFprobe: duration, width, height, FPS, audio streams. Use these exact numbers in the plan.
 - Extract a contact sheet (a frame every few seconds) and look at it. Identify: where the speaker window is, where the existing subtitles are, what the screencast actually shows, and which area is free. Do not infer layout or screencast value from the first frame only.
+- On screen-share recordings, inspect the **opening and every return to the screen share** separately. A nested conference window, idle desktop or other non-explanatory screen must not be left visible merely because a later screen is useful.
 - The area for graphics is normally the upper/central part of the frame. The speaker window (bottom-left) and subtitles (bottom) must stay uncovered.
 
 ### 4.1 Check whether the screencast earns its space
@@ -109,6 +110,30 @@ on-screen information unobscured. Use an `image` or `custom_svg` element in the
 normal plan and render with `scripts/render.py`; keep the source dimensions, frame
 count and audio. Record the screen-value decision in the plan notes and briefly
 explain it when delivering the video.
+
+### 4.2 Crop unused fields around a valuable screencast
+
+For **every screen-share video**, measure the actual content rectangle at several
+points, including after layout changes. Check for gray/black bars, browser chrome,
+chat lists or other unused fields around the useful screen. Crop those fields and
+scale the meaningful content into the available screen area **without distorting
+its aspect ratio**. If the target aspect differs, crop only dispensable content;
+keep commands, results, labels and relevant UI visible. Do not stretch text or
+cut away evidence merely to fill the box. Compare representative frames before
+and after the crop. Recheck when the shared application changes.
+
+When a screen has no explanatory value, cover its measured region with graphite
+and place the current chalk scene there until the useful screen appears. Recheck
+later returns to nested conference windows or idle interfaces; do not make a
+single whole-video decision from the middle of the recording.
+
+If cropping requires a prepared base video, use a job-local FFmpeg script, keep
+the original input untouched and stream-copy its audio. Preserve duration, FPS,
+frame count, output dimensions, speaker windows and subtitles. Use the prepared
+base as `project.source_video` for `scripts/render.py`, while recording the
+original source path, crop bounds and time windows in the plan notes and the
+preparation script. Keep that base and script for reproducibility. Do not
+transcribe the base again when its timeline and audio are identical.
 
 ## 5. Transcript
 
@@ -208,6 +233,7 @@ the animation is lively: inspect the number, variety and timing of actual entran
 - [ ] Transcript found or generated, timing matches the cleaned video
 - [ ] Contact sheet of the source viewed, speaker/subtitle zones identified
 - [ ] Screencast value checked against speech; low-value screen covered with graphite and reclaimed for graphics, valuable screen kept readable
+- [ ] Opening and every screen-share return checked; empty margins cropped around valuable content, with no aspect distortion or loss of relevant UI
 - [ ] Plan uses real video metadata, passes `--dry-run` (exit code checked)
 - [ ] Subtitle/speaker zones measured on this file, not assumed
 - [ ] Graphic-led sections: coverage ≥ 90% and every gap ≤ 0.4 s; screencast gaps reviewed; every text element dwells ≥ 0.5 s at full opacity
