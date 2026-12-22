@@ -225,7 +225,7 @@ the animation is lively: inspect the number, variety and timing of actual entran
 - [ ] Only the selected final video remains among deliverable versions; no separate report file created
 
 After the author explicitly approves a final video with no more edits, delete the
-unsuccessful and superseded MP4 variants from **that video's job folder**. Keep the
+unsuccessful and superseded video variants (MP4, MOV and similar) from **that video's job folder**. Keep the
 approved MP4, original inputs and any base video needed for reproducibility, plus
 the plan, transcript and generated assets. Do not delete versions of other projects.
 
@@ -233,10 +233,7 @@ the plan, transcript and generated assets. Do not delete versions of other proje
 
 This section applies **only to horizontal videos** (width greater than height).
 Check the approved video's dimensions with FFprobe before using this template.
-The author will provide a separate description template for vertical videos later.
-Until it is added, do not apply this horizontal template to a vertical video or
-invent a replacement. When a vertical video is approved, ask for its template
-if it has not yet been supplied.
+For vertical videos, use §14 instead.
 
 For a horizontal video, when the author explicitly says it is final and there are no more edits
 («правок больше нет», «это финальная версия, больше ничего менять не нужно», or equivalent), write a YouTube description
@@ -284,3 +281,40 @@ https://stereosam.ru/yt/iidlk-c4
 
 Copy the final description directly into the chat so the author can paste it.
 The video file still follows the delivery rules in §11.
+
+## 14. Description for vertical videos after final approval
+
+This section applies **only to vertical videos** (height greater than width).
+When the author explicitly approves the final reel with no more edits, write its
+description directly in the same chat. Do not create a description file. Use the
+existing transcript and the approved cut to identify the actual idea; adapt the
+wording and hashtags to this reel. The Excel/ChatGPT copy below is a **format
+example**, not text to repeat for unrelated videos.
+
+Follow this compact format, without a `В видео` list or timecodes:
+
+1. One or two short, natural sentences: a concrete hook and the main takeaway,
+   with a lightly conversational tone like the example. Do not overclaim.
+2. A separate line `▶️ Полное видео: <actual URL>`. Ask the author for the full
+   video's URL if it is unavailable in the session or project; never invent one.
+3. The two link lines below, with the same labels and URLs unless the author
+   supplies replacements. Keep a blank line between the opening, full-video line,
+   link block and hashtags, as in the example.
+4. One short line of relevant hashtags. Use the example's tags only when they fit
+   the current video.
+
+Approved example and fixed promotional links:
+
+```text
+ChatGPT уже умеет создавать Excel-таблицы и даже открывать их в собственном интерфейсе. Кажется, Microsoft Office придётся немного понервничать.
+
+▶️ Полное видео: <ссылка на полное видео>
+
+🧰 Стартовый пакет вайбкодера StereoVibe (Windows и Mac): https://stereosam.ru/yt/exl-sh3
+🧠 Обучение вайбкодингу и наши ИИ-проекты: https://stereosam.ru/yt/exl-s3
+
+#ChatGPT #Excel #нейросети #ИИ #MicrosoftOffice #вайбкодинг
+```
+
+Replace the example opening, full-video URL and hashtags with content for the
+approved reel. Copy the final description into chat, ready to paste.
