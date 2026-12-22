@@ -48,6 +48,10 @@ in [`references/examples/models-8bit-720/README.md`](references/examples/models-
 It includes the exact copy, timings, extra bounces, longer reading hold, build scripts and
 verification values. The selected local result is `stereo-animation-8bit-extended.mp4`.
 
+After the author explicitly approves the final video with no further edits, §13 of
+`SKILL.md` requires a concise YouTube description in the chat. It uses the approved
+format, accurate chapters and all five fixed links. No description file is created.
+
 ## Limitations of renderer v1
 
 Template, SVG and image overlays. The chalk style uses `fade-in`, `slide-up`, `scale-in`, `draw-on` (left-to-right reveal), `stagger` (delays between separate elements) and `fade-out`; the renderer also implements `slide-left`, `slide-right`, `drop-in`, `zoom-in`, `pop-in`, `wipe-up`, `wipe-down`, `wipe-center` as entrances and `slide-out-down`, `slide-out-up`, `slide-out-left`, `zoom-out`, `wipe-out-left` as exits — details and cost notes in `scripts/README.md`. `draw-on` is a reveal, not path-by-path stroke tracing; `stagger` delays separate plan elements, not internal layers of one template. The mask presets (`draw-on`, `wipe-*`) are computed per pixel and are the slowest path. There is no blur-in, no rotation and no per-word or per-line motion inside one element. No subtitle generation by design. Always review rendered frames after the render.

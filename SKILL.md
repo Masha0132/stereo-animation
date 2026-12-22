@@ -205,3 +205,52 @@ the animation is lively: inspect the number, variety and timing of actual entran
 - [ ] Rendered frames inspected after render, including inside each transition
 - [ ] Contrast and glyph height measured on rendered pixels, not taken from the plan
 - [ ] report.md written
+
+## 13. Description after final approval
+
+When the author explicitly says the video is final and there are no more edits
+(«правок больше нет», «это финальная версия, больше ничего менять не нужно», or equivalent), write a YouTube description
+for **that approved video** in the same chat. This is a standing instruction; do not
+wait for a separate request for a description. Do not write the description to a
+`.txt`, `.md` or other file, and do not commit it to Git. Keep technical render
+reports separate from the public description.
+
+Use the existing full transcript of the source and the actual final timeline to
+identify the main idea and chapter starts. Reuse a suitable transcript; do not
+transcribe a finished clip to check it. Describe what the speaker actually says,
+not what an old title, outline or rejected draft claimed. Make the opening a short,
+natural hook around the **new video's** central question, followed by one or two
+sentences explaining its useful takeaway. The approved models video's hook about
+Claude and universal agent instructions is an example, not text to repeat for other
+topics. Avoid claiming that instructions guarantee equal model performance.
+
+Follow this order, matching the format the author approved:
+
+1. Short hook and explanation (about 2–3 sentences).
+2. The three fixed links below, with their labels.
+3. `В видео:` and 3–5 concise bullets covering the main points.
+4. `⏱️ ТАЙМКОДЫ` and a short list of major chapters, usually 4–7. Use real starts
+   from the approved cut, `M:SS`, chronological order. Group nearby subtopics;
+   do not fill the list with every minor beat. Phrase each chapter as a useful
+   topic, not «результаты теста» when the takeaway is more specific.
+5. The two fixed links below, with their labels.
+6. A short line of relevant hashtags.
+
+Fixed links to preserve **all five** unless the author supplies replacements:
+
+```text
+📣 Канал в Telegram «Про STEREO AI»: https://stereosam.ru/yt/iidk-c4
+
+📊 Нейрозор | Показывает видимость ИИ: https://stereosam.ru/yt/iidlk-cc4
+
+🔑 STEREO Keywords — сервис для подбора и анализа ключевых слов: https://stereosam.ru/yt/iidlkm-c4
+
+🧰 Стартовый пакет вайбкодера StereoVibe — через бота:
+https://stereosam.ru/yt/iidk-cc4
+
+🧠 Обучение вайбкодингу и мои ИИ-проекты:
+https://stereosam.ru/yt/iidlk-c4
+```
+
+Copy the final description directly into the chat so the author can paste it.
+The video file and its report still follow the delivery rules in §11.
