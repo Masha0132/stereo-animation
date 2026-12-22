@@ -7,8 +7,8 @@ description: Adds a branded chalkboard-style infographic layer (animated titles,
 
 ## 0. HARD RULES (read first, obey always)
 
-1. **The input is a finished video file. The output is THE SAME video with graphics drawn on top.** Same duration, same resolution, same frame rate, same audio, same cuts, same speaker, same subtitles.
-2. **Never create a new background, a new canvas or a "subtitles only" video.** If the output does not contain the original footage, it is wrong.
+1. **The input is a finished video file. The output keeps its timing, dimensions, frame rate, audio, cuts, speaker and subtitles.** Add graphics over that footage. A screencast judged to have no explanatory value may be covered as described in §4.1.
+2. **Never replace the whole video with a new canvas or a "subtitles only" video.** A dark graphite panel may cover only a low-value screencast region under §4.1; keep the speaker and subtitles visible.
 3. **Never generate subtitles.** The video already has them (they are part of the cleaned video). Do not duplicate, restyle or move them. Only keep graphics out of the subtitle zone.
 4. **Never change the aspect ratio or size.** Use the real width/height from FFprobe. Do not make a vertical (9:16) version of a horizontal video or the reverse.
 5. **Use the renderer `scripts/render.py` and the plan format.** Do not write your own renderer, do not substitute MoviePy/OpenCV/other pipelines.
@@ -90,8 +90,25 @@ If several candidate videos exist and it is unclear which one, ask. Do not guess
 ## 4. Inspect the video
 
 - FFprobe: duration, width, height, FPS, audio streams. Use these exact numbers in the plan.
-- Extract a contact sheet (a frame every few seconds) and look at it. Identify: where the speaker window is, where the existing subtitles are, which area is free. Do not infer layout from the first frame only.
+- Extract a contact sheet (a frame every few seconds) and look at it. Identify: where the speaker window is, where the existing subtitles are, what the screencast actually shows, and which area is free. Do not infer layout or screencast value from the first frame only.
 - The area for graphics is normally the upper/central part of the frame. The speaker window (bottom-left) and subtitles (bottom) must stay uncovered.
+
+### 4.1 Check whether the screencast earns its space
+
+For **every video containing a screencast**, compare representative frames throughout
+the shot with the transcript. Does the viewer need to read or watch the screen to
+understand a step, result, comparison or evidence? If so, keep it visible and place
+graphics around it. If it merely shows a generic folder, terminal or idle interface
+while the speaker explains a concept, cover that screen region with a `#1D1D1A`
+panel and use the space for meaningful chalk animation. Make this decision yourself
+from the current video; do not wait for the author to point out an unhelpful screen.
+
+Measure the panel bounds on several frames. Cover the screen region completely,
+including its borders, while leaving the speaker, subtitles and any valuable
+on-screen information unobscured. Use an `image` or `custom_svg` element in the
+normal plan and render with `scripts/render.py`; keep the source dimensions, frame
+count and audio. Record the screen-value decision in the plan notes and briefly
+explain it when delivering the video.
 
 ## 5. Transcript
 
@@ -149,7 +166,8 @@ Run the checks as gates, not as decoration:
 
 Command success is not enough. Extract frames from the **rendered** video at the start, middle and end of each scene and look at them. Check:
 
-- the original footage is visible, with the speaker and the original subtitles intact;
+- the speaker and original subtitles are intact; valuable footage stays visible,
+  and any low-value screencast is covered only in its measured region;
 - graphics are inside the free area and nothing is clipped;
 - fonts are the ones from `visual-style.md` and Russian text renders correctly;
 - graphics match what is being said at that moment;
@@ -189,6 +207,7 @@ the animation is lively: inspect the number, variety and timing of actual entran
 - [ ] Read visual-style.md and directing-rules.md
 - [ ] Transcript found or generated, timing matches the cleaned video
 - [ ] Contact sheet of the source viewed, speaker/subtitle zones identified
+- [ ] Screencast value checked against speech; low-value screen covered with graphite and reclaimed for graphics, valuable screen kept readable
 - [ ] Plan uses real video metadata, passes `--dry-run` (exit code checked)
 - [ ] Subtitle/speaker zones measured on this file, not assumed
 - [ ] Graphic-led sections: coverage ≥ 90% and every gap ≤ 0.4 s; screencast gaps reviewed; every text element dwells ≥ 0.5 s at full opacity
@@ -199,11 +218,16 @@ the animation is lively: inspect the number, variety and timing of actual entran
 - [ ] Previous output deleted before re-rendering; output newer than plan and assets
 - [ ] Rendered with `scripts/render.py` (no substitute pipeline) — or, if and only if the author asked
       for the air-reel layout (§0.1), with the job-local `build.py` from `references/examples/air-reel-720/`
-- [ ] Output = original footage + graphics, same size/duration/audio
-- [ ] No new subtitles, no new background
+- [ ] Output keeps speaker, subtitles, size, duration and audio; low-value screen panel is limited to its measured region
+- [ ] No new subtitles and no full-frame background replacement
 - [ ] Rendered frames inspected after render, including inside each transition
 - [ ] Contrast and glyph height measured on rendered pixels, not taken from the plan
 - [ ] Only the selected final video remains among deliverable versions; no separate report file created
+
+After the author explicitly approves a final video with no more edits, delete the
+unsuccessful and superseded MP4 variants from **that video's job folder**. Keep the
+approved MP4, original inputs and any base video needed for reproducibility, plus
+the plan, transcript and generated assets. Do not delete versions of other projects.
 
 ## 13. Description for horizontal videos after final approval
 

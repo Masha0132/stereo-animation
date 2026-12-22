@@ -9,10 +9,13 @@ An Agent Skill that draws a chalkboard-style animated infographic layer (titles,
 - Uses/adapts library templates or draws custom SVG in the same chalk style.
 - Renders the overlays over the source video with `scripts/render.py`.
 - Keeps duration, resolution, FPS and original audio.
+- Checks whether a screencast explains the speech. A generic or idle screen can be
+  covered by a graphite panel so the space serves a chalk diagram instead.
 
 ## What it does not do
 
-- Create subtitles, new backgrounds or "graphics-only" videos.
+- Create subtitles or replace the whole frame with a new background. A graphite
+  panel is allowed only over a low-value screencast, with speaker and captions kept.
 - Cut, trim, reorder or re-time the video; add blur; touch the audio.
 - Change the aspect ratio.
 

@@ -4,7 +4,7 @@ This is the single source of truth for how added graphics look. Do not invent an
 
 ## 1. Concept
 
-Graphics look like **chalk drawings on a dark blackboard**: clean, modern Manrope typography paired with slightly wobbly hand-drawn lines, doodled icons and arrows. Calm, minimal, readable at a glance. Graphics are drawn *on top of the existing video* (the video itself is already dark graphite).
+Graphics look like **chalk drawings on a dark blackboard**: clean, modern Manrope typography paired with slightly wobbly hand-drawn lines, doodled icons and arrows. Calm, minimal, readable at a glance. Graphics are drawn *on top of the existing video*. A low-value screencast may be covered by a graphite panel under `SKILL.md` §4.1, while the speaker and subtitles stay visible.
 
 Principles: contrast, few words, one idea per scene, hand-drawn character, generous empty space.
 
@@ -12,7 +12,7 @@ Principles: contrast, few words, one idea per scene, hand-drawn character, gener
 
 | Role | Hex | Use |
 |---|---|---|
-| Board (reference only, the footage provides it) | `#1D1D1A` | background tone; never paint a new full-frame background |
+| Board | `#1D1D1A` | background tone; may cover only an unhelpful screencast region, never replace the full frame |
 | Chalk white | `#EAEAE5` | main text, icons, arrows, frames |
 | Chalk gold | `#EEB255` | heading accents ("№1", "VPN"), underlines, key words, warning triangle |
 | Chalk coral | `#E8665A` | negation: crosses, struck-through "myth" text, empty/low battery, negative callouts |
