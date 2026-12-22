@@ -295,8 +295,8 @@ Follow this compact format, without a `В видео` list or timecodes:
 
 1. One or two short, natural sentences: a concrete hook and the main takeaway,
    with a lightly conversational tone like the example. Do not overclaim.
-2. A separate line `▶️ Полное видео: <actual URL>`. Ask the author for the full
-   video's URL if it is unavailable in the session or project; never invent one.
+2. A separate line `▶️ Полное видео:` with nothing after the colon. The author
+   will insert the URL herself. Do not ask for it or add a placeholder.
 3. The two link lines below, with the same labels and URLs unless the author
    supplies replacements. Keep a blank line between the opening, full-video line,
    link block and hashtags, as in the example.
@@ -308,7 +308,7 @@ Approved example and fixed promotional links:
 ```text
 ChatGPT уже умеет создавать Excel-таблицы и даже открывать их в собственном интерфейсе. Кажется, Microsoft Office придётся немного понервничать.
 
-▶️ Полное видео: <ссылка на полное видео>
+▶️ Полное видео:
 
 🧰 Стартовый пакет вайбкодера StereoVibe (Windows и Mac): https://stereosam.ru/yt/exl-sh3
 🧠 Обучение вайбкодингу и наши ИИ-проекты: https://stereosam.ru/yt/exl-s3
@@ -316,5 +316,5 @@ ChatGPT уже умеет создавать Excel-таблицы и даже о
 #ChatGPT #Excel #нейросети #ИИ #MicrosoftOffice #вайбкодинг
 ```
 
-Replace the example opening, full-video URL and hashtags with content for the
-approved reel. Copy the final description into chat, ready to paste.
+Replace the example opening and hashtags with content for the approved reel.
+Keep the full-video line empty after the colon. Copy the final description into chat.
