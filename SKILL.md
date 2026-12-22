@@ -83,7 +83,6 @@ stereo-animation-jobs/<job-id>/
   animation-plan.json
   generated_assets/         # custom SVGs/images for this video only
   stereo-animation-final.mp4
-  report.md
 ```
 
 If several candidate videos exist and it is unclear which one, ask. Do not guess. If there is no video, ask for it (rule 2).
@@ -171,7 +170,7 @@ After a successful, reviewed render, promote only reusable, parameterisable elem
 
 ## 11. Deliver
 
-Save the final MP4 and `report.md` in the job folder. The report states: input/output names, transcript used (existing or generated), number and kinds of elements, checks done, whether frames were visually inspected, limitations. Keep the plan and generated assets with the job, not in the skill repo.
+Save the final MP4 in the job folder. Keep the plan, transcript and generated assets there for reproducibility. Do not create a separate `report.md` or other report file. In the chat that delivers the video, briefly state the input and output, the transcript used, the number of visual events, the checks performed and any material limitation.
 
 For the approved models video, `stereo-animation-8bit-extended.mp4` is the selected result.
 Use the example in `references/examples/models-8bit-720/` for its exact wording,
@@ -194,7 +193,7 @@ the animation is lively: inspect the number, variety and timing of actual entran
 - [ ] Subtitle/speaker zones measured on this file, not assumed
 - [ ] Graphic-led sections: coverage ≥ 90% and every gap ≤ 0.4 s; screencast gaps reviewed; every text element dwells ≥ 0.5 s at full opacity
 - [ ] New graphic entrances counted and checked against the pace of speech; long static spans reviewed, opening contains a visible idea promptly
-- [ ] Main scenes, short accents, safe areas and reviewed transitions recorded in the report using `references/quality-standard.md`
+- [ ] Main scenes, short accents, safe areas and reviewed transitions checked using `references/quality-standard.md`; key results ready to summarize in chat
 - [ ] Every template's contain scale ≥ 0.80 (otherwise replaced by `custom_svg`)
 - [ ] Alpha bbox of every generated SVG verified inside its canvas
 - [ ] Previous output deleted before re-rendering; output newer than plan and assets
@@ -204,7 +203,7 @@ the animation is lively: inspect the number, variety and timing of actual entran
 - [ ] No new subtitles, no new background
 - [ ] Rendered frames inspected after render, including inside each transition
 - [ ] Contrast and glyph height measured on rendered pixels, not taken from the plan
-- [ ] report.md written
+- [ ] Only the selected final video remains among deliverable versions; no separate report file created
 
 ## 13. Description for horizontal videos after final approval
 
@@ -219,8 +218,8 @@ For a horizontal video, when the author explicitly says it is final and there ar
 («правок больше нет», «это финальная версия, больше ничего менять не нужно», or equivalent), write a YouTube description
 for **that approved video** in the same chat. This is a standing instruction; do not
 wait for a separate request for a description. Do not write the description to a
-`.txt`, `.md` or other file, and do not commit it to Git. Keep technical render
-reports separate from the public description.
+`.txt`, `.md` or other file, and do not commit it to Git. Summarize technical render
+checks separately in the video delivery message.
 
 Use the existing full transcript of the source and the actual final timeline to
 identify the main idea and chapter starts. Reuse a suitable transcript; do not
@@ -260,4 +259,4 @@ https://stereosam.ru/yt/iidlk-c4
 ```
 
 Copy the final description directly into the chat so the author can paste it.
-The video file and its report still follow the delivery rules in §11.
+The video file still follows the delivery rules in §11.

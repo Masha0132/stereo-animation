@@ -229,7 +229,7 @@ Probe traps that bit this job, so build them in from the start:
 - re-check the master bitmap's mtime — a refactor that returns before `save()` leaves a stale asset
   that silently breaks every derived inset.
 
-## 10. Known limits to state in the report
+## 10. Known limits to state in the delivery message
 
 - the source is 1280×720 at ~590 kbit/s, and only 634×321 of it is real content, so ×2.02 cannot
   recover detail the recording never had;
