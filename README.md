@@ -13,6 +13,8 @@ An Agent Skill that draws a chalkboard-style animated infographic layer (titles,
   covered by a graphite panel so the space serves a chalk diagram instead.
 - Checks the opening and each return to a shared screen, and crops unused fields
   around a useful demonstration without distorting it or hiding relevant UI.
+- In conference recordings, keeps only StereoSam's camera tile visible. Asks
+  which CTA plaques each new video needs, unless the author already specified them.
 
 ## What it does not do
 

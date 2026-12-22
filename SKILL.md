@@ -9,9 +9,9 @@ description: Adds a branded chalkboard-style infographic layer (animated titles,
 
 1. **The input is a finished video file. The output keeps its timing, dimensions, frame rate, audio, cuts, speaker and subtitles.** Add graphics over that footage. A screencast judged to have no explanatory value may be covered as described in §4.1; unused margins around a valuable screen may be cropped under §4.2.
 2. **Never replace the whole video with a new canvas or a "subtitles only" video.** A dark graphite panel may cover only a low-value screencast region under §4.1; keep the speaker and subtitles visible.
-3. **Never generate subtitles.** The video already has them (they are part of the cleaned video). Do not duplicate, restyle or move them. Only keep graphics out of the subtitle zone.
+3. **Never generate subtitles as part of this animation workflow.** If the source has burned-in captions, do not duplicate, restyle or move them; keep graphics out of their zone. If it has none, leave it without new captions unless the author explicitly requests a separate subtitle step.
 4. **Never change the aspect ratio or size.** Use the real width/height from FFprobe. Do not make a vertical (9:16) version of a horizontal video or the reverse.
-5. **Use the renderer `scripts/render.py` and the plan format for the graphic layer.** A deterministic FFmpeg base-preparation step for a measured screencast crop under §4.2 is allowed before the renderer. Do not substitute MoviePy/OpenCV/other graphic pipelines.
+5. **Use the renderer `scripts/render.py` and the plan format for the chalk graphic layer.** A deterministic FFmpeg base-preparation step for a measured screencast crop under §4.2 is allowed before the renderer. An approved frame-sequence CTA plaque may be composited in a documented job-local FFmpeg pass after it. Do not substitute MoviePy/OpenCV/other graphic pipelines.
 6. **If the environment cannot run the renderer (no Python, FFmpeg, CairoSVG, or the input video is missing) — STOP.** Tell the user exactly what is missing and how to install it. Do not produce a "similar" result by another method and do not claim success.
 7. **Never invent content**: no fake screenshots, UI, logos, quotes, numbers or timestamps.
 8. **The look is defined by `references/visual-style.md` (chalkboard hand-drawn infographic). Do not pick your own palette, fonts or layout.** No blue backgrounds, no purple cards unless a template says so.
@@ -87,6 +87,13 @@ stereo-animation-jobs/<job-id>/
 
 If several candidate videos exist and it is unclear which one, ask. Do not guess. If there is no video, ask for it (rule 2).
 
+At the start of **every new video**, ask the author which CTA/service plaques are
+needed in this recording, including whether there should be none. If she already
+specified the plaques in the request or earlier in the same job, use that answer
+without asking again. Continue inspecting and transcribing while waiting; do not
+invent, silently omit or copy plaques from a previous video. Ask for exact copy or
+links only when those are needed and cannot be inferred from an approved plaque.
+
 ## 4. Inspect the video
 
 - FFprobe: duration, width, height, FPS, audio streams. Use these exact numbers in the plan.
@@ -135,6 +142,12 @@ original source path, crop bounds and time windows in the plan notes and the
 preparation script. Keep that base and script for reproducibility. Do not
 transcribe the base again when its timeline and audio are identical.
 
+For conference recordings, keep **only the StereoSam camera tile** in the visible
+layout. Measure and crop the tile identified as `STEREOSAM.RU`, place it in a
+stable speaker window, and cover all other participant tiles. Preserve the
+shared screen when it carries useful information and keep the original audio.
+If the StereoSam tile cannot be identified, ask rather than guessing who he is.
+
 ## 5. Transcript
 
 Look for an existing transcript for this exact cleaned video first (job folder, outputs of the previous workflow: SRT, VTT, JSON, timestamped text).
@@ -171,6 +184,28 @@ Element kinds: `template` (exact fields from its `template.json`, optional `plac
 - Animations implemented: the chalk default set `fade-in`, `slide-up`, `scale-in`, `draw-on` (left-to-right reveal), `stagger` (delays between separate elements), `fade-out`, plus the accents `slide-left`, `slide-right`, `drop-in`, `zoom-in`, `pop-in`, `wipe-up`, `wipe-down`, `wipe-center` and the exits `slide-out-down`, `slide-out-up`, `slide-out-left`, `zoom-out`, `wipe-out-left`. Nothing else exists — no blur-in, no rotation, no per-word/per-line motion inside one element, no path-by-path stroke tracing. Do not promise anything outside this list.
 - Pick the movement per element from what the element does and keep neighbouring elements from repeating the same entrance, unless the repetition itself is the point (`visual-style.md` §7). `pop-in` and `wipe-*` are accents, not the default: the scene must still read as calm chalk. `draw-on` and `wipe-*` run per-pixel `geq` and are the slowest presets.
 - For lists and chains, make each item a separate element and use `stagger` so items appear one by one in time with the speech.
+- Do not let a complex diagram look broken during its entrance. For several
+  disconnected paths, use separate timed elements or a gentle `fade-in`/`scale-in`
+  instead of wiping half of the drawing into view. Keep every element's final
+  anchor inside its measured safe region.
+
+### 7.1 CTA plaques selected for this video
+
+Use the author's answer from §3 to select the plaques and locate them by the
+current transcript, not by timecodes from an older video. For the approved
+instruction-files and StereoVibe starter-pack plaques, follow
+`references/examples/models-8bit-720/README.md`: pixel frame, short settling
+motion, two extra hops after pauses and a long still reading hold. Place each
+plaque where the spoken idea is related, leave enough time to read, and keep it
+clear of the speaker and other text. Other service plaques follow
+`references/approved-video-references.md` and their approved colours.
+
+If the renderer cannot express an approved plaque's frame-by-frame motion,
+generate its frames in the job folder and composite them after the chalk render
+with FFmpeg and `-c:a copy`. Record the copy, timing and build command in a
+job-local script and plan notes. Check plaque entry, both added hops, full hold,
+exit and overlaps in the **final** MP4. Remove intermediate video versions after
+the build; keep inputs and assets needed to reproduce the final result.
 
 ## 8. Validate, then render
 
@@ -202,6 +237,10 @@ Command success is not enough. Extract frames from the **rendered** video at the
 Add three measured checks, because "it looked fine in the plan" is not evidence:
 
 - **Sample inside every transition window**, not only at steady state. A single frame per element cannot tell an animated reveal from one that collapsed; take two or three frames within each entrance and exit and confirm the mask actually moves.
+- At each scene, inspect rendered frames at entry, full hold and exit. Compare
+  the title, diagram and CTA pixel bounds with their planned anchors; catch
+  temporary shifts, clipping and collisions, not only final positions. Correct
+  unstable entrances and re-render before delivery.
 - **Measure contrast in the output**: diff each element region against the same region of the untouched source, then compare the ink luminance with the local background. Aim for ≥ 4.5:1 on body text and ≥ 3:1 on large display text; on a coloured source background the brand palette can behave very differently from the design reference.
 - **Measure glyph height in rendered pixels** (row extents of the ink), and compare it with any burned-in captions in the same frame — graphics that render smaller than the subtitles read as a mistake. Do not report the authored font size as the result.
 
@@ -234,6 +273,8 @@ the animation is lively: inspect the number, variety and timing of actual entran
 - [ ] Contact sheet of the source viewed, speaker/subtitle zones identified
 - [ ] Screencast value checked against speech; low-value screen covered with graphite and reclaimed for graphics, valuable screen kept readable
 - [ ] Opening and every screen-share return checked; empty margins cropped around valuable content, with no aspect distortion or loss of relevant UI
+- [ ] Only StereoSam's camera tile remains visible in a conference recording; other participant tiles are covered
+- [ ] Plaques requested for this new video (or previously specified), placed by its speech and checked in the final MP4
 - [ ] Plan uses real video metadata, passes `--dry-run` (exit code checked)
 - [ ] Subtitle/speaker zones measured on this file, not assumed
 - [ ] Graphic-led sections: coverage ≥ 90% and every gap ≤ 0.4 s; screencast gaps reviewed; every text element dwells ≥ 0.5 s at full opacity

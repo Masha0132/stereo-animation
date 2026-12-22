@@ -38,6 +38,9 @@ White is the base, gold the main accent, coral only for "wrong / bad / ban". Nev
 - Keep ≥ 0.04 margin to the frame edge. At most one main block plus one small accent per scene.
 - Vary layouts between scenes (centred list, left-aligned list, horizontal chain, single icon).
 - These positions are measured on the reference video. Always check the real video's contact sheet and adjust.
+- In conference recordings, recompose the speaker area so only StereoSam's camera
+  tile stays visible. Measure its current bounds; cover other participant tiles
+  and give the chalk layer a stable region that does not overlap his window.
 
 ## 5. Drawing language
 
@@ -69,6 +72,9 @@ White is the base, gold the main accent, coral only for "wrong / bad / ban". Nev
 - Struck-through effect: text first, then the line draws across.
 - Enter 0.3–0.6 s, exit `fade-out` 0.3–0.5 s. Nothing bounces or spins.
 - Keep a scene on screen only while it is being talked about; do not leave graphics hanging over quiet parts.
+- For a compound diagram, prefer a stationary fade or centred scale when a wipe
+  would expose disconnected fragments that look shifted. Check the rendered
+  entrance and exit positions, as well as the steady frame.
 
 ### What the renderer actually implements
 
