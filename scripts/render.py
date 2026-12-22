@@ -777,11 +777,13 @@ def render(args: argparse.Namespace) -> Path:
         graph_file = temp_dir / "filter_complex.txt"
         graph_file.write_text(graph, encoding="utf-8")
 
-        cmd = [args.ffmpeg, "-hide_banner", "-y", "-i", str(input_path)]
+        # Many independent PNG inputs otherwise exhaust decoder/filter worker threads.
+        cmd = [args.ffmpeg, "-hide_banner", "-y", "-threads", "1", "-i", str(input_path)]
         for item in items:
             clip_duration = item.end - item.start
-            cmd += ["-loop", "1", "-framerate", fmt(fps), "-t", fmt(clip_duration), "-i", str(item.source_png)]
+            cmd += ["-threads", "1", "-loop", "1", "-framerate", fmt(fps), "-t", fmt(clip_duration), "-i", str(item.source_png)]
         cmd += [
+            "-filter_complex_threads", "1",
             "-filter_complex_script", str(graph_file),
             "-map", "[vout]",
             "-map", "0:a?",

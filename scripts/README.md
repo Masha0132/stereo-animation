@@ -1,6 +1,7 @@
 # STEREO AI renderer
 
 `render.py` creates visual overlays from `animation-plan.json` and composites them over an already-cleaned video.
+It limits each input decoder and the complex filtergraph to one worker thread so dense plans can open many independent PNG overlays without exhausting system threads.
 
 ## It does
 
