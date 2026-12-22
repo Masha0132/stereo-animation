@@ -67,8 +67,9 @@ Alongside schema validation the renderer prints a coverage line and warns on the
 things a valid plan can still get wrong (they mirror `SKILL.md` hard rules 9 and 10):
 
 - `Покрытие графикой: X с из Y с (Z%)` plus the list of uncovered intervals — a gap
-  longer than `MAX_EMPTY_GAP_SECONDS` (0.4 s) or total coverage below 90% warns that the
-  frame is sitting empty.
+  longer than `MAX_EMPTY_GAP_SECONDS` (0.4 s) or total coverage below 90% triggers a
+  review warning. Judge graphic-led scenes against those limits; real screencast action
+  may justify a lower full-video figure, as in the approved models video (81.6%).
 - `элемент … стоит на полной непрозрачности N с` — an element whose window is shorter than
   `enter_duration + exit_duration + 0.5 s` never reaches a readable dwell. The window used is
   the effective one, after the resolved `stagger` delay.
@@ -78,6 +79,11 @@ things a valid plan can still get wrong (they mirror `SKILL.md` hard rules 9 and
 
 All three are warnings on stderr, not errors: a deliberately sparse video is a legitimate
 choice, but it has to be an intentional one. The constants live at the top of `render.py`.
+
+The dry run also prints the count of new graphic entrances, entrances in the first
+eight seconds, and the longest interval without a new entrance. Compare these with
+the speech and `references/quality-standard.md`. A long-held image can pass the
+coverage gate while leaving the video visually static.
 
 Because a failed render writes nothing, always capture the exit code and delete the previous
 output before re-rendering — otherwise the checks below run against a stale file.

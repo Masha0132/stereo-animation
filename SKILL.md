@@ -16,8 +16,8 @@ description: Adds a branded chalkboard-style infographic layer (animated titles,
 7. **Never invent content**: no fake screenshots, UI, logos, quotes, numbers or timestamps.
 8. **The look is defined by `references/visual-style.md` (chalkboard hand-drawn infographic). Do not pick your own palette, fonts or layout.** No blue backgrounds, no purple cards unless a template says so.
 
-9. **The frame must not sit empty while the video runs.** Graphics or motion must be present almost continuously: compute the uncovered intervals of the plan and keep every gap ≤ 0.4 s and total coverage ≥ 90% of the duration. A "quiet beat" means one simple element instead of three competing ones — not a bare background. This is strictest when the shot has no speaker (flat background, subtitles-only drafts): there the graphic layer is the only visual content, so an empty second is a visible hole.
-10. **Readability is measured, not assumed.** Before rendering check three numbers: (a) every element stays at full opacity for ≥ 0.5 s, i.e. its window is ≥ `enter_duration + exit_duration + 0.5`; (b) a `template` scaled into `placement` must not shrink below 0.80 of its design size — below that its text is smaller than the burned-in captions, so draw a `custom_svg` at real frame pixels instead; (c) the smallest text in the frame keeps a cap height of ≥ 34 px at the video's own resolution. Verify (c) by measuring glyphs in the rendered pixels, not by trusting the authored font size.
+9. **The frame must not sit empty while the video runs.** Compute uncovered intervals and coverage. In graphic-led sections (flat background, slides or subtitle-only drafts), keep every gap ≤ 0.4 s and coverage ≥ 90%; a quiet beat uses one simple element. When a real screencast or speaker action already carries the visual explanation, leave it readable and document longer gaps instead of adding obstructive graphics. Review the full-video coverage figure as a diagnostic, not a universal pass/fail threshold. The approved models video has 81.6% plan coverage across the full recording because the later screencast is allowed to show through; its first 115 seconds of chalk scenes stay continuously covered.
+10. **Readability is measured, not assumed.** Before rendering check three numbers: (a) every text element stays at full opacity for ≥ 0.5 s, i.e. its window is ≥ `enter_duration + exit_duration + 0.5`; (b) a `template` scaled into `placement` must not shrink below 0.80 of its design size — below that its text is smaller than the burned-in captions, so draw a `custom_svg` at real frame pixels instead; (c) main chalk text keeps a cap height of ≥ 34 px at the video's own resolution. Verify (c) in rendered pixels, not from the authored font size. Approved small CTA text is handled by the scoped exception below.
 
 If any hard rule conflicts with a user request, say so and ask.
 
@@ -33,6 +33,12 @@ treatment on another recording) — never because it looked easier. Everything e
 duration, fps, resolution and audio bytes, rule 7 (no invented facts or logos), rule 10 (measured
 readability), and the verification in §9. Worked scripts: `references/examples/air-reel-720/`.
 
+The approved 8-bit CTA variant in `references/examples/models-8bit-720/` has pixel text
+smaller than the 34 px chalk-text threshold in rule 10. This is a scoped, visually
+reviewed exception for those two CTA plaques; preserve their measured 50 px plate
+height, 926/914 px widths, full wording and long reading hold. New chalk text still
+must meet rule 10, and a different small-text plaque needs its own readability check.
+
 ## 1. Required reading (before any work)
 
 Read from the skill root (the folder containing this file):
@@ -40,6 +46,7 @@ Read from the skill root (the folder containing this file):
 0. `references/approved-video-references.md` — актуальные видео-образцы меловой анимации и сервисных плашек. Перед сборкой сверь оформление и движение с указанными роликами. Для плашек синий закреплён за «Нейрозором», фиолетовый — за «Вордстатом»; эти правила имеют приоритет над старыми примерами.
 1. `references/visual-style.md` — the exact look.
 2. `references/directing-rules.md` — what to visualise and when.
+2a. `references/quality-standard.md` — mandatory planning and review standard for every new video; the approved models video is the density benchmark, not a fixed timing template.
 3. `templates/README.md`, `templates/catalog.json`, and the `template.json` of every template you use.
 4. `scripts/README.md` — renderer usage and limits.
 5. `schemas/animation-plan.schema.json` — the plan contract.
@@ -103,7 +110,7 @@ Follow `references/directing-rules.md`. Short version:
 - Group speech into meaningful episodes; one graphic per idea, not per sentence.
 - Typical scenes for this channel (catalogue in `visual-style.md` §6): numbered reason title + list, "myth" with struck-through phrase, A → B arrow chain, progress/limit bar, flagged list, short quote/dialogue box, single big icon + caption.
 - Alternate busy scenes with quiet ones where only the speaker is visible — but never leave the frame empty (hard rule 9): a quiet beat is one simple element, not a gap.
-- Cover the whole duration deliberately. Print the uncovered intervals from the plan builder and fix any gap above 0.4 s by splitting a beat into two timed elements, starting the next element earlier, or holding the previous one longer.
+- Cover graphic-led sections deliberately. Print uncovered intervals from the plan builder; fix any gap above 0.4 s there by splitting a beat into two timed elements, starting the next element earlier, or holding the previous one longer. For real screencasts, inspect and document long gaps before adding anything.
 - Give every element enough dwell: window ≥ `enter_duration + exit_duration + 0.5 s`. A card that flashes for 0.17 s at full opacity is unreadable even though the plan validates.
 - Use library templates first and adapt them; draw a `custom_svg` in the same chalk style when no template fits. In a narrow or portrait target a full-frame template often has to shrink below the readable limit — measure the contain scale and fall back to `custom_svg` instead of delivering tiny text.
 - Real products need real screenshots supplied by the user; otherwise use clearly schematic drawings.
@@ -185,7 +192,9 @@ the animation is lively: inspect the number, variety and timing of actual entran
 - [ ] Contact sheet of the source viewed, speaker/subtitle zones identified
 - [ ] Plan uses real video metadata, passes `--dry-run` (exit code checked)
 - [ ] Subtitle/speaker zones measured on this file, not assumed
-- [ ] Coverage ≥ 90%, every gap ≤ 0.4 s, every element dwells ≥ 0.5 s at full opacity
+- [ ] Graphic-led sections: coverage ≥ 90% and every gap ≤ 0.4 s; screencast gaps reviewed; every text element dwells ≥ 0.5 s at full opacity
+- [ ] New graphic entrances counted and checked against the pace of speech; long static spans reviewed, opening contains a visible idea promptly
+- [ ] Main scenes, short accents, safe areas and reviewed transitions recorded in the report using `references/quality-standard.md`
 - [ ] Every template's contain scale ≥ 0.80 (otherwise replaced by `custom_svg`)
 - [ ] Alpha bbox of every generated SVG verified inside its canvas
 - [ ] Previous output deleted before re-rendering; output newer than plan and assets

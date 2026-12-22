@@ -66,19 +66,31 @@
 спикера, демонстрации экрана и меловой графики. Если база недоступна, запроси её;
 одной расшифровки для точного восстановления кадра недостаточно.
 
-Нужны Python 3 с Pillow, FFmpeg/FFprobe, шрифт
-`/usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf` и каталог для работы вне
-репозитория. На Linux последовательность такая:
+Проверенная среда точного воспроизведения: Python 3.12.3, Pillow 12.3.0
+(`requirements.txt`), FFmpeg 6.1.1-3ubuntu5 и шрифт
+`/usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf` с SHA-256
+`3a3c502eeff669a231549e80df9f7c49de109bafe303170409e905d0b31a38fe`.
+Нужны FFmpeg/FFprobe в PATH и рабочий каталог вне репозитория. Если в другом
+окружении версия кодировщика или шрифт отличаются, результат проверь визуально и
+по метаданным; побайтный SHA-256 MP4 может отличаться.
+
+На проверенной машине Python с Pillow находится в `/opt/stereo-venv/bin/python`.
+На новой машине установи Pillow из `requirements.txt` в Python 3.12 и подставь
+путь к этому интерпретатору вместо `PYTHON` ниже. Запускай команды из корня
+репозитория:
 
 ```bash
 EXAMPLE=references/examples/models-8bit-720
 JOB=/workspace/stereo-animation-jobs/models
 SOURCE='/root/workspace/agents.md сравнение моделей и где взять модели.mp4'
 BASE="$JOB/stereo-animation-reference.mp4"
+PYTHON=/opt/stereo-venv/bin/python
+sha256sum "$SOURCE" "$BASE"
 mkdir -p "$JOB/generated_assets"
 tar -xzf "$EXAMPLE/short-cta-notes.tar.gz" -C "$JOB/generated_assets"
-python3 "$EXAMPLE/render_8bit_wide.py" --job "$JOB" --source "$SOURCE" --base "$BASE"
-python3 "$EXAMPLE/render_8bit_extended.py" --job "$JOB" --source "$SOURCE" --base "$BASE"
+"$PYTHON" "$EXAMPLE/render_8bit_wide.py" --job "$JOB" --source "$SOURCE" --base "$BASE"
+"$PYTHON" "$EXAMPLE/render_8bit_extended.py" --job "$JOB" --source "$SOURCE" --base "$BASE"
+"$PYTHON" "$EXAMPLE/verify_rebuild.py" --source "$SOURCE" --base "$BASE" --result "$JOB/stereo-animation-8bit-extended.mp4"
 ```
 
 Первый скрипт строит пиксельные плашки и промежуточную
@@ -87,6 +99,16 @@ python3 "$EXAMPLE/render_8bit_extended.py" --job "$JOB" --source "$SOURCE" --bas
 `stereo-animation-8bit-extended.mp4`. Он использует кадры первого скрипта из
 `generated_assets/cta-8bit-fixed-{1,2}`. Архив содержит остальные нижние подписи,
 нужные для сохранения графики базового ролика.
+В архиве 3762 PNG по полному таймлайну. Копируй или извлекай его целиком: ссылки
+между одинаковыми кадрами должны остаться действительными.
+В другой версии FFmpeg можно запустить проверку с
+`--allow-different-encoding`: она потребует точных входных видео и совпадения
+метаданных и аудио, а различие байтов MP4 выведет отдельно. После этого обязательно
+смотри контрольные кадры из раздела ниже.
+
+Проверка с чистой рабочей папкой и только двумя указанными входными видео,
+скриптами и архивом из репозитория повторена 22 декабря 2026 года. SHA-256
+пересобранного файла **побайтно совпал** с утверждённым результатом.
 
 ## Проверка
 
@@ -104,3 +126,13 @@ ffmpeg -v error -i "$JOB/stereo-animation-8bit-extended.mp4" -map 0:a:0 -c copy 
 и 03:33.2: отскоки есть, первая плашка не перекрывает нижние подписи,
 вторая не закрывает спикера и обе читаются. SHA-256 утверждённого MP4 —
 `c4faba42c1fe97060c92584768815b3f6479f635724041c80c7af3f5ebae700e`.
+
+## Перенос качества на новое видео
+
+Для другой записи прочитай `../../quality-standard.md` из каталога этого примера,
+а также `SKILL.md`, `visual-style.md`, `directing-rules.md` и одобренные референсы.
+Бери отсюда стиль мелового слоя, плотность смысловых событий и способ проверки.
+Текст, таймкоды, графические идеи и безопасные зоны заново определяй по новой
+записи. Эти два скрипта содержат конкретные надписи и секунды ролика о моделях;
+для другого видео составь новый план и используй основной рендерер скилла либо
+разрешённый режим перестройки кадра, если автор просит именно такой макет.

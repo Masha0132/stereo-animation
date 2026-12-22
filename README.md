@@ -39,6 +39,10 @@ python3 scripts/render.py --plan "JOB/animation-plan.json" --library . --output 
 
 Agents must follow `SKILL.md` (hard rules and checklist). If the environment cannot run the renderer, the agent must stop and report, not improvise.
 
+For **every new video**, read [`references/quality-standard.md`](references/quality-standard.md):
+it turns the approved video's visual rhythm into a planning and review process while
+choosing the actual content, count and timing from the new recording.
+
 The approved 8-bit CTA treatment from «Сравнение моделей и где взять модели» is documented
 in [`references/examples/models-8bit-720/README.md`](references/examples/models-8bit-720/README.md).
 It includes the exact copy, timings, extra bounces, longer reading hold, build scripts and

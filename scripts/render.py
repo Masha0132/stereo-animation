@@ -538,11 +538,11 @@ def prepare_items(plan: dict[str, Any], project_dir: Path, library: Path, catalo
 
 
 def report_quality(items: list[RenderItem], duration: float) -> None:
-    """Gate the plan on SKILL.md hard rules 9 and 10.
+    """Report diagnostics for SKILL.md hard rules 9 and 10.
 
-    Warnings, not errors: an intentionally sparse video is a legitimate creative
-    choice, but it has to be a choice the agent made on purpose rather than a hole
-    nobody noticed. Item windows already include the resolved stagger delay.
+    Warnings, not errors: inspect long gaps in the footage. Graphic-led scenes
+    should stay covered, while a meaningful screencast may need free space.
+    Item windows already include the resolved stagger delay.
     """
     if not items:
         return
@@ -566,6 +566,15 @@ def report_quality(items: list[RenderItem], duration: float) -> None:
     covered = sum(end - start for start, end in merged)
     ratio = covered / duration if duration else 1.0
     print(f"Покрытие графикой: {covered:.2f} с из {duration:.2f} с ({100 * ratio:.1f}%)")
+    starts = sorted(item.start for item in items)
+    opening = min(8.0, duration)
+    opening_count = sum(start < opening for start in starts)
+    entrance_gaps = [b - a for a, b in zip([0.0, *starts], [*starts, duration])]
+    print(
+        f"Новых графических появлений: {len(starts)} за {duration:.2f} с; "
+        f"в первые {opening:g} с: {opening_count}; "
+        f"самый длинный интервал без нового появления: {max(entrance_gaps):.2f} с"
+    )
     if gaps:
         print("Провалы без графики: " + ", ".join(
             f"{start:.2f}-{end:.2f} ({end - start:.2f} с)" for start, end in gaps))
@@ -573,14 +582,15 @@ def report_quality(items: list[RenderItem], duration: float) -> None:
         if end - start > MAX_EMPTY_GAP_SECONDS:
             print(
                 f"WARNING: кадр пустует {end - start:.2f} с на {start:.2f}-{end:.2f} с "
-                f"(лимит {MAX_EMPTY_GAP_SECONDS} с) — добавь элемент или переставь соседние "
-                f"(SKILL.md, hard rule 9).",
+                f"(ориентир {MAX_EMPTY_GAP_SECONDS} с) — проверь: на меловом фоне добавь "
+                f"элемент, на содержательном скринкасте оставь обзор (SKILL.md, rule 9).",
                 file=sys.stderr,
             )
     if ratio < MIN_COVERAGE_RATIO:
         print(
-            f"WARNING: графикой покрыто только {100 * ratio:.1f}% длительности "
-            f"(минимум {100 * MIN_COVERAGE_RATIO:.0f}%) — SKILL.md, hard rule 9.",
+            f"WARNING: графикой покрыто {100 * ratio:.1f}% длительности "
+            f"(ориентир {100 * MIN_COVERAGE_RATIO:.0f}% для графических сцен) — "
+            f"проверь пробелы по содержимому кадра (SKILL.md, rule 9).",
             file=sys.stderr,
         )
 
