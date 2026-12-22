@@ -170,6 +170,11 @@ For the approved models video, `stereo-animation-8bit-extended.mp4` is the selec
 Use the example in `references/examples/models-8bit-720/` for its exact wording,
 timings, two extra bounces, longer reading hold and reproducible render commands.
 Preserve the existing source transcript; do not transcribe the finished render to check it.
+Its approved treatment also has a dense chalk layer: six main animated scenes in the
+first 115 seconds and a plan of 39 short semantic accents across the 250-second video,
+with four accents entering in the opening eight seconds. Use these as the reference for
+requests to make the animation "like the models video". Coverage alone does not prove
+the animation is lively: inspect the number, variety and timing of actual entrances.
 
 ## 12. Final checklist (tick every item before saying "done")
 

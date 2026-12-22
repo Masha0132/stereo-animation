@@ -84,6 +84,10 @@ use them as accents, not as the base style (`scripts/README.md` has the exact be
   place a spring-like feel is allowed: one hard accent (a warning, a punchline), never a
   whole scene, so the video still reads as calm chalk rather than a bounce animation.
 
+The approved 8-bit CTA plaques in `references/examples/models-8bit-720/` are a scoped
+exception: their press and repeated short bounces are part of the accepted design.
+The chalk scenes around them keep the calmer motion described above.
+
 ### Do not repeat the same movement
 
 The same trick on every element makes a video monotonous. Keep several entrances and exits
