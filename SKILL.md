@@ -271,7 +271,7 @@ Add three measured checks, because "it looked fine in the plan" is not evidence:
   shorten travel or use a fade when the available area is narrow.
 - **Measure contrast in the output**: diff each element region against the same region of the untouched source, then compare the ink luminance with the local background. Aim for ≥ 4.5:1 on body text and ≥ 3:1 on large display text; on a coloured source background the brand palette can behave very differently from the design reference.
 - **Measure glyph height in rendered pixels** (row extents of the ink), and compare it with any burned-in captions in the same frame — graphics that render smaller than the subtitles read as a mistake. Do not report the authored font size as the result.
-- **Measure text-to-line clearance in every diagram and title**, including animated entrance and exit frames. A line, underline, arrow or frame must not run through a word or touch its outline. Keep at least 8 px of clear space in the rendered 1280×720 frame (scale with resolution); inspect the SVG text and path masks before rendering and verify the final pixels afterward.
+- **Measure text-to-line clearance in every diagram and title**, including animated entrance and exit frames and pairs of simultaneously visible assets. A line, underline, arrow or frame must not run through a word or touch its outline. Keep at least 8 px of clear space in the rendered 1280×720 frame (scale with resolution); inspect the SVG text and path masks, compare neighboring layers, and verify the final pixels afterward.
 
 Fix and re-render if anything is off. If you could not look at frames, say that only technical checks were done.
 
