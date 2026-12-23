@@ -19,6 +19,8 @@ description: Adds a branded chalkboard-style infographic layer (animated titles,
 9. **The frame must not sit empty while the video runs.** Compute uncovered intervals and coverage. In graphic-led sections (flat background, slides or subtitle-only drafts), keep every gap ≤ 0.4 s and coverage ≥ 90%; a quiet beat uses one simple element. When a real screencast or speaker action already carries the visual explanation, leave it readable and document longer gaps instead of adding obstructive graphics. Review the full-video coverage figure as a diagnostic, not a universal pass/fail threshold. The approved models video has 81.6% plan coverage across the full recording because the later screencast is allowed to show through; its first 115 seconds of chalk scenes stay continuously covered.
 10. **Readability is measured, not assumed.** Before rendering check three numbers: (a) every text element stays at full opacity for ≥ 0.5 s, i.e. its window is ≥ `enter_duration + exit_duration + 0.5`; (b) a `template` scaled into `placement` must not shrink below 0.80 of its design size — below that its text is smaller than the burned-in captions, so draw a `custom_svg` at real frame pixels instead; (c) main chalk text keeps a cap height of ≥ 34 px at the video's own resolution. Verify (c) in rendered pixels, not from the authored font size. Approved small CTA text is handled by the scoped exception below.
 
+When the author explicitly requests new subtitles, make them in a separate step from the existing full-recording transcript. Cover the entire spoken portion, including the final line; leave genuine pauses uncaptioned. The approved subtitle style for a 1280×720 horizontal video is **Manrope SemiBold 34 px, yellow `#FFFF00` letters with a 4 px black `#000000` outline** (the earlier 28 px size increased by 20% and rounded to whole pixels). Scale these dimensions with the video size. Keep captions in one readable line where the lower frame also contains a CTA plaque, and measure the final rendered bounds so the subtitle, plaque and useful screencast do not overlap. Write product and model names in their official Latin spelling, including Claude, ChatGPT/GPT, Qwen, Kimi, Git and GitHub; audit the whole subtitle file for phonetic Cyrillic spellings. Use word times aligned to the original audio: **only the word being spoken is purple `#BE96FF`**, while all other visible words remain yellow; no word stays purple through a pause. Check the highlight on several phrases in the final MP4. This applies only when new subtitles are requested; existing burned-in subtitles remain untouched unless the author asks to change them.
+
 If any hard rule conflicts with a user request, say so and ask.
 
 ### 0.1 The approved full-frame exception: the air-reel frame rebuild
@@ -269,6 +271,7 @@ Add three measured checks, because "it looked fine in the plan" is not evidence:
   shorten travel or use a fade when the available area is narrow.
 - **Measure contrast in the output**: diff each element region against the same region of the untouched source, then compare the ink luminance with the local background. Aim for ≥ 4.5:1 on body text and ≥ 3:1 on large display text; on a coloured source background the brand palette can behave very differently from the design reference.
 - **Measure glyph height in rendered pixels** (row extents of the ink), and compare it with any burned-in captions in the same frame — graphics that render smaller than the subtitles read as a mistake. Do not report the authored font size as the result.
+- **Measure text-to-line clearance in every diagram and title**, including animated entrance and exit frames. A line, underline, arrow or frame must not run through a word or touch its outline. Keep at least 8 px of clear space in the rendered 1280×720 frame (scale with resolution); inspect the SVG text and path masks before rendering and verify the final pixels afterward.
 
 Fix and re-render if anything is off. If you could not look at frames, say that only technical checks were done.
 
@@ -314,7 +317,9 @@ the animation is lively: inspect the number, variety and timing of actual entran
 - [ ] Rendered with `scripts/render.py` (no substitute pipeline) — or, if and only if the author asked
       for the air-reel layout (§0.1), with the job-local `build.py` from `references/examples/air-reel-720/`
 - [ ] Output keeps speaker, subtitles, size, duration and audio; low-value screen panel is limited to its measured region
-- [ ] No new subtitles and no full-frame background replacement
+- [ ] No unsolicited subtitles; when explicitly requested, the separate subtitle step covers the spoken recording and the yellow text with black outline is checked against plaques and screencast
+- [ ] Requested subtitles use official Latin spelling for English terms; the current spoken word alone turns purple at its aligned time
+- [ ] No line, arrow, underline or frame touches text in diagrams or title transitions
 - [ ] Rendered frames inspected after render, including inside each transition
 - [ ] Contrast and glyph height measured on rendered pixels, not taken from the plan
 - [ ] Only the selected final video remains among deliverable versions; no separate report file created
