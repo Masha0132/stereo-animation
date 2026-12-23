@@ -193,6 +193,12 @@ Element kinds: `template` (exact fields from its `template.json`, optional `plac
 - Animations implemented: the chalk default set `fade-in`, `slide-up`, `scale-in`, `draw-on` (left-to-right reveal), `stagger` (delays between separate elements), `fade-out`, plus the accents `slide-left`, `slide-right`, `drop-in`, `zoom-in`, `pop-in`, `wipe-up`, `wipe-down`, `wipe-center` and the exits `slide-out-down`, `slide-out-up`, `slide-out-left`, `zoom-out`, `wipe-out-left`. Nothing else exists — no blur-in, no rotation, no per-word/per-line motion inside one element, no path-by-path stroke tracing. Do not promise anything outside this list.
 - Pick the movement per element from what the element does and keep neighbouring elements from repeating the same entrance, unless the repetition itself is the point (`visual-style.md` §7). `pop-in` and `wipe-*` are accents, not the default: the scene must still read as calm chalk. `draw-on` and `wipe-*` run per-pixel `geq` and are the slowest presets.
 - For lists and chains, make each item a separate element and use `stagger` so items appear one by one in time with the speech.
+- When the author asks for more animation, add distinct, speech-timed entrances
+  within long scenes: reveal a new step, label, arrow, comparison or conclusion
+  as that idea is spoken. Count these events in the plan and inspect the longest
+  static stretches. A held title and one diagram for an entire topic do not
+  satisfy a request for denser animation; keep each new element readable and
+  clear of the screencast, speaker and other graphics.
 - Do not let a complex diagram look broken during its entrance. For several
   disconnected paths, use separate timed elements or a gentle `fade-in`/`scale-in`
   instead of wiping half of the drawing into view. Keep every element's final
