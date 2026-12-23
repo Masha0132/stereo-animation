@@ -129,6 +129,15 @@ keep commands, results, labels and relevant UI visible. Do not stretch text or
 cut away evidence merely to fill the box. Compare representative frames before
 and after the crop. Recheck when the shared application changes.
 
+**Preserve the complete horizontal span of every useful application window.**
+Do not pan through a narrow crop that cuts off another visible program, side panel,
+tab or control needed to understand the demonstration. Measure all application
+windows at the opening and after every switch. When the empty bands are above and
+below the share, crop those bands while retaining the full screen width. If the
+speaker occupies a separate tile, move that tile farther right within the safe
+frame area to give the complete screencast room, then check that the speaker is
+never clipped.
+
 When a screen has no explanatory value, cover its measured region with graphite
 and place the current chalk scene there until the useful screen appears. Recheck
 later returns to nested conference windows or idle interfaces; do not make a
@@ -200,6 +209,13 @@ plaque where the spoken idea is related, leave enough time to read, and keep it
 clear of the speaker and other text. Other service plaques follow
 `references/approved-video-references.md` and their approved colours.
 
+Place every selected plaque wholly inside the interval from **20 seconds after
+the start** to **40 seconds before the end**. The entrance must not start before
+20 s, and the final exit must finish by `duration - 40 s`. Check the entire
+frame sequence, including extra hops, against that window. If the recording is
+too short or the requested plaque cannot fit at a meaningful time, ask the author
+for an exception instead of silently violating the interval.
+
 If the renderer cannot express an approved plaque's frame-by-frame motion,
 generate its frames in the job folder and composite them after the chalk render
 with FFmpeg and `-c:a copy`. Record the copy, timing and build command in a
@@ -241,6 +257,10 @@ Add three measured checks, because "it looked fine in the plan" is not evidence:
   the title, diagram and CTA pixel bounds with their planned anchors; catch
   temporary shifts, clipping and collisions, not only final positions. Correct
   unstable entrances and re-render before delivery.
+- Check position through the full movement, including any bounce or scale
+  overshoot. A graphic that lands in place but drifts outside its assigned area
+  during entry or exit fails review. Keep a fixed anchor and adequate margin;
+  shorten travel or use a fade when the available area is narrow.
 - **Measure contrast in the output**: diff each element region against the same region of the untouched source, then compare the ink luminance with the local background. Aim for ≥ 4.5:1 on body text and ≥ 3:1 on large display text; on a coloured source background the brand palette can behave very differently from the design reference.
 - **Measure glyph height in rendered pixels** (row extents of the ink), and compare it with any burned-in captions in the same frame — graphics that render smaller than the subtitles read as a mistake. Do not report the authored font size as the result.
 
@@ -273,8 +293,10 @@ the animation is lively: inspect the number, variety and timing of actual entran
 - [ ] Contact sheet of the source viewed, speaker/subtitle zones identified
 - [ ] Screencast value checked against speech; low-value screen covered with graphite and reclaimed for graphics, valuable screen kept readable
 - [ ] Opening and every screen-share return checked; empty margins cropped around valuable content, with no aspect distortion or loss of relevant UI
+- [ ] Full horizontal span of every useful application retained; speaker moved right when needed and remains wholly in frame
 - [ ] Only StereoSam's camera tile remains visible in a conference recording; other participant tiles are covered
 - [ ] Plaques requested for this new video (or previously specified), placed by its speech and checked in the final MP4
+- [ ] Every plaque starts at or after 20 s and finishes at or before duration minus 40 s, including hops and exit
 - [ ] Plan uses real video metadata, passes `--dry-run` (exit code checked)
 - [ ] Subtitle/speaker zones measured on this file, not assumed
 - [ ] Graphic-led sections: coverage ≥ 90% and every gap ≤ 0.4 s; screencast gaps reviewed; every text element dwells ≥ 0.5 s at full opacity
