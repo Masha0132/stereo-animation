@@ -21,6 +21,8 @@ description: Adds a branded chalkboard-style infographic layer (animated titles,
 
 When the author explicitly requests new subtitles, make them in a separate step from the existing full-recording transcript. Cover the entire spoken portion, including the final line; leave genuine pauses uncaptioned. The approved subtitle style for a 1280×720 horizontal video is **Manrope SemiBold 34 px, yellow `#FFFF00` letters with a 4 px black `#000000` outline** (the earlier 28 px size increased by 20% and rounded to whole pixels). Scale these dimensions with the video size. Keep captions in one readable line where the lower frame also contains a CTA plaque, and measure the final rendered bounds so the subtitle, plaque and useful screencast do not overlap. Write product and model names in their official Latin spelling, including Claude, ChatGPT/GPT, Qwen, Kimi, Git and GitHub; audit the whole subtitle file for phonetic Cyrillic spellings. Use word times aligned to the original audio: **only the word being spoken is purple `#BE96FF`**, while all other visible words remain yellow; no word stays purple through a pause. Check the highlight on several phrases in the final MP4. This applies only when new subtitles are requested; existing burned-in subtitles remain untouched unless the author asks to change them.
 
+For future subtitle tracks, center the visible letter ink vertically in the measured empty lower band, below both the useful screencast and the lowest CTA position. Check short and long captions on rendered frames; ASS margins alone do not prove centering. In the 1280×720 Hermes/Orca layout the CTA ends near y=653 and the lower band ends at y=720, so aim for an ink center near y=686, with clear space above and below. The selected v8 captions sit slightly lower; use this corrected position on the next video.
+
 If any hard rule conflicts with a user request, say so and ask.
 
 ### 0.1 The approved full-frame exception: the air-reel frame rebuild
@@ -40,6 +42,16 @@ smaller than the 34 px chalk-text threshold in rule 10. This is a scoped, visual
 reviewed exception for those two CTA plaques; preserve their measured 50 px plate
 height, 926/914 px widths, full wording and long reading hold. New chalk text still
 must meet rule 10, and a different small-text plaque needs its own readability check.
+
+### 0.2 Author corrections retained for future videos
+
+The current selected Hermes/Orca reference is /workspace/stereo-animation-jobs/germes-i-orka/stereo-animation-layout-v8.mp4. It is the chosen result for now. Its 67 planned graphic elements over 259.58 seconds, current subtitle height and layout are a reference for what to improve next, not a target to copy without review.
+
+- In comparable horizontal conference recordings, start with the useful screencast at about 75% of frame width. Retain the complete application width and aspect ratio, crop unused fields, keep only StereoSam's camera tile, and close low-value nested calls at the opening and every return. Inspect representative frames: the useful screen must remain readable and no speaker, chalk graphic, CTA or subtitle may cover it. Adjust the percentage if this video's content needs a different measured size.
+- Put requested CTA plaques low in the frame, above captions and below the useful screencast where the layout allows it. Preserve the approved long reading hold and extra bounces when that treatment is requested. Measure their full entry, hold, every bounce and exit; no clipping or collision is acceptable.
+- Apply the subtitle style and lower-band centering rule above whenever new subtitles are requested. Cover the whole spoken recording, keep official English names in Latin letters, and turn only the currently spoken word purple using audio-aligned word times.
+- For the next comparable video, make the animation **at least twice as dense**, preferably three times as dense, as the selected Hermes/Orca v8. Count distinct, speech-timed semantic entrances, excluding persistent background panels, CTA holds and word-by-word subtitle color changes. V8 has about 66 such entrances in 4:19; aim for at least 132 and preferably up to about 198 at similar duration and speech pace (about 31–46 per minute). Scale the count with duration. Build this density from new steps, drawings, labels, arrows, comparisons and conclusions tied to the speech; preserve at least 0.5 seconds of full readability for each text element and never obstruct a useful screen.
+- Check all text, lines, arrows, frames and titles across both individual assets and simultaneously visible layers. Keep at least 8 rendered pixels between word ink and line ink in a 1280×720 frame, including entry, exit and bounce frames. Fix every crossing before delivery.
 
 ## 1. Required reading (before any work)
 
@@ -166,7 +178,7 @@ Look for an existing transcript for this exact cleaned video first (job folder, 
 - Use it if its wording and timestamps match the current cleaned video. If cuts were made after it was created, re-align or get a new one.
 - Generate one only if none exists. If you cannot transcribe, say so and stop; do not invent dialogue or timestamps.
 - Record in the plan: transcript path, `existing` or `generated`, timing reference `cleaned_video`.
-- The transcript is used only to time the graphics. It is never rendered as subtitles.
+- The animation renderer uses the transcript to time graphics. When the author requests subtitles, create them in the separate subtitle step described above, using this existing transcript and aligned word times.
 
 ## 6. Direct the visuals
 
@@ -308,8 +320,11 @@ the animation is lively: inspect the number, variety and timing of actual entran
 - [ ] Every plaque starts at or after 20 s and finishes at or before duration minus 40 s, including hops and exit
 - [ ] Plan uses real video metadata, passes `--dry-run` (exit code checked)
 - [ ] Subtitle/speaker zones measured on this file, not assumed
+- [ ] Requested captions visually centered in the measured lower free band, including when a CTA is present
+- [ ] In comparable screen-share layouts, a roughly 75%-width useful screen has been checked for complete UI visibility and zero overlay obstruction
 - [ ] Graphic-led sections: coverage ≥ 90% and every gap ≤ 0.4 s; screencast gaps reviewed; every text element dwells ≥ 0.5 s at full opacity
 - [ ] New graphic entrances counted and checked against the pace of speech; long static spans reviewed, opening contains a visible idea promptly
+- [ ] New comparable videos reach at least twice the v8 semantic-entrance density, preferably three times, with word-color changes and persistent panels excluded
 - [ ] Main scenes, short accents, safe areas and reviewed transitions checked using `references/quality-standard.md`; key results ready to summarize in chat
 - [ ] Every template's contain scale ≥ 0.80 (otherwise replaced by `custom_svg`)
 - [ ] Alpha bbox of every generated SVG verified inside its canvas
