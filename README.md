@@ -56,9 +56,10 @@ It includes the exact copy, timings, extra bounces, longer reading hold, build s
 verification values. The selected local result is `stereo-animation-8bit-extended.mp4`.
 
 After the author explicitly approves a final video with no further edits, write
-its description in the chat. §13 of `SKILL.md` covers horizontal videos with
-chapters and five links; §14 covers vertical reels with a short hook, a link to
-the full video, two promotional links and hashtags. No description file is created.
+its description in the chat. First ask which destinations to link for that video
+and create fresh short UTM links through the Stereo Articles generator (§12.1 of
+`SKILL.md`). §13 covers horizontal videos with chapters; §14 covers vertical reels
+with a short hook, a line for the full video and hashtags. No description file is created.
 
 ## Limitations of renderer v1
 

@@ -344,6 +344,28 @@ unsuccessful and superseded video variants (MP4, MOV and similar) from **that vi
 approved MP4, original inputs and any base video needed for reproducibility, plus
 the plan, transcript and generated assets. Do not delete versions of other projects.
 
+## 12.1 Links for video descriptions
+
+Before writing a description for any approved horizontal video or vertical reel,
+ask the author **which destinations to link in this particular description**.
+Ask even when previous descriptions or the examples below contain links; do not
+assume the same set of destinations for a new video. The author may choose fewer
+links, different destinations, or no promotional links. If the author has already
+specified the destinations for this video, use that answer without asking again.
+Wait for the answer before creating links or sending the final description.
+
+For each requested destination, create a fresh short UTM link for this video via
+the existing Stereo Articles web generator. Follow
+`/workspace/.agents/skills/stereo-articles/references/utm-generator.md` and use
+its `scripts/utm_link.py` client. Determine the platform, destination and campaign
+from the approved video and the author's answer; clarify any value that remains
+ambiguous. Choose a unique, meaningful slug of at most five characters for each
+link. Use only the short URL returned by the generator, then check that it opens
+and leads to the intended destination before including it in the description.
+Never construct a short URL or UTM parameters by hand, reuse a previous video's
+short link, or expose the generator's secret URL or token. If the generator cannot
+be used safely, explain the limitation and do not invent a replacement link.
+
 ## 13. Description for horizontal videos after final approval
 
 This section applies **only to horizontal videos** (width greater than height).
@@ -366,19 +388,21 @@ sentences explaining its useful takeaway. The approved models video's hook about
 Claude and universal agent instructions is an example, not text to repeat for other
 topics. Avoid claiming that instructions guarantee equal model performance.
 
-Follow this order, matching the format the author approved:
+After completing §12.1, follow this order, matching the format the author approved:
 
 1. Short hook and explanation (about 2–3 sentences).
-2. The three fixed links below, with their labels.
+2. The selected opening links, with clear labels.
 3. `В видео:` and 3–5 concise bullets covering the main points.
 4. `⏱️ ТАЙМКОДЫ` and a short list of major chapters, usually 4–7. Use real starts
    from the approved cut, `M:SS`, chronological order. Group nearby subtopics;
    do not fill the list with every minor beat. Phrase each chapter as a useful
    topic, not «результаты теста» when the takeaway is more specific.
-5. The two fixed links below, with their labels.
+5. Any selected closing links, with clear labels.
 6. A short line of relevant hashtags.
 
-Fixed links to preserve **all five** unless the author supplies replacements:
+The labels below show the previously approved link layout. Include only the
+destinations the author chose for this video and insert the new short URLs returned
+by the generator. Do not copy these example URLs into a new description:
 
 ```text
 📣 Канал в Telegram «Про STEREO AI»: https://stereosam.ru/yt/iidk-c4
@@ -412,13 +436,13 @@ Follow this compact format, without a `В видео` list or timecodes:
    with a lightly conversational tone like the example. Do not overclaim.
 2. A separate line `▶️ Полное видео:` with nothing after the colon. The author
    will insert the URL herself. Do not ask for it or add a placeholder.
-3. The two link lines below, with the same labels and URLs unless the author
-   supplies replacements. Keep a blank line between the opening, full-video line,
-   link block and hashtags, as in the example.
+3. The links chosen by the author under §12.1, with clear labels and newly
+   generated short URLs. Keep a blank line between the opening, full-video line,
+   link block and hashtags, as in the example. Omit the link block if none were chosen.
 4. One short line of relevant hashtags. Use the example's tags only when they fit
    the current video.
 
-Approved example and fixed promotional links:
+Approved format example (its promotional URLs are examples only; do not reuse them):
 
 ```text
 ChatGPT уже умеет создавать Excel-таблицы и даже открывать их в собственном интерфейсе. Кажется, Microsoft Office придётся немного понервничать.
