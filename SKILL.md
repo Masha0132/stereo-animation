@@ -419,6 +419,12 @@ Never construct a short URL or UTM parameters by hand, reuse a previous video's
 short link, or expose the generator's secret URL or token. If the generator cannot
 be used safely, explain the limitation and do not invent a replacement link.
 
+After **every** requested description edit, make the change yourself and send the
+entire updated, ready-to-paste description in the chat. Include its opening, all
+links, bullets, chapters when applicable, and hashtags. Never send only a replacement
+line, diff or instructions for the author to splice into an earlier description.
+Do not create a description file.
+
 ## 13. Description for horizontal videos after final approval
 
 This section applies **only to horizontal videos** (width greater than height).

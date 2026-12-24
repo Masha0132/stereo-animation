@@ -67,7 +67,8 @@ videos with chapters; §14 covers vertical reels with a short hook, a line for t
 full video and hashtags. Put Telegram with the opening links and an approved
 main-site training link before VC, VK and Dzen in the closing block. No description
 file is created. The AI-files link targets the `#library` section on the main site;
-§12.1 explains how to preserve that anchor with the UTM short link.
+§12.1 explains how to preserve that anchor with the UTM short link. After any
+description edit, send the complete updated text again so it is ready to paste.
 
 ## Limitations of renderer v1
 
