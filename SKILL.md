@@ -372,6 +372,15 @@ do not retry them through the generator or silently substitute another domain.
 When the author selects an "Обучение вайбкодингу" link, its destination is the
 main site `https://stereosam.ru/`, not a separate training page. Generate this
 video's UTM short link to that main page.
+When the author selects the AI files, send viewers to the library section at
+`https://stereosam.ru/#library`, not to the old bot link. The UTM generator places
+parameters after a destination fragment, which breaks that anchor. For this one
+destination, generate the video's short link to `https://stereosam.ru/` and append
+`#library` to the returned short URL. Check that the short link redirects to the
+main page with UTM parameters and no fragment, and that the page contains an
+element with `id="library"`; browsers then carry the short URL's fragment through
+the redirect to the correct section. Do not use a generated link whose redirect
+contains a broken fragment.
 
 Check these destinations when possible. If a platform blocks automated checks,
 use the address confirmed directly by the author without claiming an independent
@@ -393,14 +402,17 @@ link. Plan the whole video's links as one series: choose a short mnemonic prefix
 for this video and number its links consecutively, for example `cl-1`, `cl-2`,
 `cl-3`. Every generated link in that video's description, including Telegram and
 Dzen, uses the same prefix and its own number; never repeat a slug within the group.
+When revising a description, keep its existing working links and give a replacement
+the next unused number in the same series. Do not reuse or retarget a previous
+slug; an unused earlier link does not need to appear in the final description.
 Use one campaign for the whole group, and choose a new prefix and campaign for each
 new video so its links are distinct from those of every earlier video, even when
 they lead to the same destinations. Keep
 each complete slug within five characters; reserve enough room for two-digit
 numbers when the group has ten or more links. If a proposed slug already exists,
 select a different prefix and create a complete series under it; do not publish a
-mixed group. Use only
-the short URL returned by the generator, then check that it opens
+mixed group. Use only the short URL returned by the generator, with the scoped
+`#library` suffix above when needed, then check that it opens
 and leads to the intended destination when the destination permits automated
 checks. A blocked check is not proof that an author-confirmed destination is wrong.
 Never construct a short URL or UTM parameters by hand, reuse a previous video's
