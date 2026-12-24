@@ -60,7 +60,8 @@ its description in the chat. First suggest products or AI files that fit the vid
 based on the catalog at `https://stereosam.ru/`, confirm the choices with the author,
 and include Telegram, VC, VK and Dzen in every description. Create fresh short UTM
 links through the Stereo Articles generator, using one mnemonic slug series per
-video (`cl-1`, `cl-2`, `cl-3`, and so on; §12.1 of `SKILL.md`); request any
+video (`cl-1`, `cl-2`, `cl-3`, and so on; §12.1 of `SKILL.md`). VC and VK use the
+author-confirmed direct URLs without UTM tags; request any
 missing official social-channel addresses from the author. §13 covers horizontal
 videos with chapters; §14 covers vertical reels with a short hook, a line for the
 full video and hashtags. No description file is created.

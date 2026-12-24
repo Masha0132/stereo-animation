@@ -365,6 +365,11 @@ The author-confirmed destinations are:
 - VK: `https://vk.ru/club244258930`
 - Дзен: `https://dzen.ru/stereosam`
 
+The author explicitly requires the VC and VK links to appear as the direct URLs
+above, without UTM parameters or a short-link wrapper. The generator does not
+accept these destinations. Apply this exception to every video description;
+do not retry them through the generator or silently substitute another domain.
+
 Check these destinations when possible. If a platform blocks automated checks,
 use the address confirmed directly by the author without claiming an independent
 check. If there is evidence that an address has changed, ask the author for its
@@ -373,17 +378,16 @@ claiming to contain all four while one of their destinations is unknown. Keep th
 four channels together as a clearly labelled block in both horizontal and vertical
 descriptions.
 
-For each approved product destination and each of the four social channels, create
-a fresh short UTM link for this video via the existing Stereo Articles web
-generator. Follow
+For each approved product destination, Telegram and Dzen, create a fresh short
+UTM link for this video via the existing Stereo Articles web generator. Follow
 `/workspace/.agents/skills/stereo-articles/references/utm-generator.md` and use
 its `scripts/utm_link.py` client. Determine the platform, destination and campaign
 from the approved video and the author's answer; clarify any value that remains
 ambiguous. Choose a unique, meaningful slug of at most five characters for each
 link. Plan the whole video's links as one series: choose a short mnemonic prefix
 for this video and number its links consecutively, for example `cl-1`, `cl-2`,
-`cl-3`. Every link in that video's description, including all four social links,
-uses the same prefix and its own number; never repeat a slug within the group.
+`cl-3`. Every generated link in that video's description, including Telegram and
+Dzen, uses the same prefix and its own number; never repeat a slug within the group.
 Use one campaign for the whole group, and choose a new prefix and campaign for each
 new video so its links are distinct from those of every earlier video, even when
 they lead to the same destinations. Keep
