@@ -346,16 +346,29 @@ the plan, transcript and generated assets. Do not delete versions of other proje
 
 ## 12.1 Links for video descriptions
 
-Before writing a description for any approved horizontal video or vertical reel,
-ask the author **which destinations to link in this particular description**.
-Ask even when previous descriptions or the examples below contain links; do not
-assume the same set of destinations for a new video. The author may choose fewer
-links, different destinations, or no promotional links. If the author has already
-specified the destinations for this video, use that answer without asking again.
-Wait for the answer before creating links or sending the final description.
+Before writing a description for an approved horizontal video or vertical reel,
+read its transcript and check the current product catalog at `https://stereosam.ru/`.
+Propose the specific products, services or downloadable AI files that genuinely
+fit this video's subject, with a brief reason for each recommendation. Give the
+author a concrete proposed link list and ask which of those destinations to include
+and whether to add or replace any. Do this even when an older description or the
+examples below contain links; do not carry over irrelevant promotions. If the
+author has already approved destinations for this video, use them without asking
+again. Wait for the answer before creating links or sending the final description.
 
-For each requested destination, create a fresh short UTM link for this video via
-the existing Stereo Articles web generator. Follow
+Every description must also link **all four** STEREO AI social channels: Telegram,
+VC, VK and Dzen. These are a standing requirement, not optional product suggestions.
+The official Telegram channel is `https://t.me/pro_stereo_ai`, linked from the
+team page at `https://stereosam.ru/team`. Look for the official VC, VK and Dzen
+pages on the STEREO AI site and in confirmed project materials. If any official
+address cannot be verified, ask the author for that address; never guess an account
+from a similar name. Do not send a description claiming to contain all four while
+one of their destinations is unknown. Keep the four channels together as a clearly
+labelled block in both horizontal and vertical descriptions.
+
+For each approved product destination and each of the four social channels, create
+a fresh short UTM link for this video via the existing Stereo Articles web
+generator. Follow
 `/workspace/.agents/skills/stereo-articles/references/utm-generator.md` and use
 its `scripts/utm_link.py` client. Determine the platform, destination and campaign
 from the approved video and the author's answer; clarify any value that remains
@@ -391,32 +404,22 @@ topics. Avoid claiming that instructions guarantee equal model performance.
 After completing §12.1, follow this order, matching the format the author approved:
 
 1. Short hook and explanation (about 2–3 sentences).
-2. The selected opening links, with clear labels.
+2. The approved product, service or AI-file links, with clear labels.
 3. `В видео:` and 3–5 concise bullets covering the main points.
 4. `⏱️ ТАЙМКОДЫ` and a short list of major chapters, usually 4–7. Use real starts
    from the approved cut, `M:SS`, chronological order. Group nearby subtopics;
    do not fill the list with every minor beat. Phrase each chapter as a useful
    topic, not «результаты теста» when the takeaway is more specific.
-5. Any selected closing links, with clear labels.
+5. The four social channels from §12.1, grouped together.
 6. A short line of relevant hashtags.
 
-The labels below show the previously approved link layout. Include only the
-destinations the author chose for this video and insert the new short URLs returned
-by the generator. Do not copy these example URLs into a new description:
+Previously approved product labels may help with wording when those products fit
+the video: Нейрозор; STEREO WordStat; Стартовый пакет вайбкодера StereoVibe;
+Обучение вайбкодингу и ИИ-проекты. Check the current site and the author's answer
+before using any of them. Use only newly generated short URLs in the description.
 
-```text
-📣 Канал в Telegram «Про STEREO AI»: https://stereosam.ru/yt/iidk-c4
-
-📊 Нейрозор | Показывает видимость ИИ: https://stereosam.ru/yt/iidlk-cc4
-
-🔑 STEREO Keywords — сервис для подбора и анализа ключевых слов: https://stereosam.ru/yt/iidlkm-c4
-
-🧰 Стартовый пакет вайбкодера StereoVibe — через бота:
-https://stereosam.ru/yt/iidk-cc4
-
-🧠 Обучение вайбкодингу и мои ИИ-проекты:
-https://stereosam.ru/yt/iidlk-c4
-```
+Social labels: Telegram «Про STEREO AI»; VC; VK; Дзен. Supply a separate
+generated UTM link for each one.
 
 Copy the final description directly into the chat so the author can paste it.
 The video file still follows the delivery rules in §11.
@@ -436,24 +439,20 @@ Follow this compact format, without a `В видео` list or timecodes:
    with a lightly conversational tone like the example. Do not overclaim.
 2. A separate line `▶️ Полное видео:` with nothing after the colon. The author
    will insert the URL herself. Do not ask for it or add a placeholder.
-3. The links chosen by the author under §12.1, with clear labels and newly
-   generated short URLs. Keep a blank line between the opening, full-video line,
-   link block and hashtags, as in the example. Omit the link block if none were chosen.
+3. Any product links approved under §12.1, with clear labels and newly generated
+   short URLs, followed by all four social-channel links as a separate block. Keep
+   a blank line between the opening, full-video line, link blocks and hashtags.
 4. One short line of relevant hashtags. Use the example's tags only when they fit
    the current video.
 
-Approved format example (its promotional URLs are examples only; do not reuse them):
+Approved opening and full-video-line example; add the approved product links and
+all four social links after it, using new URLs from the generator:
 
 ```text
 ChatGPT уже умеет создавать Excel-таблицы и даже открывать их в собственном интерфейсе. Кажется, Microsoft Office придётся немного понервничать.
 
 ▶️ Полное видео:
-
-🧰 Стартовый пакет вайбкодера StereoVibe (Windows и Mac): https://stereosam.ru/yt/exl-sh3
-🧠 Обучение вайбкодингу и наши ИИ-проекты: https://stereosam.ru/yt/exl-s3
-
-#ChatGPT #Excel #нейросети #ИИ #MicrosoftOffice #вайбкодинг
 ```
 
-Replace the example opening and hashtags with content for the approved reel.
+Write an opening and hashtags for the approved reel.
 Keep the full-video line empty after the colon. Copy the final description into chat.

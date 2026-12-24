@@ -56,10 +56,13 @@ It includes the exact copy, timings, extra bounces, longer reading hold, build s
 verification values. The selected local result is `stereo-animation-8bit-extended.mp4`.
 
 After the author explicitly approves a final video with no further edits, write
-its description in the chat. First ask which destinations to link for that video
-and create fresh short UTM links through the Stereo Articles generator (§12.1 of
-`SKILL.md`). §13 covers horizontal videos with chapters; §14 covers vertical reels
-with a short hook, a line for the full video and hashtags. No description file is created.
+its description in the chat. First suggest products or AI files that fit the video
+based on the catalog at `https://stereosam.ru/`, confirm the choices with the author,
+and include Telegram, VC, VK and Dzen in every description. Create fresh short UTM
+links through the Stereo Articles generator (§12.1 of `SKILL.md`); request any
+missing official social-channel addresses from the author. §13 covers horizontal
+videos with chapters; §14 covers vertical reels with a short hook, a line for the
+full video and hashtags. No description file is created.
 
 ## Limitations of renderer v1
 
