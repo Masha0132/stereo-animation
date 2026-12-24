@@ -119,3 +119,17 @@ Template elements are designed on the full-frame canvas. They may optionally use
 ## Important audio note
 
 The audio stream is mapped from the source and copied with `-c:a copy`; it is not processed or re-encoded. If the source audio codec cannot be muxed into MP4, FFmpeg will report an error rather than silently re-encode the audio.
+
+## Approved horizontal end-screen
+
+After the animation and subtitle steps, append the approved social background:
+
+```bash
+python3 scripts/append_end_screen.py job/animated.mp4 job/with-end-screen.mp4
+```
+
+This separate FFmpeg pass preserves the original frames through their last
+frame, crossfades from a 0.5-second hold of that frame, then shows
+`assets/end-screen/horizontal-social.png` fully for 7 seconds. It copies the
+source audio stream without adding audio. The output is 7.5 seconds longer.
+The script accepts horizontal video only and refuses to overwrite files.

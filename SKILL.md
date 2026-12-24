@@ -7,11 +7,11 @@ description: Adds a branded chalkboard-style infographic layer (animated titles,
 
 ## 0. HARD RULES (read first, obey always)
 
-1. **The input is a finished video file. The output keeps its timing, dimensions, frame rate, audio, cuts, speaker and subtitles.** Add graphics over that footage. A screencast judged to have no explanatory value may be covered as described in §4.1; unused margins around a valuable screen may be cropped under §4.2.
+1. **The input is a finished video file. The animated portion keeps its timing, dimensions, frame rate, audio, cuts, speaker and subtitles.** Add graphics over that footage. A screencast judged to have no explanatory value may be covered as described in §4.1; unused margins around a valuable screen may be cropped under §4.2. The approved horizontal end-screen in §0.3 is appended afterward.
 2. **Never replace the whole video with a new canvas or a "subtitles only" video.** A dark graphite panel may cover only a low-value screencast region under §4.1; keep the speaker and subtitles visible.
 3. **Never generate subtitles as part of this animation workflow.** If the source has burned-in captions, do not duplicate, restyle or move them; keep graphics out of their zone. If it has none, leave it without new captions unless the author explicitly requests a separate subtitle step.
 4. **Never change the aspect ratio or size.** Use the real width/height from FFprobe. Do not make a vertical (9:16) version of a horizontal video or the reverse.
-5. **Use the renderer `scripts/render.py` and the plan format for the chalk graphic layer.** A deterministic FFmpeg base-preparation step for a measured screencast crop under §4.2 is allowed before the renderer. An approved frame-sequence CTA plaque may be composited in a documented job-local FFmpeg pass after it. Do not substitute MoviePy/OpenCV/other graphic pipelines.
+5. **Use the renderer `scripts/render.py` and the plan format for the chalk graphic layer.** A deterministic FFmpeg base-preparation step for a measured screencast crop under §4.2 is allowed before the renderer. An approved frame-sequence CTA plaque may be composited in a documented job-local FFmpeg pass after it. Append the approved horizontal end-screen with `scripts/append_end_screen.py` (§0.3). Do not substitute MoviePy/OpenCV/other graphic pipelines.
 6. **If the environment cannot run the renderer (no Python, FFmpeg, CairoSVG, or the input video is missing) — STOP.** Tell the user exactly what is missing and how to install it. Do not produce a "similar" result by another method and do not claim success.
 7. **Never invent content**: no fake screenshots, UI, logos, quotes, numbers or timestamps.
 8. **The look is defined by `references/visual-style.md` (chalkboard hand-drawn infographic). Do not pick your own palette, fonts or layout.** No blue backgrounds, no purple cards unless a template says so.
@@ -52,6 +52,32 @@ The current selected Hermes/Orca reference is /workspace/stereo-animation-jobs/g
 - Apply the subtitle style and lower-band centering rule above whenever new subtitles are requested. Cover the whole spoken recording, keep official English names in Latin letters, and turn only the currently spoken word purple using audio-aligned word times.
 - For the next comparable video, make the animation **at least twice as dense**, preferably three times as dense, as the selected Hermes/Orca v8. Count distinct, speech-timed semantic entrances, excluding persistent background panels, CTA holds and word-by-word subtitle color changes. V8 has about 66 such entrances in 4:19; aim for at least 132 and preferably up to about 198 at similar duration and speech pace (about 31–46 per minute). Scale the count with duration. Build this density from new steps, drawings, labels, arrows, comparisons and conclusions tied to the speech; preserve at least 0.5 seconds of full readability for each text element and never obstruct a useful screen.
 - Check all text, lines, arrows, frames and titles across both individual assets and simultaneously visible layers. Keep at least 8 rendered pixels between word ink and line ink in a 1280×720 frame, including entry, exit and bounce frames. Fix every crossing before delivery.
+
+### 0.3 Approved end-screen for every horizontal video
+
+After finishing the animation and any requested subtitles, append the approved
+end-screen to **every horizontal video** before presenting it for final review.
+Use `assets/end-screen/horizontal-social.png` unchanged as the background for
+YouTube's recommended-video elements. This image is an approved fixed asset;
+keep its social names and URLs legible and preserve the empty upper center for
+the recommendation overlays that will be placed in YouTube Studio at upload.
+
+Run `python3 scripts/append_end_screen.py INPUT.mp4 OUTPUT.mp4`. The script holds
+the last source frame during a 0.5-second crossfade into the background, then
+shows the complete background for 7 seconds. The resulting video gains 7.5
+seconds. Keep the source audio stream byte-identical; the end-screen has no
+added music, speech or sound. Preserve the input's dimensions and frame rate,
+scale/crop the background without stretching it, and verify the transition,
+first full background frame and final frame. Check that the output duration is
+the source duration plus 7.5 seconds (within one frame) and that the seven
+seconds after the transition contain the complete static background.
+
+The approved worked result is
+`/workspace/stereo-animation-jobs/germes-i-orka/stereo-animation-with-end-screen.mp4`
+(1280×720, 30 fps, 0.5-second crossfade, 7-second full hold). Preserve the
+animation source video and the end-screen image for reproducibility. Add the
+actual recommended-video elements in YouTube Studio when publishing; the MP4
+contains only their background.
 
 ## 1. Required reading (before any work)
 
@@ -268,7 +294,8 @@ Command success is not enough. Extract frames from the **rendered** video at the
 - fonts are the ones from `visual-style.md` and Russian text renders correctly;
 - graphics match what is being said at that moment;
 - no two graphics fight for attention;
-- duration, resolution, FPS and audio stream equal the source.
+- the animated portion keeps the source duration, resolution, FPS and audio stream;
+  the horizontal end-screen adds 7.5 seconds under §0.3.
 
 Add three measured checks, because "it looked fine in the plan" is not evidence:
 
@@ -331,7 +358,8 @@ the animation is lively: inspect the number, variety and timing of actual entran
 - [ ] Previous output deleted before re-rendering; output newer than plan and assets
 - [ ] Rendered with `scripts/render.py` (no substitute pipeline) — or, if and only if the author asked
       for the air-reel layout (§0.1), with the job-local `build.py` from `references/examples/air-reel-720/`
-- [ ] Output keeps speaker, subtitles, size, duration and audio; low-value screen panel is limited to its measured region
+- [ ] Animated portion keeps speaker, subtitles, size, timing and audio; low-value screen panel is limited to its measured region
+- [ ] Horizontal output has the approved 0.5 s end-screen transition and 7 s full background hold; its dimensions/FPS match the source and its audio stream is unchanged
 - [ ] No unsolicited subtitles; when explicitly requested, the separate subtitle step covers the spoken recording and the yellow text with black outline is checked against plaques and screencast
 - [ ] Requested subtitles use official Latin spelling for English terms; the current spoken word alone turns purple at its aligned time
 - [ ] No line, arrow, underline or frame touches text in diagrams or title transitions
@@ -507,3 +535,33 @@ ChatGPT уже умеет создавать Excel-таблицы и даже о
 
 Write an opening and hashtags for the approved reel.
 Keep the full-video line empty after the colon. Copy the final description into chat.
+
+## 15. Thumbnail and publication after the description
+
+After delivering the approved video's description under §13 or §14, prepare its
+thumbnail with the author, then proceed to publication after the author approves
+the thumbnail and explicitly authorizes publishing. Do not upload a draft thumbnail
+or publish a video while its title, description, thumbnail or visibility is still
+being reviewed.
+
+Before image generation, inspect recent thumbnails on the same channel and the
+approved video's actual content. Decide the headline, one concrete visual idea,
+layout, palette and exact text first; make one well-specified generation rather
+than exploratory variants. Keep the channel's **minimalist realism** and visually
+match its headline type. Alternate left/right headline placement across adjacent
+videos. Choose the accent color with the neighboring covers in mind; avoid
+repeating the immediately previous accent by habit. Technology belongs in the
+frame only when it explains this video's subject. A quiet but meaningful visual
+is better than a generic empty desk or unrelated decoration.
+
+Spell products, models and tools in their official Latin form wherever that is
+their original name (for example Hermes, Orca, Claude, Git). Every visible word,
+including background screen text, must be real, correctly spelled and legible.
+Do not use blurred, invented or pseudo-text. If genuine screen text cannot be
+preserved, use a clean text-free visual explanation instead. Review the generated
+image at full size and thumbnail size for spelling, subject relevance, font
+similarity, safe margins and readability. If the exact font cannot be verified
+from source artwork, say so rather than claiming an exact match.
+After the author explicitly approves the final thumbnail, delete rejected
+thumbnail drafts from the job folder. Keep the approved image and any source
+materials needed to recreate it. Do not infer approval from silence.
