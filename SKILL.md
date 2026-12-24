@@ -565,3 +565,42 @@ from source artwork, say so rather than claiming an exact match.
 After the author explicitly approves the final thumbnail, delete rejected
 thumbnail drafts from the job folder. Keep the approved image and any source
 materials needed to recreate it. Do not infer approval from silence.
+
+## 16. YouTube publication workflow
+
+For each approved video, propose several catchy, truthful YouTube title options
+grounded in its actual content. Ask the author to choose one. Use the approved
+description and thumbnail, and choose tags that fit this particular video.
+Keep names originally written in Latin letters in Latin letters, including
+Hermes, Orca and Git.
+
+The routine video-specific fields are the video file, thumbnail, title,
+description and tags. Change other upload settings only when the author asks
+for that video. Ask for any missing choices needed to publish; retain the
+author's choices already given in the conversation. For the initial publishing
+workflow, prepare a draft for review. Once the author has approved the result
+and explicitly authorizes open publication, publish it for everyone. On later
+videos, publish directly only if the author has authorized that workflow.
+
+For every horizontal upload, copy the end-screen elements from the latest
+published horizontal video on this channel. Place them across the final seven
+seconds of the appended background from §0.3. Check the timing in YouTube
+Studio and visually verify that the subscribe circle and recommended-video
+boxes do not obscure the social names and links along the bottom.
+
+Add video cards for each upload. Before choosing their targets, ask the author
+which on-channel videos to recommend and offer relevant candidates based on
+this video's subject. Recommend only videos on the same channel; a recent
+Short is suitable when its topic fits and Studio allows it. Space the cards
+through the video, with one near an early relevant section and another near a
+late relevant section, rather than clustering them. Verify both targets and
+timestamps in Studio before saving. For the Hermes/Orca video, the approved
+pair was the memory-related Short at 0:47 and the latest horizontal video
+about instruction files at 3:20.
+
+Before publishing, check the selected video, title, full description,
+thumbnail, tags, audience and any other settings the author explicitly chose,
+card targets and times, end-screen placement, copyright-check result and
+visibility. If an upload attempt creates a duplicate draft, verify its ID,
+filename and duration, then remove only the unused duplicate. After publishing,
+confirm that Studio shows `Для всех` and record the public video URL.
