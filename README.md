@@ -64,7 +64,9 @@ video (`cl-1`, `cl-2`, `cl-3`, and so on; §12.1 of `SKILL.md`). VC and VK use t
 author-confirmed direct URLs without UTM tags; request any
 missing official social-channel addresses from the author. §13 covers horizontal
 videos with chapters; §14 covers vertical reels with a short hook, a line for the
-full video and hashtags. No description file is created.
+full video and hashtags. Put Telegram with the opening links and an approved
+main-site training link before VC, VK and Dzen in the closing block. No description
+file is created.
 
 ## Limitations of renderer v1
 

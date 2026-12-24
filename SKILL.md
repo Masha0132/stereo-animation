@@ -369,14 +369,19 @@ The author explicitly requires the VC and VK links to appear as the direct URLs
 above, without UTM parameters or a short-link wrapper. The generator does not
 accept these destinations. Apply this exception to every video description;
 do not retry them through the generator or silently substitute another domain.
+When the author selects an "Обучение вайбкодингу" link, its destination is the
+main site `https://stereosam.ru/`, not a separate training page. Generate this
+video's UTM short link to that main page.
 
 Check these destinations when possible. If a platform blocks automated checks,
 use the address confirmed directly by the author without claiming an independent
 check. If there is evidence that an address has changed, ask the author for its
 current form; never guess an account from a similar name. Do not send a description
-claiming to contain all four while one of their destinations is unknown. Keep the
-four channels together as a clearly labelled block in both horizontal and vertical
-descriptions.
+claiming to contain all four while one of their destinations is unknown. Place
+Telegram with the opening links and VC, VK and Dzen in the closing link block in
+both horizontal and vertical descriptions. If the author also selected a link to
+the main STEREO AI site for training, place that link at the start of the closing
+block, where Telegram appeared in the earlier description layout.
 
 For each approved product destination, Telegram and Dzen, create a fresh short
 UTM link for this video via the existing Stereo Articles web generator. Follow
@@ -420,29 +425,33 @@ identify the main idea and chapter starts. Reuse a suitable transcript; do not
 transcribe a finished clip to check it. Describe what the speaker actually says,
 not what an old title, outline or rejected draft claimed. Make the opening a short,
 natural hook around the **new video's** central question, followed by one or two
-sentences explaining its useful takeaway. The approved models video's hook about
+sentences explaining its useful takeaway. Start with a concrete situation or
+problem a viewer will recognize, then say what this video helps them understand
+or do; avoid opening with abstract definitions of the tools. The approved models
+video's hook about
 Claude and universal agent instructions is an example, not text to repeat for other
 topics. Avoid claiming that instructions guarantee equal model performance.
 
 After completing §12.1, follow this order, matching the format the author approved:
 
 1. Short hook and explanation (about 2–3 sentences).
-2. The approved product, service or AI-file links, with clear labels.
+2. The approved product, service or AI-file links other than the main-site
+   training link, with clear labels, followed by the Telegram link.
 3. `В видео:` and 3–5 concise bullets covering the main points.
 4. `⏱️ ТАЙМКОДЫ` and a short list of major chapters, usually 4–7. Use real starts
    from the approved cut, `M:SS`, chronological order. Group nearby subtopics;
    do not fill the list with every minor beat. Phrase each chapter as a useful
    topic, not «результаты теста» when the takeaway is more specific.
-5. The four social channels from §12.1, grouped together.
+5. An approved main-site training link, if any, followed by VC, VK and Dzen.
 6. A short line of relevant hashtags.
 
 Previously approved product labels may help with wording when those products fit
 the video: Нейрозор; STEREO WordStat; Стартовый пакет вайбкодера StereoVibe;
 Обучение вайбкодингу и ИИ-проекты. Check the current site and the author's answer
-before using any of them. Use only newly generated short URLs in the description.
+before using any of them. Use newly generated short URLs for approved product links.
 
-Social labels: Telegram «Про STEREO AI»; VC; VK; Дзен. Supply a separate
-generated UTM link for each one.
+Social labels: Telegram «Про STEREO AI»; VC; VK; Дзен. Generate separate UTM
+links for Telegram and Dzen; use the direct VC and VK URLs from §12.1.
 
 Copy the final description directly into the chat so the author can paste it.
 The video file still follows the delivery rules in §11.
@@ -462,14 +471,15 @@ Follow this compact format, without a `В видео` list or timecodes:
    with a lightly conversational tone like the example. Do not overclaim.
 2. A separate line `▶️ Полное видео:` with nothing after the colon. The author
    will insert the URL herself. Do not ask for it or add a placeholder.
-3. Any product links approved under §12.1, with clear labels and newly generated
-   short URLs, followed by all four social-channel links as a separate block. Keep
-   a blank line between the opening, full-video line, link blocks and hashtags.
+3. Any approved product links other than the main-site training link, with clear
+   labels and newly generated short URLs, followed by Telegram. Put an approved
+   main-site training link in the closing block before VC, VK and Dzen. Keep a
+   blank line between the opening, full-video line, link blocks and hashtags.
 4. One short line of relevant hashtags. Use the example's tags only when they fit
    the current video.
 
 Approved opening and full-video-line example; add the approved product links and
-all four social links after it, using new URLs from the generator:
+social links after it, following the order and URL rules above:
 
 ```text
 ChatGPT уже умеет создавать Excel-таблицы и даже открывать их в собственном интерфейсе. Кажется, Microsoft Office придётся немного понервничать.
