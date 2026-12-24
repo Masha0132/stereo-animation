@@ -380,7 +380,18 @@ generator. Follow
 its `scripts/utm_link.py` client. Determine the platform, destination and campaign
 from the approved video and the author's answer; clarify any value that remains
 ambiguous. Choose a unique, meaningful slug of at most five characters for each
-link. Use only the short URL returned by the generator, then check that it opens
+link. Plan the whole video's links as one series: choose a short mnemonic prefix
+for this video and number its links consecutively, for example `cl-1`, `cl-2`,
+`cl-3`. Every link in that video's description, including all four social links,
+uses the same prefix and its own number; never repeat a slug within the group.
+Use one campaign for the whole group, and choose a new prefix and campaign for each
+new video so its links are distinct from those of every earlier video, even when
+they lead to the same destinations. Keep
+each complete slug within five characters; reserve enough room for two-digit
+numbers when the group has ten or more links. If a proposed slug already exists,
+select a different prefix and create a complete series under it; do not publish a
+mixed group. Use only
+the short URL returned by the generator, then check that it opens
 and leads to the intended destination when the destination permits automated
 checks. A blocked check is not proof that an author-confirmed destination is wrong.
 Never construct a short URL or UTM parameters by hand, reuse a previous video's
