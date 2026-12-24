@@ -358,13 +358,20 @@ again. Wait for the answer before creating links or sending the final descriptio
 
 Every description must also link **all four** STEREO AI social channels: Telegram,
 VC, VK and Dzen. These are a standing requirement, not optional product suggestions.
-The official Telegram channel is `https://t.me/pro_stereo_ai`, linked from the
-team page at `https://stereosam.ru/team`. Look for the official VC, VK and Dzen
-pages on the STEREO AI site and in confirmed project materials. If any official
-address cannot be verified, ask the author for that address; never guess an account
-from a similar name. Do not send a description claiming to contain all four while
-one of their destinations is unknown. Keep the four channels together as a clearly
-labelled block in both horizontal and vertical descriptions.
+The author-confirmed destinations are:
+
+- Telegram «Про STEREO AI»: `https://t.me/pro_stereo_ai`
+- VC: `https://vc.ru/id6211249`
+- VK: `https://vk.ru/club244258930`
+- Дзен: `https://dzen.ru/stereosam`
+
+Check these destinations when possible. If a platform blocks automated checks,
+use the address confirmed directly by the author without claiming an independent
+check. If there is evidence that an address has changed, ask the author for its
+current form; never guess an account from a similar name. Do not send a description
+claiming to contain all four while one of their destinations is unknown. Keep the
+four channels together as a clearly labelled block in both horizontal and vertical
+descriptions.
 
 For each approved product destination and each of the four social channels, create
 a fresh short UTM link for this video via the existing Stereo Articles web
@@ -374,7 +381,8 @@ its `scripts/utm_link.py` client. Determine the platform, destination and campai
 from the approved video and the author's answer; clarify any value that remains
 ambiguous. Choose a unique, meaningful slug of at most five characters for each
 link. Use only the short URL returned by the generator, then check that it opens
-and leads to the intended destination before including it in the description.
+and leads to the intended destination when the destination permits automated
+checks. A blocked check is not proof that an author-confirmed destination is wrong.
 Never construct a short URL or UTM parameters by hand, reuse a previous video's
 short link, or expose the generator's secret URL or token. If the generator cannot
 be used safely, explain the limitation and do not invent a replacement link.
