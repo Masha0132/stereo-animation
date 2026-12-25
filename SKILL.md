@@ -127,12 +127,19 @@ stereo-animation-jobs/<job-id>/
 
 If several candidate videos exist and it is unclear which one, ask. Do not guess. If there is no video, ask for it (rule 2).
 
-At the start of **every new video**, ask the author which CTA/service plaques are
-needed in this recording, including whether there should be none. If she already
+For **horizontal videos**, ask at the start which CTA/service plaques are
+needed in this recording, including whether there should be none. Do not add
+CTA/service plaques to vertical Shorts. In every Short, show the exact text
+`Ссылки в описании` at the bottom for the final four seconds, yellow with a
+black outline, clear of existing subtitles and useful screen content. If she already
 specified the plaques in the request or earlier in the same job, use that answer
 without asking again. Continue inspecting and transcribing while waiting; do not
 invent, silently omit or copy plaques from a previous video. Ask for exact copy or
 links only when those are needed and cannot be inferred from an approved plaque.
+Treat any author-approved variation of this final caption as specific to that
+video. Do not turn its wording, arrow, placement or motion into a new default.
+The approved Claude reel and its one-off CTA are documented in
+`references/examples/claude-site-reel/README.md`.
 
 ## 4. Inspect the video
 
@@ -245,6 +252,9 @@ Element kinds: `template` (exact fields from its `template.json`, optional `plac
   anchor inside its measured safe region.
 
 ### 7.1 CTA plaques selected for this video
+
+This subsection applies to horizontal videos only. For vertical Shorts use the
+four-second bottom caption from §3, without a CTA/service plaque.
 
 Use the author's answer from §3 to select the plaques and locate them by the
 current transcript, not by timecodes from an older video. For the approved
@@ -384,8 +394,9 @@ examples below contain links; do not carry over irrelevant promotions. If the
 author has already approved destinations for this video, use them without asking
 again. Wait for the answer before creating links or sending the final description.
 
-Every description must also link **all four** STEREO AI social channels: Telegram,
-VC, VK and Dzen. These are a standing requirement, not optional product suggestions.
+Every **horizontal-video** description must also link all four STEREO AI social
+channels: Telegram, VC, VK and Dzen. Do not add social-channel links to Shorts.
+These are a standing requirement for horizontal descriptions, not optional product suggestions.
 The author-confirmed destinations are:
 
 - Telegram «Про STEREO AI»: `https://t.me/pro_stereo_ai`
@@ -395,7 +406,7 @@ The author-confirmed destinations are:
 
 The author explicitly requires the VC and VK links to appear as the direct URLs
 above, without UTM parameters or a short-link wrapper. The generator does not
-accept these destinations. Apply this exception to every video description;
+accept these destinations. Apply this exception to horizontal video descriptions;
 do not retry them through the generator or silently substitute another domain.
 When the author selects an "Обучение вайбкодингу" link, its destination is the
 main site `https://stereosam.ru/`, not a separate training page. Generate this
@@ -414,13 +425,14 @@ Check these destinations when possible. If a platform blocks automated checks,
 use the address confirmed directly by the author without claiming an independent
 check. If there is evidence that an address has changed, ask the author for its
 current form; never guess an account from a similar name. Do not send a description
-claiming to contain all four while one of their destinations is unknown. Place
-Telegram with the opening links and VC, VK and Dzen in the closing link block in
-both horizontal and vertical descriptions. If the author also selected a link to
+claiming to contain all four while one of their destinations is unknown. In
+horizontal descriptions, place Telegram with the opening links and VC, VK and
+Dzen in the closing link block. If the author also selected a link to
 the main STEREO AI site for training, place that link at the start of the closing
 block, where Telegram appeared in the earlier description layout.
 
-For each approved product destination, Telegram and Dzen, create a fresh short
+For each approved product destination and any approved related-video link, and
+for Telegram and Dzen in horizontal descriptions, create a fresh short
 UTM link for this video via the existing Stereo Articles web generator. Follow
 `/workspace/.agents/skills/stereo-articles/references/utm-generator.md` and use
 its `scripts/utm_link.py` client. Determine the platform, destination and campaign
@@ -515,26 +527,24 @@ Follow this compact format, without a `В видео` list or timecodes:
 
 1. One or two short, natural sentences: a concrete hook and the main takeaway,
    with a lightly conversational tone like the example. Do not overclaim.
-2. A separate line `▶️ Полное видео:` with nothing after the colon. The author
-   will insert the URL herself. Do not ask for it or add a placeholder.
-3. Any approved product links other than the main-site training link, with clear
-   labels and newly generated short URLs, followed by Telegram. Put an approved
-   main-site training link in the closing block before VC, VK and Dzen. Keep a
-   blank line between the opening, full-video line, link blocks and hashtags.
-4. One short line of relevant hashtags. Use the example's tags only when they fit
+2. Approved product and related-video links, with clear labels and newly generated
+   short URLs. Do not add a default `▶️ Полное видео:` line or social-channel links.
+   If a full video is already available and the author chooses it, include its
+   actual link; if it will be published later, say that it is coming soon instead
+   of placing an empty link line. Keep a blank line between the opening, links and
+   hashtags.
+3. One short line of relevant hashtags. Use the example's tags only when they fit
    the current video.
 
-Approved opening and full-video-line example; add the approved product links and
-social links after it, following the order and URL rules above:
+Approved opening example; add the approved links after it, following the order
+and URL rules above:
 
 ```text
 ChatGPT уже умеет создавать Excel-таблицы и даже открывать их в собственном интерфейсе. Кажется, Microsoft Office придётся немного понервничать.
-
-▶️ Полное видео:
 ```
 
 Write an opening and hashtags for the approved reel.
-Keep the full-video line empty after the colon. Copy the final description into chat.
+Copy the final description into chat.
 
 ## 15. Thumbnail and publication after the description
 
@@ -567,6 +577,8 @@ thumbnail drafts from the job folder. Keep the approved image and any source
 materials needed to recreate it. Do not infer approval from silence.
 
 ## 16. YouTube publication workflow
+
+For videos made under `/workspace`, also follow the section «ТЗ, готовые материалы и публикации в WEEEK» of `/workspace/AGENTS.md`. Once the author has approved the final video, thumbnail, title and full description, prepare one publication file with that exact copy, every link, the approved card and end-screen targets with times where applicable, and the product promoted in the video. For a vertical Short without cards or an end screen, record that these are not used; never invent targets. Attach the publication file together with the approved MP4 and thumbnail to the publication task in the existing «YouTube канал» project on its planned release date. The description still goes to the author in chat first under §13 or §14. Do not claim WEEEK reminders are active without checking them. When the author asks for changes from WEEEK comments, read the comments, revise the source materials, show the new version for approval, and then attach it to the same task and comment on the changes.
 
 For each approved video, propose several catchy, truthful YouTube title options
 grounded in its actual content. Ask the author to choose one. Use the approved
