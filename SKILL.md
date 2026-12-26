@@ -494,7 +494,10 @@ After completing §12.1, follow this order, matching the format the author appro
 
 1. Short hook and explanation (about 2–3 sentences).
 2. The approved product, service or AI-file links other than the main-site
-   training link, with clear labels, followed by the Telegram link.
+   training link, with clear labels, followed by the Telegram link. Put a
+   meaningful emoji before each link label, including the links near the start
+   of the description; choose it for the destination rather than repeating one
+   generic icon on every line.
 3. `В видео:` and 3–5 concise bullets covering the main points.
 4. `⏱️ ТАЙМКОДЫ` and a short list of major chapters, usually 4–7. Use real starts
    from the approved cut, `M:SS`, chronological order. Group nearby subtopics;
@@ -529,6 +532,9 @@ Follow this compact format, without a `В видео` list or timecodes:
    with a lightly conversational tone like the example. Do not overclaim.
 2. Approved product and related-video links, with clear labels and newly generated
    short URLs. Do not add a default `▶️ Полное видео:` line or social-channel links.
+   Put a meaningful emoji before the label of **each** link (for example, a tool
+   emoji for a product and a video emoji for a related video). Choose the emoji
+   for that link's subject; keep the URL itself unchanged.
    If a full video is already available and the author chooses it, include its
    actual link; if it will be published later, say that it is coming soon instead
    of placing an empty link line. Keep a blank line between the opening, links and
@@ -579,6 +585,14 @@ materials needed to recreate it. Do not infer approval from silence.
 ## 16. YouTube publication workflow
 
 For videos made under `/workspace`, also follow the section «ТЗ, готовые материалы и публикации в WEEEK» of `/workspace/AGENTS.md`. Once the author has approved the final video, thumbnail, title and full description, prepare one publication file with that exact copy, every link, the approved card and end-screen targets with times where applicable, and the product promoted in the video. For a vertical Short without cards or an end screen, record that these are not used; never invent targets. Attach the publication file together with the approved MP4 and thumbnail to the publication task in the existing «YouTube канал» project on its planned release date. The description still goes to the author in chat first under §13 or §14. Do not claim WEEEK reminders are active without checking them. When the author asks for changes from WEEEK comments, read the comments, revise the source materials, show the new version for approval, and then attach it to the same task and comment on the changes.
+
+When uploading a Short in YouTube Studio, always choose a relevant already
+published video in the **«Похожие видео»** field. Propose the closest topical
+match in the publication package and verify the chosen video in Studio before
+publishing. If there is no suitable published video, ask the author for a target;
+do not select an unrelated video just to fill the field. The approved Claude
+site reel uses «3 причины бана в Claude» as its related video. A link in the
+description does not replace this Studio field.
 
 For each approved video, propose several catchy, truthful YouTube title options
 grounded in its actual content. Ask the author to choose one. Use the approved
